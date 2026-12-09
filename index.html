@@ -384,10 +384,12 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .iq .il{font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--tint);color:var(--sub)}
 .iq.match .il{background:color-mix(in srgb,var(--leaf) 18%,transparent);color:var(--leaf)}
 .iq.diff .il{background:color-mix(in srgb,var(--rose) 16%,transparent);color:var(--rose)}
+.iq.mid .il{background:#fbf1cf;color:#9a7a10}
+.iq.split .il{background:#ece6fb;color:#7a62c4}
 .iq .isub{grid-area:s;font-size:12px;color:var(--sub);line-height:1.4}
 .ibar{grid-area:b;margin-top:6px;height:10px;border-radius:10px;background:#ececec;overflow:hidden}
 .ibar i{display:block;height:100%;border-radius:10px;background:var(--leaf)}
-.iq.diff .ibar i{background:var(--rose)}.iq.mid .ibar i{background:#e2b93b}
+.iq.diff .ibar i{background:var(--rose)}.iq.mid .ibar i{background:#e2b93b}.iq.split .ibar i{background:#a994e6}
 .iq .ic{grid-area:c;width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--sub);display:grid;place-items:center;font-size:11px;transition:transform .2s}
 .iq[open] .ic{transform:rotate(180deg)}
 .iq .iask{margin:2px 0 8px;font-weight:700;font-size:15px}
@@ -1029,7 +1031,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     $('ideal').innerHTML = MAAI.ideal.map((it, n) => {
       const sc = it.axes.map(x => res.score[x]), v = Math.round(sc.reduce((s, x) => s + x, 0) / sc.length);
       const split = sc.length > 1 && Math.max(...sc) - Math.min(...sc) >= 25;
-      const [cls, lab] = split ? ['mid', 'ばらつき'] : v >= 60 ? ['match', '強め'] : v <= 40 ? ['diff', '控えめ'] : ['mid', 'ふつう'];
+      const [cls, lab] = split ? ['split', 'ばらつき'] : v >= 60 ? ['match', '強め'] : v <= 40 ? ['diff', '控えめ'] : ['mid', 'ふつう'];
       return `<details class="iq ${cls}"><summary><span class="in"><b>${SHORT[n] || esc(it.name)}</b><span class="il">${lab}</span></span><span class="isub">${esc(it.name)}</span><span class="ic" aria-hidden="true">▼</span><span class="ibar"><i style="width:${Math.max(4, v)}%"></i></span></summary>` +
         `<div class="ibody"><p class="ih">💬 聞いてみる</p><ul>${it.ask.map(w => `<li>「${esc(w)}」</li>`).join('')}</ul><p class="ih">👀 見たいこと</p><ul>${it.watch.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div></details>`;
     }).join('');
@@ -1048,7 +1050,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210014219';
+  const APP_VER = '20261210014605';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
