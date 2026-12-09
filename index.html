@@ -582,7 +582,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
 <script src="data.js?v=27deefdc"></script>
 <script src="chars.js?v=3018a2fe"></script>
 <script src="logic.js?v=596d0511"></script>
-<script src="friend.enc.js?v=6bd1f4aa"></script>
+<script src="friend.enc.js?v=670255f9"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -1043,7 +1043,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210012737';
+  const APP_VER = '20261210013050';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
