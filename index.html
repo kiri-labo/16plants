@@ -261,6 +261,9 @@ ul.list li{margin:6px 0}
 .sec p{margin:0}
 .matchbox{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;width:100%;text-align:left;background:var(--tint);border:0;border-radius:20px;padding:12px 14px;color:var(--ink);font:inherit;line-height:1.7}
 .matchbox .mmore{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--rose)}
+.matchbox,.nbi,.mmatch{cursor:pointer;transition:transform .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
+.matchbox:active,.nbi:active,.mmatch:active{transform:scale(.97)}
+.matchbox svg,.matchbox b,.matchbox span{pointer-events:none}
 .matchbox svg{width:96px;height:auto}
 .matchbox b{display:block;color:var(--leaf);font-size:15px}
 .qs{padding:0;margin:0;list-style:none}
