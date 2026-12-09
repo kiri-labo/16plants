@@ -149,15 +149,66 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 
 <!-- ============ 結果の前: 追加10問の案内 ============ -->
 <section class="view" id="v-pre">
-  <div class="wrap" style="padding-top:max(40px,env(safe-area-inset-top))">
-    <div class="extra" style="margin-top:0">
-      <p>20問おつかれさまでした！</p>
-      <p class="small">あと10問答えると、もっとくわしい結果になります。約3〜5分。</p>
-      <button class="btn" id="preExtra">追加の10問に答える</button>
+  <div class="wrap" style="padding-top:max(28px,env(safe-area-inset-top))">
+    <div class="pre">
+      <p class="pre-hi">20問おつかれさま！</p>
+      <svg class="pre-pic" viewBox="0 0 240 230" role="img" aria-label="つぼみをつけた植木鉢のキャラクター">
+        <g class="pre-spark"><path d="M40 52 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#ffd77a"/><path d="M196 34 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ffb3c6"/><path d="M204 104 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#ffd77a"/><path d="M30 120 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#ffb3c6"/></g>
+        <ellipse cx="120" cy="214" rx="62" ry="9" fill="#000" opacity=".06"/>
+        <g class="pre-plant">
+          <path d="M120 132 C120 112 118 92 121 64" stroke="#4fa66e" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="96" cy="104" rx="22" ry="11" fill="#6fbf86" transform="rotate(-28 96 104)"/>
+          <ellipse cx="145" cy="92" rx="22" ry="11" fill="#6fbf86" transform="rotate(26 145 92)"/>
+          <path d="M96 104 L114 112" stroke="#4fa66e" stroke-width="2" opacity=".5"/>
+          <path d="M145 92 L127 101" stroke="#4fa66e" stroke-width="2" opacity=".5"/>
+          <path d="M121 66 C104 58 104 34 121 20 C138 34 138 58 121 66z" fill="#ff9fb8"/>
+          <path d="M121 66 C112 58 112 40 121 28 C127 40 128 56 121 66z" fill="#ffc4d2"/>
+          <path d="M110 64 C114 70 128 70 132 64" stroke="#6fbf86" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M70 140 H170 L160 208 Q158 214 150 214 H90 Q82 214 80 208 Z" fill="#ffc4d0"/>
+        <rect x="62" y="128" width="116" height="24" rx="12" fill="#ffabbe"/>
+        <rect x="74" y="133" width="44" height="6" rx="3" fill="#fff" opacity=".55"/>
+        <circle cx="104" cy="172" r="5" fill="#4a3239"/><circle cx="136" cy="172" r="5" fill="#4a3239"/>
+        <circle cx="106" cy="170" r="1.6" fill="#fff"/><circle cx="138" cy="170" r="1.6" fill="#fff"/>
+        <path d="M112 182 Q120 190 128 182" stroke="#4a3239" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="92" cy="184" rx="8" ry="5" fill="#ff8fab" opacity=".5"/><ellipse cx="148" cy="184" rx="8" ry="5" fill="#ff8fab" opacity=".5"/>
+      </svg>
+      <p class="pre-msg">いまは<b>つぼみ</b>の状態。<br>あと10問で、<br>結果がもっとくわしく咲きます。</p>
+      <div class="pre-steps" aria-hidden="true">
+        <div class="on"><span>🌱</span>双葉</div><i class="on"></i><div class="on now"><span>🌷</span>つぼみ<em>いまここ</em></div><i></i><div><span>🌸</span>満開</div>
+      </div>
+      <ul class="pre-merit">
+        <li>7つの芽の育ち具合が、もっと正確になる</li>
+        <li>「あなたらしい答え」の候補が増える</li>
+        <li>約3〜5分で終わります</li>
+      </ul>
+      <button class="btn" id="preExtra">あと10問で花を咲かせる</button>
       <button class="btn ghost" id="preSkip" style="width:100%;margin-top:12px">このまま結果を見る</button>
     </div>
   </div>
 </section>
+<style>
+.pre{background:var(--card);border-radius:30px;padding:22px 18px 20px;text-align:center;box-shadow:0 6px 0 var(--pink)}
+.pre-hi{margin:0;font-size:22px;font-weight:900;color:var(--rose)}
+.pre-pic{width:min(220px,62vw);height:auto;display:block;margin:6px auto 0}
+.pre-plant{transform-origin:120px 132px;animation:sway 2.6s ease-in-out infinite alternate}
+.pre-spark{animation:twinkle 1.8s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+.pre-msg{margin:6px 0 0;font-size:16px;line-height:1.7;font-weight:700}
+.pre-msg b{color:var(--rose)}
+.pre-steps{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin:30px 0 4px}
+.pre-steps div{display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--sub);opacity:.55;position:relative}
+.pre-steps div.on{opacity:1;color:var(--ink)}
+.pre-steps span{font-size:24px;line-height:1}
+.pre-steps em{position:absolute;top:-24px;font-style:normal;font-size:10px;font-weight:900;color:#fff;background:var(--rose);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.pre-steps i{width:34px;height:4px;border-radius:4px;background:var(--line);margin-bottom:22px}
+.pre-steps i.on{background:var(--leaf)}
+.pre-merit{list-style:none;margin:16px 0 18px;padding:0;display:grid;gap:6px;text-align:left}
+.pre-merit li{background:var(--tint);border-radius:14px;padding:9px 12px 9px 36px;font-size:14px;position:relative}
+.pre-merit li::before{content:"";position:absolute;left:13px;top:15px;width:12px;height:8px;border-radius:12px 0 12px 0;background:var(--leaf);transform:rotate(-20deg)}
+.pre .btn{width:100%}
+@media (prefers-reduced-motion:reduce){.pre-plant,.pre-spark{animation:none}}
+</style>
 
 <!-- ============ 結果 ============ -->
 <style>
@@ -209,7 +260,8 @@ ul.list li{margin:6px 0}
 .sec:first-child{border-top:0;padding-top:0}
 .sec h3{font-size:15px;margin:0 0 4px;color:var(--rose)}
 .sec p{margin:0}
-.matchbox{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.matchbox{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;width:100%;text-align:left;background:var(--tint);border:0;border-radius:20px;padding:12px 14px;color:var(--ink);font:inherit;line-height:1.7}
+.matchbox .mmore{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--rose)}
 .matchbox svg{width:96px;height:auto}
 .matchbox b{display:block;color:var(--leaf);font-size:15px}
 .qs{padding:0;margin:0;list-style:none}
@@ -284,7 +336,7 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
     </div>
     <div class="panel">
       <h2>相性のいい植物</h2>
-      <div class="matchbox"><div id="mchar"></div><div><b id="mname"></b><span id="mtext"></span></div></div>
+      <button class="matchbox" id="matchBtn"><div id="mchar"></div><div><b id="mname"></b><span id="mtext"></span><span class="mmore">タップして図鑑で見る →</span></div></button>
     </div>
     <div class="panel">
       <h2>トークテーマ</h2>
@@ -844,6 +896,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     return out;
   }
   $('nb').addEventListener('click', e => { const b = e.target.closest('.nbi'); if (b) openType(b.dataset.k); });
+  $('matchBtn').addEventListener('click', () => { if (res) openType(res.type.match); });
   function renderResult() {
     res = MAAI.compute(st.answers);
     const r = res, t = r.type, m = T[t.match];
