@@ -374,7 +374,7 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .dev{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--sub);border:1.5px solid var(--line);border-radius:6px;padding:1px 8px}
 .iq{border-top:2px dotted var(--line)}
 .iq:first-child{border-top:0}
-.iq summary{display:grid;grid-template-columns:1fr 28px;grid-template-areas:"n c" "b c";align-items:center;column-gap:10px;row-gap:8px;padding:12px 0;cursor:pointer;list-style:none}
+.iq summary{display:grid;grid-template-columns:1fr 28px;grid-template-areas:"n c" "b c";align-items:center;column-gap:10px;row-gap:8px;padding:16px 0;cursor:pointer;list-style:none}
 .iq summary::-webkit-details-marker{display:none}
 .iq .in{grid-area:n;display:flex;align-items:center;gap:8px}
 .iq b{font-size:15px}
@@ -389,7 +389,8 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .iq .iask{margin:2px 0 8px;font-weight:700;font-size:15px}
 .iq .ih{margin:8px 0 2px;font-size:13px;font-weight:700;color:var(--rose)}
 .iq ul{margin:0 0 6px;padding-left:1.2em;font-size:14px}
-.iq .iname{margin:6px 0 12px;font-size:12px;color:var(--sub)}
+.ibody{background:var(--tint);border-radius:16px;padding:12px 14px 6px;margin:0 0 16px}
+.iq .iname{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--sub)}
 .item{padding:16px 0;border-top:2px dotted var(--line)}
 .item:first-child{border-top:0;padding-top:0}
 .ihead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -1026,8 +1027,8 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
       const split = sc.length > 1 && Math.max(...sc) - Math.min(...sc) >= 25;
       const [cls, lab] = split ? ['mid', 'ばらつき'] : v >= 60 ? ['match', '強め'] : v <= 40 ? ['diff', '控えめ'] : ['mid', 'ふつう'];
       return `<details class="iq ${cls}"><summary><span class="in"><b>${SHORT[n] || esc(it.name)}</b><span class="il">${lab}</span></span><span class="ic" aria-hidden="true">▼</span><span class="ibar"><i style="width:${Math.max(4, v)}%"></i></span></summary>` +
-        `<p class="iask">💬「${esc(it.ask[0])}」</p><p class="ih">👀 見たいこと</p><ul>${it.watch.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` +
-        (it.ask[1] ? `<p class="ih">💬 ほかに聞けること</p><ul><li>${esc(it.ask[1])}</li></ul>` : '') + `<p class="iname">${esc(it.name)}</p></details>`;
+        `<div class="ibody"><p class="iname">${esc(it.name)}</p><p class="iask">💬「${esc(it.ask[0])}」</p><p class="ih">👀 見たいこと</p><ul>${it.watch.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` +
+        (it.ask[1] ? `<p class="ih">💬 ほかに聞けること</p><ul><li>${esc(it.ask[1])}</li></ul>` : '') + `</div></details>`;
     }).join('');
     $('unknown').innerHTML = MAAI.unknowable.map(x => `<li>${esc(x)}</li>`).join('');
     const dimWord = (k, v) => { const d = MAAI.dims[k]; return v > 0 ? d.plusName : d.minusName; };
@@ -1044,7 +1045,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210013220';
+  const APP_VER = '20261210013336';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
