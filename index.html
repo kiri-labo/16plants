@@ -371,6 +371,8 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .nhead{padding:max(16px,env(safe-area-inset-top)) 0 4px}
 .nhead h1{font-size:clamp(24px,6.6vw,32px);line-height:1.3;margin:6px 0 8px}
 .nhead p{color:var(--sub);margin:0}
+.nrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lbtn{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--sub);font-size:13px;font-weight:700}
 .dev{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--sub);border:1.5px solid var(--line);border-radius:6px;padding:1px 8px}
 .iq{border-top:2px dotted var(--line)}
 .iq:first-child{border-top:0}
@@ -450,7 +452,7 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 <section class="view" id="v-note">
   <div class="wrap">
     <div class="nhead">
-      <button class="back" id="noteBack">← 結果に戻る</button> <button class="back" id="toList">診断した人の一覧 →</button>
+      <div class="nrow"><button class="back" id="noteBack">← 結果に戻る</button><button class="lbtn" id="toList">診断した人の一覧</button></div>
       <span class="dev">開発者メニュー</span>
       <h1>メモ</h1>
       <p>答えから見えた、この人の傾向メモです。気になるところはデートで確かめてね。</p>
@@ -586,7 +588,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
 <script src="data.js?v=27deefdc"></script>
 <script src="chars.js?v=3018a2fe"></script>
 <script src="logic.js?v=596d0511"></script>
-<script src="friend.enc.js?v=670255f9"></script>
+<script src="friend.enc.js?v=be3c4193"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -1013,7 +1015,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
       const pct = Math.max(5, Math.min(99, Math.round(typePct(res.code) * .4 + ansPct * .6)));
       const word = pct >= 80 ? 'かなりアリ' : pct >= 65 ? 'いい感じ' : pct >= 50 ? '様子見' : pct >= 35 ? 'ちょっと不安' : '要注意';
       const ranking = Object.keys(F.compat).sort((x, y) => F.compat[y][0] - F.compat[x][0]);
-      $('compat').innerHTML = `<h2>${esc(me.plant)} × ${st.nick ? esc(st.nick) + 'さん（' + esc(him.plant) + '）' : esc(him.plant)} の相性</h2>` +
+      $('compat').innerHTML = `<h2>${esc(MAAI.friend.name || me.plant)} × ${st.nick ? esc(st.nick) + 'さん（' + esc(him.plant) + '）' : esc(him.plant)} の相性</h2>` +
         `<div class="pct"><div class="ring" style="--p:${pct}"><span>${pct}<small>%</small></span></div><div><b class="word">${word}</b><span class="small">タイプの相性 ${typePct(res.code)}% と、答え ${Math.round(ansPct)}% から計算</span></div></div>` +
         `<div class="cmp"><div>${MAAI.drawChar(res.code)}</div><div><b>${esc(him.plant)}タイプ（${esc(him.name)}）</b><div class="stars" aria-label="5点中${n}点">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</div><p>${esc(txt)}</p></div></div>` +
         `<details class="rank"><summary>16タイプとの相性の目安を見る</summary><p class="small">タイプだけで見た目安です。実際の%は、その人の20問の答えで上下します。</p>${ranking.map(k => `<div class="rrow${k === res.code ? ' me' : ''}"><span>${esc(T[k].plant)}</span><div class="rbar"><i style="width:${typePct(k)}%"></i></div><span class="rv">${typePct(k)}%</span></div>`).join('')}</details>`;
@@ -1047,7 +1049,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210013849';
+  const APP_VER = '20261210014020';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
