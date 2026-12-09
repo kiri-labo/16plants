@@ -376,13 +376,14 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .iq:first-child{border-top:0}
 .iq summary{display:grid;grid-template-columns:1fr 28px;grid-template-areas:"n c" "s c" "b c";align-items:center;column-gap:10px;row-gap:4px;padding:16px 0;cursor:pointer;list-style:none}
 .iq summary::-webkit-details-marker{display:none}
+.iq summary{-webkit-tap-highlight-color:transparent}
 .iq .in{grid-area:n;display:flex;align-items:center;gap:8px}
 .iq b{font-size:15px}
 .iq .il{font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--tint);color:var(--sub)}
 .iq.match .il{background:color-mix(in srgb,var(--leaf) 18%,transparent);color:var(--leaf)}
 .iq.diff .il{background:color-mix(in srgb,var(--rose) 16%,transparent);color:var(--rose)}
 .iq .isub{grid-area:s;font-size:12px;color:var(--sub);line-height:1.4}
-.ibar{grid-area:b;margin-top:6px;height:10px;border-radius:10px;background:var(--line);overflow:hidden}
+.ibar{grid-area:b;margin-top:6px;height:10px;border-radius:10px;background:#ececec;overflow:hidden}
 .ibar i{display:block;height:100%;border-radius:10px;background:var(--leaf)}
 .iq.diff .ibar i{background:var(--rose)}.iq.mid .ibar i{background:#e2b93b}
 .iq .ic{grid-area:c;width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--sub);display:grid;place-items:center;font-size:11px;transition:transform .2s}
@@ -1046,7 +1047,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210013642';
+  const APP_VER = '20261210013849';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
