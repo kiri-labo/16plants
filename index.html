@@ -140,7 +140,6 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
       <div class="bar"><i id="barfill" style="width:0"></i></div>
     </div>
     <div class="qcard" id="qcard">
-      <span class="scene" id="scene"></span>
       <h2 class="qtext" id="qtext"></h2>
       <div class="opts" id="opts"></div>
     </div>
@@ -672,7 +671,6 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     $('barfill').style.width = (st.i / st.end * 100) + '%';
     $('back').disabled = false;
     $('back').textContent = st.i === 0 ? '← はじめに戻る' : st.i === C ? '← 結果に戻る' : '← 前の質問';
-    $('scene').textContent = q.scene;
     $('qtext').textContent = q.q;
     $('opts').innerHTML = orderOf(st.i).map((k, pos) => { const o = q.o[k];
       return `<button class="opt${st.answers[st.i] === k ? ' sel' : ''}" data-k="${k}"><span class="k">${L[pos]}</span><span>${esc(o.t)}</span></button>`; }).join('');
@@ -758,7 +756,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   const jCount = j => { $('jgCount').textContent = Object.keys(j.r).length; };
   function renderJudge() {
     const j = loadJ();
-    $('jgList').innerHTML = Q.map((q, i) => `<div class="jq"><span class="scene">Q${i + 1}　${esc(q.scene)}</span><h2>${esc(q.q)}</h2>` +
+    $('jgList').innerHTML = Q.map((q, i) => `<div class="jq"><span class="scene">Q${i + 1}</span><h2>${esc(q.q)}</h2>` +
       q.o.map((o, k) => { const key = i + '-' + k, v = j.r[key], c = j.c[key] || '';
         return `<div class="jo" data-key="${key}"><div class="t"><b>${L[k]}</b><span>${esc(o.t)}</span></div>` +
           `<div class="jr">${JL.map(([id, lb]) => `<button class="${id}" data-v="${id}" aria-pressed="${v === id}">${lb}</button>`).join('')}</div>` +
@@ -802,7 +800,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     const out = [{ t: r.type.summary, lead: true }];
     const [a1, a2] = r.top, lo = r.low[0], ev = MAAI.evidence(r, a1);
     let s = `${forCopy ? r.answered + '問の答えを7つの「芽」（傾向）に分けてみると' : '7つの芽のうち'}、いちばん目立つのは「${axisLabel(a1)}」。${hiWord(r.score[a1])}。${MAAI.axisNotes[a1].hi}`;
-    if (ev) s += `${Q[ev.qi].scene}の場面で「${ev.o.t.replace(/[「」]/g, '')}」を選んだあたりに、それがよく出ています。`;
+    if (ev) s += `「${ev.o.t.replace(/[「」]/g, '')}」を選んだあたりに、それがよく出ています。`;
     s += `その次に大きかったのは「${axisLabel(a2)}」です。`;
     out.push({ t: s });
     if (r.score[lo] < 45) out.push({ t: `いちばん小さかったのは「${axisLabel(lo)}」で、${loWord(r.score[lo])}。${MAAI.axisNotes[lo].lo}ほかの芽を先に育ててきただけなので、弱点というより伸びしろです。` });
@@ -945,7 +943,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
       const warn = picks.filter(p => p.f[0] === 'red').concat(picks.filter(p => p.f[0] === 'hmm'));
       const verdict = cnt.red >= 3 ? '赤信号がちらほら。いったん冷静に、行動をよく見よう。' : cnt.red + cnt.hmm >= 7 ? '気になるポイントは多め。でも答えはあくまで答え。デートで確かめて。' : cnt.good >= 10 ? 'かなりいい感じ。あとは答えどおりに動く人かどうか。' : 'いいところも気になるところも、ほどほど。ここからが本番。';
       $('flagsum').innerHTML = `<h2>答えの判定</h2><div class="tally">${['good', 'ok', 'hmm', 'red'].map(k => `<div class="f-${k}"><b>${cnt[k]}</b>${F.labels[k]}</div>`).join('')}</div><p><b>${esc(verdict)}</b></p>` +
-        (warn.length ? `<h3 style="font-size:16px;margin:14px 0 4px">ここでこう答える男は、ちょっと注意</h3>` + warn.map(p => `<div class="flagitem f-${p.f[0]}"><span class="fh">Q${p.i + 1} ${esc(p.q.scene)}：${F.labels[p.f[0]]}</span>「${esc(p.o.t.replace(/[「」]/g, ''))}」<br>${esc(p.f[1])}</div>`).join('') : '<p>気になる答えはゼロ。逆に完璧すぎて怪しい…？</p>');
+        (warn.length ? `<h3 style="font-size:16px;margin:14px 0 4px">ここでこう答える男は、ちょっと注意</h3>` + warn.map(p => `<div class="flagitem f-${p.f[0]}"><span class="fh">Q${p.i + 1}：${F.labels[p.f[0]]}</span>「${esc(p.o.t.replace(/[「」]/g, ''))}」<br>${esc(p.f[1])}</div>`).join('') : '<p>気になる答えはゼロ。逆に完璧すぎて怪しい…？</p>');
     }
     $('ideal').innerHTML = MAAI.ideal.map(it => {
       const sc = it.axes.map(x => res.score[x]), v = Math.round(sc.reduce((s, x) => s + x, 0) / sc.length);
@@ -965,7 +963,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
       const head = i === C ? '<p class="anshead">追加の10問</p>' : '';
       const leans = o ? [...Object.entries(o.s).sort((x, y) => y[1] - x[1]).map(([a, v]) => `${axisLabel(a)} ＋${v}`), ...Object.entries(o.d).map(([d, v]) => dimWord(d, v) + '寄り')] : [];
       const others = q.o.map((x, j) => j === k ? '' : `<div class="other"><span class="k">・</span><span>${esc(x.t)}</span></div>`).join('');
-      return head + `<div class="ans"><div class="qh"><b>Q${i + 1}</b><span>${esc(q.scene)}</span></div><p class="qq">${esc(q.q)}</p>` +
+      return head + `<div class="ans"><div class="qh"><b>Q${i + 1}</b></div><p class="qq">${esc(q.q)}</p>` +
         (o ? `<div class="pick"><span class="k">✓</span><span>${esc(o.t)}</span></div>` + (MAAI.friend ? `<span class="fbadge f-${MAAI.friend.flags[i][k][0]}">${MAAI.friend.labels[MAAI.friend.flags[i][k][0]]}</span><p class="fcom">${esc(MAAI.friend.flags[i][k][1])}</p>` : '') + `<div class="leans">${leans.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : `<div class="pick none">未回答</div>`) +
         `<details><summary>ほかの選択肢を見る</summary>${others}</details></div>`;
     }).join('');
