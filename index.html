@@ -1041,6 +1041,15 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     }).join('');
   }
 
+  /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
+  const APP_VER = '20261210012600';
+  if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
+    fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+      if (!j || !j.v || j.v === APP_VER) return;
+      const key = 'maai-reload-' + j.v; try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) { }
+      location.replace(location.pathname + '?v=' + j.v + location.hash);
+    }).catch(() => { });
+  }
   window.claude?.hot?.snapshot?.(() => st);
   /* 確認用: #q27 のようなリンクで、その番号の質問に直接とぶ */
   const jumpHash = () => { const m = /^#q(\d{1,2})$/.exec(location.hash || ''); const n = m ? +m[1] : 0; if (n < 1 || n > N) return false; setHash(''); st.shared = false; st.preview = true; st.end = n > C ? N : C; st.i = n - 1; show('quiz'); return true; };
