@@ -260,6 +260,8 @@ ul.list li{margin:6px 0}
 .sec h3{font-size:15px;margin:0 0 4px;color:var(--rose)}
 .sec p{margin:0}
 .matchbox{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:0;color:var(--ink);font:inherit;line-height:inherit}
+.flag.more{display:grid;gap:10px}
+.mbtn{justify-self:start;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid var(--rose);background:var(--card);color:var(--rose);font-size:14px;font-weight:700}
 .matchbox .mmore{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--rose)}
 .matchbox,.nbi,.mmatch{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nbi,.mmatch{transition:transform .12s}
@@ -772,6 +774,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
 
   $('preSkip').addEventListener('click', () => show('result'));
   $('back').addEventListener('click', () => { if (st.i === C && st.end === N) show('result'); else if (st.i > 0) { st.i--; renderQ(); } else show('start'); });
+  $('flags').addEventListener('click', e => { if (e.target.closest('#toExtra')) $('preExtra').click(); });
   $('preExtra').addEventListener('click', () => { st.end = N; st.i = C + Math.max(0, st.answers.slice(C).findIndex(a => a == null)); show('quiz'); });
   $('go').addEventListener('click', () => { st.shared = false; st.preview = false; st.end = C; st.nick = $('nickIn').value.trim().slice(0, 12); st.notes = st.notes || {}; st.i = st.answers.slice(0, C).findIndex(a => a == null); if (st.i < 0) st.i = 0; show('quiz'); });
   const resetAll = () => { st.ord = {}; st.preview = false; st.answers = Array(N).fill(null); st.i = 0; st.end = C; st.shared = false; st.nick = ''; st.notes = {}; $('nickIn').value = ''; show('start'); };
@@ -941,6 +944,8 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     if (r.answered > C) flags.push('追加の10問まで答えた、30問ぶんの結果です。');
     if (r.flat) flags.push('7つの芽がほぼ同じくらいに育っている、バランス型でした。タイプの特徴は、ゆるめに当てはまると思ってください。');
     $('flags').innerHTML = flags.map(f => `<div class="flag">${esc(f)}</div>`).join('');
+    /* 20問だけの人には、追加の10問への入口をひかえめに出す（人から送られた結果を見ているときは出さない） */
+    if (r.answered <= C && !st.shared) $('flags').insertAdjacentHTML('beforeend', `<div class="flag more"><span>20問ぶんの結果です。追加の10問に答えると、もう少しくわしい結果になります。</span><button class="mbtn" id="toExtra">追加の10問に答える</button></div>`);
     /* まんなか（ほぼ半々）の軸: その文字から作ったあるあるは外し、となりのタイプを出す */
     const mid = Object.keys(MAAI.dims).filter(k => r.dims[k].close || r.dims[k].tie);
     const midL = new Set(mid.map(k => r.code['abcd'.indexOf(k)]));
@@ -1050,7 +1055,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210032142';
+  const APP_VER = '20261210032814';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
