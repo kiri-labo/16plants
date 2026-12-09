@@ -871,7 +871,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     $('aruNote').hidden = ai.length === t.aruaru.length;
     const nb = mid.map(k => { const i = 'abcd'.indexOf(k), def = MAAI.dims[k], alt = r.code[i] === def.plus ? def.minus : def.plus; return { code: r.code.slice(0, i) + alt + r.code.slice(i + 1), name: alt === def.plus ? def.plusName : def.minusName }; });
     $('nb').innerHTML = nb.length ? `<div class="nb"><h3>となりのタイプ</h3><p class="small">まんなかの軸が反対側に少し傾いていたら、このタイプでした。タップすると説明が見られます。</p><div class="nbl">${nb.map(x => `<button class="nbi" data-k="${x.code}">${MAAI.drawChar(x.code)}<span><b>${esc(T[x.code].plant)}タイプ</b>${esc(x.name)}がもう少し強かったら</span></button>`).join('')}</div></div>` : '';
-    $('best').innerHTML = bestPicks(r).map(({ p, ax }) => `<li><span class="bq">Q${p.qi + 1}・${esc(Q[p.qi].scene)}</span>${esc(p.o.t)}<span class="bt">→ 「${esc(axisLabel(ax))}」の芽が育った答え</span></li>`).join('');
+    $('best').innerHTML = bestPicks(r).map(({ p, ax }) => `<li>${esc(p.o.t)}<span class="bt">→ 「${esc(axisLabel(ax))}」の芽が育った答え</span></li>`).join('');
     $('dims').innerHTML = Object.keys(MAAI.dims).map(k => {
       const def = MAAI.dims[k], dd = r.dims[k], pct = dd.pct, w = Math.abs(pct - 50);
       const note = dd.tie ? '答えがちょうど半々だったので、関連する芽の育ち具合で判定しました。' : dd.close ? 'どちらの面も持っている、まんなかタイプ。' : (dd.plus ? def.plusDesc : def.minusDesc) + '傾向が強め。';
