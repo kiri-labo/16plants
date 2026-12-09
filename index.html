@@ -151,7 +151,7 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 <section class="view" id="v-pre">
   <div class="wrap" style="padding-top:max(28px,env(safe-area-inset-top))">
     <div class="pre">
-      <p class="pre-hi">20問おつかれさま！</p>
+      <p class="pre-hi">ここまで回答<br>ありがとうございます！</p>
       <svg class="pre-pic" viewBox="0 0 240 230" role="img" aria-label="つぼみをつけた植木鉢のキャラクター">
         <g class="pre-spark"><path d="M40 52 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#ffd77a"/><path d="M196 34 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ffb3c6"/><path d="M204 104 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#ffd77a"/><path d="M30 120 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#ffb3c6"/></g>
         <ellipse cx="120" cy="214" rx="62" ry="9" fill="#000" opacity=".06"/>
@@ -173,23 +173,20 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
         <path d="M112 182 Q120 190 128 182" stroke="#4a3239" stroke-width="3.5" fill="none" stroke-linecap="round"/>
         <ellipse cx="92" cy="184" rx="8" ry="5" fill="#ff8fab" opacity=".5"/><ellipse cx="148" cy="184" rx="8" ry="5" fill="#ff8fab" opacity=".5"/>
       </svg>
-      <p class="pre-msg">いまは<b>つぼみ</b>の状態。<br>あと10問で、<br>結果がもっとくわしく咲きます。</p>
-      <div class="pre-steps" aria-hidden="true">
-        <div class="on"><span>🌱</span>双葉</div><i class="on"></i><div class="on now"><span>🌷</span>つぼみ<em>いまここ</em></div><i></i><div><span>🌸</span>満開</div>
-      </div>
+      <p class="pre-msg">あと10問答えると、<br>もう少しくわしい結果が見えてきます。</p>
       <ul class="pre-merit">
         <li>7つの芽の育ち具合が、もっと正確になる</li>
         <li>「あなたらしい答え」の候補が増える</li>
         <li>約3〜5分で終わります</li>
       </ul>
-      <button class="btn" id="preExtra">あと10問で花を咲かせる</button>
+      <button class="btn" id="preExtra">あと10問、答えてみる</button>
       <button class="btn ghost" id="preSkip" style="width:100%;margin-top:12px">このまま結果を見る</button>
     </div>
   </div>
 </section>
 <style>
 .pre{background:var(--card);border-radius:30px;padding:22px 18px 20px;text-align:center;box-shadow:0 6px 0 var(--pink)}
-.pre-hi{margin:0;font-size:22px;font-weight:900;color:var(--rose)}
+.pre-hi{margin:0;font-size:19px;font-weight:900;color:var(--rose)}
 .pre-pic{width:min(220px,62vw);height:auto;display:block;margin:6px auto 0}
 .pre-plant{transform-origin:120px 132px;animation:sway 2.6s ease-in-out infinite alternate}
 .pre-spark{animation:twinkle 1.8s ease-in-out infinite alternate}
