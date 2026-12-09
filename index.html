@@ -382,14 +382,14 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .iq .in{grid-area:n;display:flex;align-items:center;gap:8px}
 .iq b{font-size:15px}
 .iq .il{font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--tint);color:var(--sub)}
-.iq.match .il{background:color-mix(in srgb,var(--leaf) 18%,transparent);color:var(--leaf)}
-.iq.diff .il{background:color-mix(in srgb,var(--rose) 16%,transparent);color:var(--rose)}
-.iq.mid .il{background:#fbf1cf;color:#9a7a10}
-.iq.split .il{background:#ece6fb;color:#7a62c4}
+.iq.match .il{background:#fde4ec;color:#c95a80}
+.iq.diff .il{background:#e1f1fa;color:#4a8db5}
+.iq.mid .il{background:#e3f3e7;color:#4f9466}
+.iq.split .il{background:#efeafb;color:#8a74c9}
 .iq .isub{grid-area:s;font-size:12px;color:var(--sub);line-height:1.4}
 .ibar{grid-area:b;margin-top:6px;height:10px;border-radius:10px;background:#ececec;overflow:hidden}
-.ibar i{display:block;height:100%;border-radius:10px;background:var(--leaf)}
-.iq.diff .ibar i{background:var(--rose)}.iq.mid .ibar i{background:#e2b93b}.iq.split .ibar i{background:#a994e6}
+.ibar i{display:block;height:100%;border-radius:10px;background:#f4a6bd}
+.iq.diff .ibar i{background:#9fd0ea}.iq.mid .ibar i{background:#9fd4ad}.iq.split .ibar i{background:#c3b4ef}
 .iq .ic{grid-area:c;width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--sub);display:grid;place-items:center;font-size:11px;transition:transform .2s}
 .iq[open] .ic{transform:rotate(180deg)}
 .iq .iask{margin:2px 0 8px;font-weight:700;font-size:15px}
@@ -1050,7 +1050,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210014605';
+  const APP_VER = '20261210032058';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
