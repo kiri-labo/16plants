@@ -259,10 +259,11 @@ ul.list li{margin:6px 0}
 .sec:first-child{border-top:0;padding-top:0}
 .sec h3{font-size:15px;margin:0 0 4px;color:var(--rose)}
 .sec p{margin:0}
-.matchbox{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;width:100%;text-align:left;background:var(--tint);border:0;border-radius:20px;padding:12px 14px;color:var(--ink);font:inherit;line-height:1.7}
+.matchbox{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:0;color:var(--ink);font:inherit;line-height:inherit}
 .matchbox .mmore{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--rose)}
-.matchbox,.nbi,.mmatch{cursor:pointer;transition:transform .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
-.matchbox:active,.nbi:active,.mmatch:active{transform:scale(.97)}
+.matchbox,.nbi,.mmatch{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nbi,.mmatch{transition:transform .12s}
+.nbi:active,.mmatch:active{transform:scale(.97)}
 .matchbox svg,.matchbox b,.matchbox span{pointer-events:none}
 .matchbox svg{width:96px;height:auto}
 .matchbox b{display:block;color:var(--leaf);font-size:15px}
@@ -338,7 +339,7 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
     </div>
     <div class="panel">
       <h2>相性のいい植物</h2>
-      <button class="matchbox" id="matchBtn"><div id="mchar"></div><div><b id="mname"></b><span id="mtext"></span><span class="mmore">タップして図鑑で見る →</span></div></button>
+      <button class="matchbox" id="matchBtn"><div id="mchar"></div><div><b id="mname"></b><span id="mtext"></span><span class="mmore">図鑑で見る →</span></div></button>
     </div>
     <div class="panel">
       <h2>トークテーマ</h2>
@@ -1042,7 +1043,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210012600';
+  const APP_VER = '20261210012737';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
