@@ -391,7 +391,7 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .iq .ic{grid-area:c;width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--sub);display:grid;place-items:center;font-size:11px;transition:transform .2s}
 .iq[open] .ic{transform:rotate(180deg)}
 .iq .iask{margin:2px 0 8px;font-weight:700;font-size:15px}
-.iq .ih{margin:8px 0 2px;font-size:13px;font-weight:700;color:var(--rose)}
+.iq .ih{margin:4px 0 2px;font-size:13px;font-weight:700;color:var(--rose)}
 .iq ul{margin:0 0 6px;padding-left:1.2em;font-size:14px}
 .ibody{background:var(--tint);border-radius:16px;padding:12px 14px 6px;margin:0 0 16px}
 .iq .iname{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--sub)}
@@ -1031,8 +1031,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
       const split = sc.length > 1 && Math.max(...sc) - Math.min(...sc) >= 25;
       const [cls, lab] = split ? ['mid', 'ばらつき'] : v >= 60 ? ['match', '強め'] : v <= 40 ? ['diff', '控えめ'] : ['mid', 'ふつう'];
       return `<details class="iq ${cls}"><summary><span class="in"><b>${SHORT[n] || esc(it.name)}</b><span class="il">${lab}</span></span><span class="isub">${esc(it.name)}</span><span class="ic" aria-hidden="true">▼</span><span class="ibar"><i style="width:${Math.max(4, v)}%"></i></span></summary>` +
-        `<div class="ibody"><p class="iask">💬「${esc(it.ask[0])}」</p><p class="ih">👀 見たいこと</p><ul>${it.watch.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` +
-        (it.ask[1] ? `<p class="ih">💬 ほかに聞けること</p><ul><li>${esc(it.ask[1])}</li></ul>` : '') + `</div></details>`;
+        `<div class="ibody"><p class="ih">💬 聞いてみる</p><ul>${it.ask.map(w => `<li>「${esc(w)}」</li>`).join('')}</ul><p class="ih">👀 見たいこと</p><ul>${it.watch.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div></details>`;
     }).join('');
     $('unknown').innerHTML = MAAI.unknowable.map(x => `<li>${esc(x)}</li>`).join('');
     const dimWord = (k, v) => { const d = MAAI.dims[k]; return v > 0 ? d.plusName : d.minusName; };
@@ -1049,7 +1048,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210014020';
+  const APP_VER = '20261210014219';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
