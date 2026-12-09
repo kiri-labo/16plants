@@ -368,6 +368,23 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .nhead h1{font-size:clamp(24px,6.6vw,32px);line-height:1.3;margin:6px 0 8px}
 .nhead p{color:var(--sub);margin:0}
 .dev{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--sub);border:1.5px solid var(--line);border-radius:6px;padding:1px 8px}
+.iq{border-top:2px dotted var(--line)}
+.iq:first-child{border-top:0}
+.iq summary{display:grid;grid-template-columns:5.4em 1fr auto;align-items:center;gap:8px;min-height:50px;cursor:pointer;list-style:none}
+.iq summary::-webkit-details-marker{display:none}
+.iq .im{font-size:20px;font-weight:900;text-align:center}
+.iq.match .im{color:var(--leaf)}.iq.diff .im{color:var(--rose)}.iq.mid .im{color:var(--sub)}
+.iq b{font-size:15px}
+.ibar{height:10px;border-radius:10px;background:var(--line);overflow:hidden}
+.ibar i{display:block;height:100%;border-radius:10px;background:var(--leaf)}
+.iq.diff .ibar i{background:var(--rose)}.iq.mid .ibar i{background:#e2b93b}
+.iq .il{font-size:12px;font-weight:700;color:var(--sub);min-width:4.4em;text-align:right}
+.iq.match .il{color:var(--leaf)}.iq.diff .il{color:var(--rose)}
+.iq[open] summary .il::after{content:" ▲"}.iq:not([open]) summary .il::after{content:" ▼";opacity:.5}
+.iq .iask{margin:2px 0 8px;font-weight:700;font-size:15px}
+.iq .ih{margin:8px 0 2px;font-size:13px;font-weight:700;color:var(--rose)}
+.iq ul{margin:0 0 6px;padding-left:1.2em;font-size:14px}
+.iq .iname{margin:6px 0 12px;font-size:12px;color:var(--sub)}
 .item{padding:16px 0;border-top:2px dotted var(--line)}
 .item:first-child{border-top:0;padding-top:0}
 .ihead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -428,11 +445,11 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
       <button class="back" id="noteBack">← 結果に戻る</button> <button class="back" id="toList">診断した人の一覧 →</button>
       <span class="dev">開発者メニュー</span>
       <h1>メモ</h1>
-      <p>理想の恋人像の6つの素質と、今回の答え方を照らし合わせたメモです。点数ではなく、次のデートで確かめたいことリストとして使ってください。</p>
+      <p>答えから見えた、この人の傾向メモです。気になるところはデートで確かめてね。</p>
     </div>
     <div class="panel" id="compat"></div>
     <div class="panel" id="flagsum"></div>
-    <div class="panel"><h2>理想の6つの素質チェック</h2><div id="ideal"></div></div>
+    <div class="panel"><h2>理想の6つの素質チェック</h2><p class="small">タップすると、デートで見たいことと聞けることが開きます。</p><div id="ideal"></div></div>
     <div class="panel">
       <h2>回答一覧</h2>
       <p class="small">選んだ答えと、その答えから読み取れる傾向です。気になった答えは「なんでそれにしたの？」と聞いてみると、話が広がります。</p>
@@ -997,15 +1014,15 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
       $('flagsum').innerHTML = `<h2>答えの判定</h2><div class="tally">${['good', 'ok', 'hmm', 'red'].map(k => `<div class="f-${k}"><b>${cnt[k]}</b>${F.labels[k]}</div>`).join('')}</div><p><b>${esc(verdict)}</b></p>` +
         (warn.length ? `<h3 style="font-size:16px;margin:14px 0 4px">ここでこう答える男は、ちょっと注意</h3>` + warn.map(p => `<div class="flagitem f-${p.f[0]}"><span class="fh">Q${p.i + 1}：${F.labels[p.f[0]]}</span>「${esc(p.o.t.replace(/[「」]/g, ''))}」<br>${esc(p.f[1])}</div>`).join('') : '<p>気になる答えはゼロ。逆に完璧すぎて怪しい…？</p>');
     }
-    $('ideal').innerHTML = MAAI.ideal.map(it => {
+    /* 6つの素質: ひと目でわかるよう、短い名前・メーター・◎○△だけを並べ、見たい行動と質問はタップで開く */
+    const SHORT = ['思いやり', '仲直り力', '自分の軸', '愛情表現', '引っぱる力', '伸びしろ'];
+    $('ideal').innerHTML = MAAI.ideal.map((it, n) => {
       const sc = it.axes.map(x => res.score[x]), v = Math.round(sc.reduce((s, x) => s + x, 0) / sc.length);
       const split = sc.length > 1 && Math.max(...sc) - Math.min(...sc) >= 25;
-      const hiA = it.axes[sc.indexOf(Math.max(...sc))], loA = it.axes[sc.indexOf(Math.min(...sc))];
-      const [cls, lab, why] = split ? ['mid', '一部は一致', `「${axisLabel(hiA)}」は強め、「${axisLabel(loA)}」は控えめと、素質の中で差がありました。`]
-        : v >= 60 ? ['match', '一致する傾向', 'この素質につながる答えが多く見られました。']
-        : v <= 40 ? ['diff', '違うかも', 'この素質とは違うスタイルの答えが多め。実際の行動で確かめてみましょう。']
-        : ['mid', '答えからは判断しにくい', 'どちらとも言えない答え方でした。会話と行動から見ていきたい部分です。'];
-      return `<div class="item"><div class="ihead"><h3>${esc(it.name)}</h3><span class="tag ${cls}">${lab}</span></div><p class="why">${why}（${it.axes.map(a => axisLabel(a) + ' ' + res.score[a]).join('・')}）</p><h4>次のデートで見たい行動</h4><ul>${it.watch.map(w => `<li>${esc(w)}</li>`).join('')}</ul><h4>自然に聞ける質問</h4><ul>${it.ask.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
+      const [cls, lab] = split ? ['mid', 'ばらつき'] : v >= 60 ? ['match', '強め'] : v <= 40 ? ['diff', '控えめ'] : ['mid', 'ふつう'];
+      return `<details class="iq ${cls}"><summary><b>${SHORT[n] || esc(it.name)}</b><span class="ibar"><i style="width:${Math.max(4, v)}%"></i></span><span class="il">${lab}</span></summary>` +
+        `<p class="iask">💬「${esc(it.ask[0])}」</p><p class="ih">👀 見たいこと</p><ul>${it.watch.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` +
+        (it.ask[1] ? `<p class="ih">💬 ほかに聞けること</p><ul><li>${esc(it.ask[1])}</li></ul>` : '') + `<p class="iname">${esc(it.name)}</p></details>`;
     }).join('');
     $('unknown').innerHTML = MAAI.unknowable.map(x => `<li>${esc(x)}</li>`).join('');
     const dimWord = (k, v) => { const d = MAAI.dims[k]; return v > 0 ? d.plusName : d.minusName; };
