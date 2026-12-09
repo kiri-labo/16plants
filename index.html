@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>16 PLANTS 性格診断</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="description" content="20問の恋愛シチュエーションに答えるだけ。あなたの恋愛の傾向を、16の植物キャラで診断します。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="16 PLANTS 性格診断">
+<meta property="og:title" content="16 PLANTS 性格診断">
+<meta property="og:description" content="20問の恋愛シチュエーションに答えるだけ。あなたの恋愛の傾向を、16の植物キャラで診断します。">
+<meta property="og:image" content="https://kiri-labo.github.io/16plants/thumb.png">
+<meta property="og:url" content="https://kiri-labo.github.io/16plants/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE  light, positive, casual; a game you pass across the table on a date
+   IDEA   a little flower shop shelf: every type is a potted plant with a face
+   PICTURE the 16 potted characters; one large character heads each result
+   COLOUR soft sakura pink ground, deeper rose for actions, leaf green and butter as small accents
+   TYPE   Zen Maru Gothic throughout (900 for titles)
+   LAYOUT one centred column up to 560px; phone first */
+:root{color-scheme:light;--bg:light-dark(#fff6f7,#231a1e);--ink:light-dark(#4a3239,#fbecef);--sub:light-dark(#8a6c74,#cfb4bb);--card:light-dark(#ffffff,#2e2227);--line:light-dark(#f7dde3,#45333b);--pink:light-dark(#ffdbe4,#3b2730);--rose:light-dark(#e0688a,#f4a3b6);--onrose:light-dark(#ffffff,#2a1a20);--leaf:light-dark(#4f9d6b,#8fd1a6);--tint:light-dark(#fff0f3,#35262d);--butter:#ffd77a}
+/* 端末やビューアの設定に関わらず、いつもライトモードで表示する */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:500;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:900;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.wrap{max-width:560px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 40px max(18px,env(safe-area-inset-right))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:999px;border:0;background:var(--rose);color:var(--onrose);font-weight:700;font-size:17px;box-shadow:0 4px 0 color-mix(in srgb,var(--rose) 55%,#7a2a40)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 color-mix(in srgb,var(--rose) 55%,#7a2a40)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.view{display:none}.view.on{display:block}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ 表紙 ============ -->
+<style>
+.cover{background:var(--pink);padding:max(24px,env(safe-area-inset-top)) 0 30px;border-radius:0 0 36px 36px}
+.brand{display:inline-block;font-size:13px;font-weight:700;color:var(--rose);background:var(--card);border-radius:999px;padding:3px 14px}
+.shelf{display:flex;justify-content:center;align-items:flex-end;margin:14px -6px 0;height:clamp(130px,36vw,170px);border-bottom:6px solid color-mix(in srgb,var(--rose) 35%,transparent);border-radius:0 0 4px 4px}
+.shelf svg{height:100%;width:auto;flex:0 1 auto;margin:0 -10px}
+.shelf svg:nth-child(2),.shelf svg:nth-child(4){height:84%}
+.shelf svg:nth-child(1),.shelf svg:nth-child(5){height:72%}
+.shelf svg{animation:sway 3.2s ease-in-out infinite alternate;transform-origin:50% 100%}
+.shelf svg:nth-child(even){animation-delay:-1.6s}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.cover h1{font-size:clamp(30px,8.4vw,42px);line-height:1.3;margin:22px 0 10px;text-wrap:balance}
+.cover p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.chips span{background:var(--card);border-radius:999px;padding:4px 13px;font-size:13px;font-weight:700}
+.cover .btn{width:100%}
+.nick{display:grid;gap:6px;margin:0 0 14px;font-size:13px;font-weight:700}
+.nick input{font:inherit;font-size:16px;font-weight:500;min-height:50px;border:2px solid transparent;border-radius:16px;padding:0 16px;background:var(--card);color:var(--ink)}
+.nick input:focus{outline:none;border-color:var(--rose)}
+.card{background:var(--card);border-radius:26px;padding:22px 20px;margin-top:16px}
+.card h2{font-size:20px;margin:0 0 10px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;margin:8px 0;align-items:start}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--rose);font-weight:900;display:grid;place-items:center;font-size:14px}
+.zoo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 6px}
+.zoo div{text-align:center;font-size:13px;font-weight:700;line-height:1.3}
+.zoo svg{width:100%;height:auto;display:block}
+.note{font-size:13px;color:var(--sub);margin-top:16px;line-height:1.75}
+</style>
+<section class="view on" id="v-start">
+  <div class="cover">
+    <div class="wrap" style="padding-bottom:0">
+      <span class="brand">16 PLANTS 性格診断</span>
+      <div class="shelf" id="shelf" aria-hidden="true"></div>
+      <h1>あなたは、どんな花を咲かせる人？</h1>
+      <p>旅行、仕事、友達、恋人。20のなんでもない場面への答えから、あなたの性格や恋愛の傾向と、そっくりな植物キャラがわかります。</p>
+      <div class="chips"><span>全20問（＋追加10問）</span><span>約5〜10分</span><span>登録なし</span><span>16の植物キャラ</span></div>
+      <label class="nick" for="nickIn"><span>ニックネーム</span><input id="nickIn" type="text" maxlength="12" autocomplete="off" placeholder="例：はなこ"></label>
+      <button class="btn" id="go">診断をはじめる</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <h2>みんなで遊ぶなら</h2>
+      <ol class="steps">
+        <li>このページのURLを送って、それぞれのスマホで答える</li>
+        <li>結果の「URLをコピー」で、お互いの結果を送り合う</li>
+        <li>結果の最後の「トークテーマ」で、話を広げる</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>16の植物キャラ</h2>
+      <p class="small" style="margin:-4px 0 10px">タップすると、そのタイプの説明が見られます。</p>
+      <div class="zoo" id="zoo"></div>
+    </div>
+    <p class="note">どの選択肢にも正解はありません。いちばん近いものを、直感で選んでください。この診断は科学的に検証された心理検査ではなく、会話のきっかけと自己理解のための遊びです。</p>
+  </div>
+</section>
+
+<!-- ============ 質問 ============ -->
+<style>
+.top{position:sticky;top:0;z-index:2;background:var(--bg);padding:max(12px,env(safe-area-inset-top)) 0 10px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.back{background:none;border:0;min-height:44px;padding:0 8px 0 0;color:var(--sub);font-size:15px;font-weight:700}
+.back:disabled{opacity:.35;cursor:default}
+.count{font-variant-numeric:tabular-nums;color:var(--sub);font-size:14px;font-weight:700}
+.count b{color:var(--rose);font-size:20px}
+.bar{position:relative;height:10px;background:var(--line);border-radius:10px;margin-top:6px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--rose);border-radius:10px;transition:width .35s ease}
+.qcard{background:var(--card);border-radius:28px;padding:24px 18px 18px;margin-top:12px;box-shadow:0 6px 24px color-mix(in srgb,var(--rose) 12%,transparent)}
+.qcard.in{animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.scene{display:inline-block;font-size:13px;font-weight:700;color:var(--leaf);background:color-mix(in srgb,var(--leaf) 14%,transparent);border-radius:999px;padding:3px 13px}
+.qtext{font-size:clamp(18px,5vw,21px);line-height:1.65;margin:12px 0 18px;font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:12px;text-align:left;width:100%;min-height:60px;padding:12px 14px;background:var(--tint);border:2px solid transparent;border-radius:18px;font-size:16px;line-height:1.55;font-weight:500;transition:background .15s,border-color .15s,transform .1s}
+.opt .k{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--rose);font-weight:900;font-size:15px}
+@media (hover:hover){.opt:hover{border-color:color-mix(in srgb,var(--rose) 45%,transparent)}}
+.opt:active{transform:scale(.98)}
+.opt.sel{background:var(--rose);color:var(--onrose);border-color:var(--rose)}
+.opt.sel .k{background:var(--onrose);color:var(--rose)}
+.hint{font-size:13px;color:var(--sub);text-align:center;margin-top:16px}
+.extra{background:var(--card);border:2px dashed color-mix(in srgb,var(--leaf) 50%,transparent);border-radius:22px;padding:16px 18px;margin-top:16px;text-align:center}
+.extra p{margin:0 0 12px;font-weight:700}
+.extra .small{font-weight:500;margin:-6px 0 12px}
+.extra .btn{width:100%;background:var(--leaf);box-shadow:0 4px 0 color-mix(in srgb,var(--leaf) 60%,#1d3b28)}
+.anshead{font-size:15px;font-weight:900;color:var(--leaf);margin:18px 0 0;padding-top:14px;border-top:2px solid var(--line)}
+</style>
+<section class="view" id="v-quiz">
+  <div class="wrap">
+    <div class="top">
+      <div class="toprow">
+        <button class="back" id="back">← 前の質問</button>
+        <div class="count"><b id="qn">1</b> / <span id="qt">20</span></div>
+      </div>
+      <div class="bar"><i id="barfill" style="width:0"></i></div>
+    </div>
+    <div class="qcard" id="qcard">
+      <span class="scene" id="scene"></span>
+      <h2 class="qtext" id="qtext"></h2>
+      <div class="opts" id="opts"></div>
+    </div>
+    <p class="hint">迷ったら、最初に浮かんだものを。</p>
+  </div>
+</section>
+
+<!-- ============ 結果の前: 追加10問の案内 ============ -->
+<section class="view" id="v-pre">
+  <div class="wrap" style="padding-top:max(40px,env(safe-area-inset-top))">
+    <div class="extra" style="margin-top:0">
+      <p>20問おつかれさまでした！</p>
+      <p class="small">あと10問答えると、もっとくわしい結果になります。約3〜5分。</p>
+      <button class="btn" id="preExtra">追加の10問に答える</button>
+      <button class="btn ghost" id="preSkip" style="width:100%;margin-top:12px">このまま結果を見る</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 結果 ============ -->
+<style>
+.rhead{background:var(--pink);padding:max(18px,env(safe-area-inset-top)) 0 26px;border-radius:0 0 36px 36px;text-align:center}
+.hero{width:min(230px,60vw);height:auto;display:block;margin:0 auto;animation:sway 3.2s ease-in-out infinite alternate;transform-origin:50% 100%}
+.plant{display:inline-block;background:var(--card);color:var(--leaf);font-weight:900;border-radius:999px;padding:3px 16px;font-size:15px;margin-top:6px}
+.rhead .small{font-size:13px;color:var(--sub);margin:12px 0 0}
+.rhead h1{font-size:clamp(28px,8vw,38px);line-height:1.3;margin:2px 0 6px;text-wrap:balance}
+.rhead .cc{font-size:16px;font-weight:700;color:var(--rose);margin:0}
+.code{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.code span{min-width:42px;height:42px;border-radius:12px;background:var(--card);display:grid;place-items:center;font-weight:900;font-size:19px;color:var(--rose)}
+.panel{background:var(--card);border-radius:26px;padding:22px 18px;margin-top:16px}
+.panel h2{font-size:19px;margin:0 0 10px}
+.panel p{margin:0 0 12px}
+.panel p:last-child{margin-bottom:0}
+.lead1{font-size:17px}
+.hl{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--butter) 60%,transparent) 0)}
+.aru{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.aru li{background:var(--tint);border-radius:16px;padding:10px 14px 10px 40px;position:relative}
+.aru li::before{content:"";position:absolute;left:14px;top:17px;width:14px;height:10px;border-radius:14px 0 14px 0;background:var(--leaf);transform:rotate(-20deg)}
+.radar{position:relative;height:270px;margin:4px -4px 8px}
+.radar svg{position:absolute;inset:0;width:100%;height:100%}
+.radar text{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.radar .v{fill:var(--rose)}
+.radar .b{fill:var(--rose)}
+.small{font-size:13px;color:var(--sub)}
+.dim{margin:14px 0}
+.dimrow{display:grid;grid-template-columns:5.4em 1fr 5.4em;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.dimrow .r{text-align:right}
+.track{position:relative;height:12px;border-radius:12px;background:var(--tint)}
+.track i{position:absolute;top:0;bottom:0;background:var(--rose);border-radius:12px}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;border-radius:2px;background:var(--line)}
+.dimnote{font-size:13px;color:var(--sub);margin-top:3px}
+.best{display:grid;gap:10px;margin:12px 0 0;padding:0;list-style:none}
+.best li{background:var(--tint);border-radius:16px;padding:12px 14px;line-height:1.6}
+.best .bq{display:block;font-size:12px;font-weight:900;color:var(--sub)}
+.best .bt{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--leaf)}
+.nb{margin-top:16px;padding-top:14px;border-top:2px dotted var(--line)}
+.nb h3{margin:0 0 4px;font-size:15px}
+.nbl{display:grid;gap:8px;margin-top:10px}
+.nbi{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;width:100%;text-align:left;background:var(--tint);border:0;border-radius:16px;padding:8px 14px;color:var(--ink);min-height:64px}
+.nbi svg{width:56px;height:auto}
+.nbi b{display:block;font-size:15px}
+.nbi span{font-size:13px;color:var(--sub)}
+ul.list{margin:0;padding-left:1.2em}
+ul.list li{margin:6px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+.sec{padding:14px 0;border-top:2px dotted var(--line)}
+.sec:first-child{border-top:0;padding-top:0}
+.sec h3{font-size:15px;margin:0 0 4px;color:var(--rose)}
+.sec p{margin:0}
+.matchbox{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.matchbox svg{width:96px;height:auto}
+.matchbox b{display:block;color:var(--leaf);font-size:15px}
+.qs{padding:0;margin:0;list-style:none}
+.qs li{background:var(--tint);border-radius:18px 18px 18px 4px;padding:10px 14px;margin:8px 0;font-weight:700}
+.flag{background:var(--tint);border-radius:16px;padding:12px 14px;font-size:14px;margin-top:14px}
+.actions{display:grid;gap:12px;margin-top:22px}
+.actions .btn{width:100%}
+.sharedbar{background:var(--card);border:2px dashed color-mix(in srgb,var(--rose) 45%,transparent);border-radius:22px;padding:16px 18px;margin-top:16px;text-align:center}
+.sharedbar p{margin:0 0 12px;font-weight:700}
+.sharedbar .btn{width:100%}
+.lock{text-align:center;margin-top:18px}
+.ver{background:none;border:0;min-height:44px;padding:0 12px;color:var(--sub);opacity:.6;font-size:13px;font-weight:500;letter-spacing:.02em}
+#lockform{display:flex;gap:8px;justify-content:center;margin-top:6px}
+#lockform input{font:inherit;font-size:16px;width:10em;min-height:44px;border:2px solid var(--line);border-radius:999px;padding:0 16px;background:var(--card);color:var(--ink)}
+#lockform .btn{min-height:44px;padding:0 18px;font-size:15px}
+.copied{font-size:13px;color:var(--rose);text-align:center;min-height:1.4em;font-weight:700}
+textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card);color:var(--ink);display:none}
+</style>
+<section class="view" id="v-result">
+  <div class="rhead">
+    <div class="wrap" style="padding-bottom:0">
+      <div id="hero"></div>
+      <span class="plant" id="tplant"></span>
+      <p class="small" id="who">あなたは</p>
+      <h1 id="tname"></h1>
+      <p class="cc" id="tcatch"></p>
+      <div class="code" id="code"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="sharedbar" id="sharedbar" hidden>
+      <p>友達からシェアされた診断結果です。あなたは何タイプ？</p>
+      <button class="btn" id="mine">自分も診断してみる</button>
+    </div>
+    <div class="panel">
+      <h2>どんな人？</h2>
+      <div id="summary"></div>
+      <div id="flags"></div>
+    </div>
+    <div class="panel">
+      <h2>7つの芽の育ち具合</h2>
+      <div class="radar"><svg id="radar" role="img" aria-label="7つの傾向の強さを芽の高さで表したグラフ"></svg></div>
+      <div id="sprout"></div>
+      <p class="small" style="margin-top:16px;padding-top:12px;border-top:2px dotted var(--line)">答えを7つの「芽」（傾向）に分けたグラフです。背の高い芽ほど、答えの中にその傾向がよく出ています。点線より上なら強め、下なら控えめ。芽は育つにつれて、双葉（50未満）→つぼみ（50〜69）→花（70以上）と変わります。能力の高さではなく、この診断だけの目安です。</p>
+    </div>
+    <div class="panel">
+      <h2>あなたらしい答え</h2>
+      <p class="small">選んだ答えの中から、芽がいちばん大きく育ったものを選びました。</p>
+      <ul class="best" id="best"></ul>
+    </div>
+    <div class="panel">
+      <h2>このタイプのあるある</h2>
+      <p class="small" id="aruNote" hidden>答えに合わせて、当てはまりそうなものを選んでいます。</p>
+      <ul class="aru" id="aru"></ul>
+    </div>
+    <div class="panel">
+      <h2>4つの間合い</h2>
+      <div id="dims"></div>
+      <div id="nb"></div>
+    </div>
+    <div class="panel">
+      <div class="grid2">
+        <div><h2>ここが素敵</h2><ul class="list" id="good"></ul></div>
+        <div><h2>ここは気をつけて</h2><ul class="list" id="care"></ul></div>
+      </div>
+    </div>
+    <div class="panel"><h2>恋愛モードのとき</h2><div id="secs"></div></div>
+    <div class="panel">
+      <h2>このタイプの上手な育て方</h2>
+      <p class="small">パートナーや友達に見せてあげてください。</p>
+      <ul class="aru" id="tips"></ul>
+    </div>
+    <div class="panel">
+      <h2>相性のいい植物</h2>
+      <div class="matchbox"><div id="mchar"></div><div><b id="mname"></b><span id="mtext"></span></div></div>
+    </div>
+    <div class="panel">
+      <h2>トークテーマ</h2>
+      <p class="small">結果を見せ合ったら、このお題でお互いに話してみてください。あなたの結果に合わせて選んでいます。</p>
+      <ul class="qs" id="deep"></ul>
+    </div>
+    <div class="actions">
+      <button class="btn" id="share">結果をシェア用にコピー</button>
+      <div class="copied" id="copied" aria-live="polite"></div>
+      <textarea id="fallback" readonly aria-label="結果テキスト"></textarea>
+      <button class="btn ghost" id="seeAll">ほかのタイプも見てみる</button>
+      <button class="btn ghost" id="again">もう一度診断する</button>
+      <button class="btn ghost" id="openNote" hidden>開く</button>
+    </div>
+
+    <p class="note">この結果は、答え方の傾向をもとにした読み物です。人柄や相性を決めつけるものではないので、会話のネタとして楽しんでください。</p>
+
+  </div>
+</section>
+
+<div class="lock wrap" id="devfoot">
+      <button class="ver" id="lockbtn" aria-expanded="false">ver 1.3.0</button>
+      <form id="lockform" hidden><input id="lockin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="開発者コード" aria-label="開発者コード"><button class="btn" type="submit">OK</button></form>
+      <div class="small" id="lockmsg" aria-live="polite"></div>
+    </div>
+
+<!-- ============ 開発者メニュー（辛口ノート） ============ -->
+<style>
+.nhead{padding:max(16px,env(safe-area-inset-top)) 0 4px}
+.nhead h1{font-size:clamp(24px,6.6vw,32px);line-height:1.3;margin:6px 0 8px}
+.nhead p{color:var(--sub);margin:0}
+.dev{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--sub);border:1.5px solid var(--line);border-radius:6px;padding:1px 8px}
+.item{padding:16px 0;border-top:2px dotted var(--line)}
+.item:first-child{border-top:0;padding-top:0}
+.ihead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.item h3{font-size:17px;margin:0}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:2px 11px;white-space:nowrap}
+.tag.match{background:color-mix(in srgb,var(--leaf) 20%,transparent)}
+.tag.diff{background:color-mix(in srgb,var(--rose) 20%,transparent)}
+.tag.mid{background:var(--tint)}
+.item .why{font-size:14px;color:var(--sub);margin:4px 0 8px}
+.item h4{font-size:13px;margin:10px 0 2px;color:var(--rose)}
+.item ul{margin:0;padding-left:1.2em;font-size:15px}
+.cmp{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center}
+.pct{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;margin:4px 0 16px}
+.ring{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--rose) calc(var(--p)*1%),var(--tint) 0);display:grid;place-items:center}
+.ring span{width:92px;height:92px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;gap:1px;font-size:34px;font-weight:900;color:var(--rose);font-variant-numeric:tabular-nums}
+.ring small{font-size:15px}
+.word{display:block;font-size:22px;font-weight:900}
+.rank{margin-top:14px}
+.rank summary{cursor:pointer;font-weight:700;color:var(--rose);min-height:40px;display:flex;align-items:center}
+.rrow{display:grid;grid-template-columns:6.5em 1fr 3em;gap:8px;align-items:center;font-size:14px;padding:3px 6px;border-radius:10px}
+.rrow.me{background:var(--tint);font-weight:900}
+.rbar{height:10px;border-radius:10px;background:var(--tint)}
+.rrow.me .rbar{background:var(--card)}
+.rbar i{display:block;height:100%;border-radius:10px;background:var(--rose)}
+.rv{text-align:right;font-variant-numeric:tabular-nums}
+.cmp svg{width:110px;height:auto}
+.stars{color:var(--rose);font-size:20px;letter-spacing:2px;font-weight:900}
+.cmp b{display:block;font-size:16px}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 14px}
+.tally div{border-radius:14px;padding:8px 4px;text-align:center;font-size:12px;font-weight:700;line-height:1.3}
+.tally b{display:block;font-size:22px}
+.f-good{background:color-mix(in srgb,var(--leaf) 18%,transparent)}
+.f-ok{background:var(--tint)}
+.f-hmm{background:color-mix(in srgb,var(--butter) 45%,transparent)}
+.f-red{background:color-mix(in srgb,var(--rose) 25%,transparent)}
+.flagitem{border-radius:16px;padding:10px 14px;margin:8px 0;font-size:15px}
+.flagitem .fh{font-size:12.5px;font-weight:900;display:block;margin-bottom:2px}
+.fbadge{display:inline-block;font-size:12.5px;font-weight:900;border-radius:999px;padding:2px 10px;margin-top:8px}
+.fcom{font-size:14.5px;margin:6px 0 0;line-height:1.7}
+.ans{padding:14px 0;border-top:2px dotted var(--line)}
+.ans:first-child{border-top:0;padding-top:4px}
+.ans .qh{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--sub);font-weight:700}
+.ans .qh b{color:var(--rose)}
+.ans .qq{font-size:14px;color:var(--sub);margin:2px 0 8px;line-height:1.6}
+.pick{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;background:var(--rose);color:var(--onrose);border-radius:14px;padding:9px 12px;font-weight:700;line-height:1.5}
+.pick .k,.other .k{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--onrose);color:var(--rose);font-weight:900;font-size:14px}
+.pick.none{background:var(--tint);color:var(--sub)}
+.leans{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.leans span{font-size:12.5px;font-weight:700;background:var(--tint);border-radius:999px;padding:2px 10px}
+.ans details{margin-top:8px;font-size:14px}
+.ans summary{cursor:pointer;color:var(--sub);font-weight:700;min-height:32px;display:flex;align-items:center}
+.other{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;padding:5px 0;color:var(--sub)}
+.other .k{background:var(--tint)}
+</style>
+<section class="view" id="v-note">
+  <div class="wrap">
+    <div class="nhead">
+      <button class="back" id="noteBack">← 結果に戻る</button> <button class="back" id="toList">診断した人の一覧 →</button>
+      <span class="dev">開発者メニュー</span>
+      <h1>メモ</h1>
+      <p>理想の恋人像の6つの素質と、今回の答え方を照らし合わせたメモです。点数ではなく、次のデートで確かめたいことリストとして使ってください。</p>
+    </div>
+    <div class="panel" id="compat"></div>
+    <div class="panel" id="flagsum"></div>
+    <div class="panel"><h2>理想の6つの素質チェック</h2><div id="ideal"></div></div>
+    <div class="panel">
+      <h2>回答一覧</h2>
+      <p class="small">選んだ答えと、その答えから読み取れる傾向です。気になった答えは「なんでそれにしたの？」と聞いてみると、話が広がります。</p>
+      <div id="answers"></div>
+    </div>
+    <div class="panel">
+      <h2>回答だけではわからないこと</h2>
+      <p class="small">ここは時間をかけて、実際の行動で見ていくしかない部分です。</p>
+      <ul class="list" id="unknown"></ul>
+    </div>
+    <div class="actions"><button class="btn ghost" id="noteBack2">結果に戻る</button></div>
+  </div>
+</section>
+
+<section class="view" id="v-devlist">
+  <div class="wrap">
+    <div class="nhead">
+      <button class="back" id="dlBack">← もどる</button> <span class="dev">開発者メニュー</span>
+      <h1>診断した人の一覧</h1>
+      <p>この端末で開いた結果が、新しい順に並びます。相手から送られた結果のURLを開くか、この端末で答えてもらうと追加されます。タップすると辛口ノートが開きます。</p>
+    </div>
+    <button class="btn ghost jgo" id="toJudge">判定モード（30問の選択肢を判定する）</button>
+    <div class="panel" id="dlList"></div>
+    <div class="actions"><button class="btn ghost" id="dlCopy">一覧をテキストでコピー</button><div class="copied" id="dlMsg" aria-live="polite"></div></div>
+  </div>
+</section>
+<section class="view" id="v-judge">
+  <div class="wrap">
+    <div class="nhead">
+      <button class="back" id="jgBack">← もどる</button> <span class="dev">開発者メニュー</span>
+      <h1>判定モード</h1>
+      <p>30問それぞれの答えについて、「この答えをする人、どう？」を直感でタップしてください。理由があれば、ひと言メモも残せます。途中でやめても、この端末に保存されます。</p>
+      <div class="jprog"><span id="jgCount">0</span> / 120</div>
+    </div>
+    <div id="jgList"></div>
+    <div class="actions">
+      <button class="btn" id="jgCopy">判定をコピーして送る</button>
+      <div class="copied" id="jgMsg" aria-live="polite"></div>
+      <textarea id="jgFallback" readonly aria-label="判定テキスト"></textarea>
+      <button class="btn ghost" id="jgReset">判定をぜんぶ消す</button>
+    </div>
+  </div>
+</section>
+<style>
+.jgo{width:100%;margin-top:14px}
+.jprog{margin-top:10px;font-weight:900;color:var(--rose);font-variant-numeric:tabular-nums}
+.jq{background:var(--card);border-radius:22px;padding:18px 16px;margin-top:14px}
+.jq h2{font-size:16px;line-height:1.6;margin:4px 0 6px}
+.jq .scene{font-size:12px;font-weight:900;color:var(--leaf)}
+.jo{padding:12px 0;border-top:2px dotted var(--line)}
+.jo .t{display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:15px;line-height:1.55}
+.jo .t b{color:var(--rose)}
+.jr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.jr button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:700;padding:0 2px}
+.jr button[aria-pressed="true"].good{background:#e3f3e8;border-color:var(--leaf);color:#2f6a45}
+.jr button[aria-pressed="true"].ok{background:#fff5d6;border-color:#e2b93b;color:#7a5a00}
+.jr button[aria-pressed="true"].hmm{background:#ffe6d6;border-color:#f09a5e;color:#8a4210}
+.jr button[aria-pressed="true"].red{background:#ffdbe4;border-color:var(--rose);color:#9b2348}
+.jo .memo{margin-top:6px;background:none;border:0;color:var(--sub);font-size:13px;min-height:36px;padding:0}
+.jo input{width:100%;margin-top:6px;font:inherit;font-size:16px;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink)}
+textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card);color:var(--ink);display:none}
+</style>
+<style>
+.dl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-top:2px dotted var(--line)}
+.dl:first-child{border-top:0}
+.dl .op{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;background:none;border:0;padding:0;text-align:left;color:var(--ink);min-height:56px}
+.dl svg{width:56px;height:auto}
+.dl b{display:block;font-size:16px}
+.dl .meta{font-size:13px;color:var(--sub)}
+.dl .pc{font-weight:900;color:var(--rose);font-size:18px;font-variant-numeric:tabular-nums;margin-right:2px}
+.dl .del{background:none;border:0;min-width:44px;min-height:44px;color:var(--sub);font-size:18px}
+.empty{color:var(--sub);text-align:center;padding:18px 0}
+</style>
+<div id="toast" class="toast" role="status" hidden></div>
+<div class="modal" id="typeModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mdName">
+    <div class="mbar"><h2 class="mtitle">16タイプ図鑑</h2><button class="mnav" id="mdClose" aria-label="閉じる">×</button></div>
+    <div class="strip" id="mdStrip" role="tablist" aria-label="タイプを選ぶ"></div>
+    <div class="mscroll" id="mdScroll">
+      <p class="mempty" id="mdEmpty">気になるタイプをタップすると、ここに説明が出ます。</p>
+      <div id="mdDetail">
+      <div class="mhead"><div id="mdChar" class="mchar"></div><span class="plant" id="mdPlant"></span><h2 id="mdName"></h2><p class="cc" id="mdCatch"></p><div class="mcode" id="mdCode"></div></div>
+      <div class="mbody" id="mdBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.zc{background:none;border:0;padding:4px 0;border-radius:14px;text-align:center;font-size:13px;font-weight:700;line-height:1.3;color:var(--ink)}
+.zc:active{transform:scale(.95)}
+@media (hover:hover){.zc:hover{background:var(--tint)}}
+.zc svg{width:100%;height:auto;display:block}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(40,20,28,.45);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
+.sheet{background:var(--bg);width:min(560px,100%);height:min(82svh,760px);max-height:100%;border-radius:28px;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(60,20,35,.28);animation:fuwa .42s cubic-bezier(.22,1.2,.36,1) both}
+.modal{animation:fadein .3s ease both}
+@keyframes fuwa{0%{opacity:0;transform:translateY(16px) scale(.9)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes fadein{from{background:rgba(40,20,28,0)}to{background:rgba(40,20,28,.45)}}
+@media (prefers-reduced-motion:reduce){.sheet,.modal{animation:none}}
+.mbar{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 12px 0 20px}
+.mtitle{font-size:18px;margin:0}
+.strip{flex:0 0 auto;display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 14px 10px;border-bottom:2px dotted var(--line);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.ti{flex:0 0 auto;width:64px;scroll-snap-align:center;background:none;border:2px solid transparent;border-radius:16px;padding:4px 0 6px;text-align:center;font-size:11px;white-space:nowrap;letter-spacing:-.03em;font-weight:700;line-height:1.25;color:var(--ink);position:relative}
+.ti svg{width:52px;height:auto;display:block;margin:0 auto 2px}
+.ti[aria-selected=true]{background:var(--card);border-color:var(--rose)}
+.ti .me{position:absolute;top:0;right:2px;background:var(--rose);color:var(--onrose);font-size:10.5px;border-radius:999px;padding:0 6px}
+.mempty{color:var(--sub);text-align:center;padding:40px 10px;margin:0}
+.mnav{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:24px;line-height:1;color:var(--ink)}
+.mscroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 18px max(24px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.mhead{text-align:center;background:var(--pink);border-radius:24px;padding:10px 14px 18px;margin-top:4px}
+.mchar svg{width:150px;height:auto;display:block;margin:0 auto}
+.mhead h2{font-size:clamp(24px,7vw,30px);line-height:1.3;margin:8px 0 4px}
+.mhead .cc{color:var(--rose);font-weight:700;margin:0}
+.mcode{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mcode span{background:var(--card);border-radius:12px;padding:4px 10px;font-size:12.5px;font-weight:700}
+.mcode b{color:var(--rose);margin-right:4px}
+.mbody{padding:16px 2px 6px}
+.mbody h3{font-size:16px;color:var(--rose);margin:20px 0 8px}
+.mbody p{margin:0}
+.mmatch{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:0;border-radius:18px;padding:10px 12px;font-size:14.5px;color:var(--ink);line-height:1.65}
+.mmatch svg{width:84px;height:auto}
+.mmatch b{display:block;color:var(--leaf);font-size:15px}
+</style>
+
+<style>.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,420px);background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;font-size:14px;font-weight:700;z-index:9;text-align:center}</style>
+<script src="data.js?v=27deefdc"></script>
+<script src="chars.js?v=3018a2fe"></script>
+<script src="logic.js?v=596d0511"></script>
+<script src="friend.enc.js?v=e8f1d74c"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const Q = MAAI.questions, N = Q.length, C = MAAI.CORE || N, L = 'ABCD', T = MAAI.types;
+  let st = { view: 'start', i: 0, end: C, answers: Array(N).fill(null), nick: '', notes: {} };
+  const coreDone = () => st.answers.slice(0, C).every(a => a != null), extraDone = () => st.answers.slice(C).every(a => a != null);
+  let res = null, lock = false;
+  /* 開発者メニュー: 結果ページ下の「ver」をタップ → コード入力 → friend.enc.js を復号できたときだけ開く。
+     コードは端末に覚えておく（ほかの人の端末には残らない） */
+  let unlocked = false;
+  const b64 = t => Uint8Array.from(atob(t), ch => ch.charCodeAt(0));
+  async function unlock(code) {
+    const E = MAAI.friendEnc; code = String(code || '').normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!E || !code || !crypto?.subtle) return false;
+    try {
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(E.salt), iterations: E.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(E.iv) }, key, b64(E.ct));
+      MAAI.friend = JSON.parse(new TextDecoder().decode(plain)); unlocked = true; return true;
+    } catch (e) { return false; }
+  }
+  const canNote = () => unlocked;
+  const toast = msg => { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 5000); };
+  const refreshAccess = () => {
+    $('openNote').hidden = true;
+    if (st.view === 'result' && st.shared) $('sharedbar').hidden = canNote();
+  };
+  /* 合言葉は記号・大文字小文字を無視して照合する。#dev-合言葉（英数字だけ）のリンクを開いても解除できる */
+  const devHash = () => { const m = /^#(dev|judge)-([A-Za-z0-9]+)$/.exec(location.hash || ''); return m ? m[2] : null; };
+  const judgeHash = () => /^#judge-/.test(location.hash || '');
+  const tryHash = async () => {
+    const h = devHash(); if (!h) return false; const toJ = judgeHash();
+    if (await unlock(h)) {
+      try { localStorage.setItem('maai-dev', h); } catch (e) { }
+      setHash(''); refreshAccess();
+      if (toJ) show('judge'); else if (coreDone()) show('note'); else toast('開発者モードをONにしました。結果ページの「ver」から開けます');
+      return true;
+    }
+    setHash(''); return false;
+  };
+  window.addEventListener('hashchange', tryHash);
+  (async () => { if (await tryHash()) return; let c = null; try { c = localStorage.getItem('maai-dev'); } catch (e) { } if (c && await unlock(c)) { refreshAccess(); saveHist(); } })();
+  $('lockbtn').addEventListener('click', () => {
+    if (canNote()) return show(st.view === 'result' ? 'note' : 'devlist');
+    const f = $('lockform'); f.hidden = !f.hidden; $('lockbtn').setAttribute('aria-expanded', String(!f.hidden)); if (!f.hidden) $('lockin').focus();
+  });
+  $('lockform').addEventListener('submit', async e => {
+    e.preventDefault();
+    const code = $('lockin').value.trim(); $('lockmsg').textContent = '確認中…';
+    if (await unlock(code)) {
+      try { localStorage.setItem('maai-dev', code); } catch (err) { }
+      $('lockin').value = ''; $('lockmsg').textContent = ''; $('lockform').hidden = true; refreshAccess(); saveHist(); show(st.view === 'result' ? 'note' : 'devlist');
+    } else { $('lockmsg').textContent = 'コードがちがいます'; }
+  });
+  /* 結果のURL共有: 20問の答え(0〜3)を #r-xxxxxxxxxxxxxxxxxxxx としてURLに入れる。個人情報は含まない */
+  /* シェア用URLは GitHub Pages の公開サイト。結果は t/タイプ.html を通して、LINEなどでタイプ別のサムネイルが出るようにする */
+  const SHARE_BASE = 'https://kiri-labo.github.io/16plants/';
+  const shareUrl = (code, key) => SHARE_BASE + 't/' + code.toLowerCase() + '.html#' + key;
+  /* ニックネームはUTF-8の16進でURLの末尾に付ける（#r-答え-16進）。URLに使える文字だけで表すため */
+  const toHex = t => [...new TextEncoder().encode(t)].map(b => b.toString(16).padStart(2, '0')).join('');
+  const fromHex = (h, max = 12) => { try { return new TextDecoder().decode(Uint8Array.from(h.match(/../g) || [], x => parseInt(x, 16))).slice(0, max); } catch (e) { return ''; } };
+  /* URLの形: #r-答え(20桁、追加10問まで答えたら30桁) -N名前(16進)。古い形（#r-答え-16進）や、理由つきの形も読める */
+  const digits = a => a.slice(0, C).join('') + (a.slice(C).every(x => x != null) && a.length > C ? a.slice(C).join('') : '');
+  const enc = (a, nick = st.nick) => 'r-' + digits(a) + (nick ? '-N' + toHex(nick) : '');
+  const dec = h => {
+    const m = /^#?r-([0-3]{20}(?:[0-3]{10})?)((?:-[0-9A-Za-z]+)*)$/.exec(h || ''); if (!m) return null;
+    const answers = Array(N).fill(null); m[1].split('').forEach((d, i) => { if (i < N) answers[i] = +d; });
+    let nick = ''; const notes = {};
+    m[2].split('-').filter(Boolean).forEach(seg => {
+      let x;
+      if ((x = /^N([0-9a-f]+)$/.exec(seg))) nick = fromHex(x[1]);
+      else if (/^W\d\d[0-9a-f]+$/.test(seg)) { /* 以前の「理由ひとこと」は読み飛ばす */ }
+      else if (/^[0-9a-f]+$/.test(seg)) nick = fromHex(seg);
+    });
+    return { answers, nick, notes };
+  };
+  const nickOf = () => st.nick ? st.nick + 'さん' : '';
+  const setHash = v => { try { history.replaceState(null, '', v ? '#' + v : location.pathname + location.search); } catch (e) { if (v) location.hash = v; } };
+
+  $('shelf').innerHTML = ['LCTP', 'AETP', 'LETP', 'ACTF', 'ACSF'].map(k => MAAI.drawChar(k)).join('');
+  const ZK = Object.keys(T);
+  $('zoo').innerHTML = ZK.map(k => `<button class="zc" data-k="${k}" aria-label="${esc(T[k].plant)}タイプの説明を見る">${MAAI.drawChar(k)}<span>${esc(T[k].plant)}</span></button>`).join('');
+  /* タイプ図鑑のポップアップ（診断結果ではなく、そのタイプだけの説明） */
+  let tk = null, lastFocus = null, mine = null;
+  function renderStrip() {
+    $('mdStrip').innerHTML = ZK.map(k => `<button class="ti" role="tab" data-k="${k}" aria-selected="${k === tk}">${k === mine ? '<span class="me">あなた</span>' : ''}${MAAI.drawChar(k)}${esc(T[k].plant)}</button>`).join('');
+  }
+  function openSheet() {
+    const md = $('typeModal'); if (md.hidden) lastFocus = document.activeElement;
+    md.hidden = false; document.body.style.overflow = 'hidden'; $('mdClose').focus();
+  }
+  function selectType(k) {
+    tk = k;
+    document.querySelectorAll('#mdStrip .ti').forEach(b => b.setAttribute('aria-selected', String(b.dataset.k === k)));
+    $('mdEmpty').hidden = !!k; $('mdDetail').hidden = !k;
+    if (!k) return;
+    const t = T[k], m = T[t.match];
+    $('mdChar').innerHTML = MAAI.drawChar(k);
+    $('mdPlant').textContent = t.plant + 'タイプ';
+    $('mdName').textContent = t.name;
+    $('mdCatch').textContent = t.catch;
+    $('mdCode').innerHTML = k.split('').map((c, i) => { const dd = MAAI.dims['abcd'[i]]; return `<span><b>${c}</b>${c === dd.plus ? dd.plusName : dd.minusName}</span>`; }).join('');
+    $('mdBody').innerHTML = `<p>${esc(t.summary)}</p>` +
+      `<h3>あるある</h3><ul class="aru">${t.aruaru.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` +
+      `<div class="grid2"><div><h3>ここが素敵</h3><ul class="list">${t.good.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>ここは気をつけて</h3><ul class="list">${t.care.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` +
+      `<h3>上手な育て方</h3><ul class="aru">${t.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` +
+      `<h3>相性のいいタイプ</h3><button class="mmatch" data-k="${t.match}">${MAAI.drawChar(t.match)}<span><b>${esc(m.plant)}タイプ（${esc(m.name)}）</b>${esc(t.matchText)}</span></button>`;
+    $('mdScroll').scrollTop = 0;
+    document.querySelector(`#mdStrip .ti[data-k="${k}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }
+  /* 図鑑: openType(k) はそのタイプを選んだ状態で、openGallery() は何も選ばずに一覧だけ見せて開く */
+  function openType(k) { mine = null; renderStrip(); openSheet(); selectType(k); }
+  function openGallery(own) { mine = own || null; tk = null; renderStrip(); openSheet(); selectType(null); $('mdStrip').scrollLeft = 0; if (mine) document.querySelector(`#mdStrip .ti[data-k="${mine}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest' }); }
+  function closeType() { $('typeModal').hidden = true; document.body.style.overflow = ''; tk = null; lastFocus?.focus?.(); }
+  const stepType = n => selectType(ZK[((tk ? ZK.indexOf(tk) : -1) + n + ZK.length) % ZK.length]);
+  $('zoo').addEventListener('click', e => { const b = e.target.closest('.zc'); if (b) openType(b.dataset.k); });
+  $('mdStrip').addEventListener('click', e => { const b = e.target.closest('.ti'); if (b) selectType(b.dataset.k); });
+  $('typeModal').addEventListener('click', e => {
+    if (e.target.id === 'typeModal') return closeType();
+    const mb = e.target.closest('.mmatch'); if (mb) selectType(mb.dataset.k);
+  });
+  $('mdClose').addEventListener('click', closeType);
+  $('seeAll').addEventListener('click', () => openGallery(MAAI.compute(st.answers).code));
+  document.addEventListener('keydown', e => { if ($('typeModal').hidden) return; if (e.key === 'Escape') closeType(); if (e.key === 'ArrowLeft') stepType(-1); if (e.key === 'ArrowRight') stepType(1); });
+
+  function show(v) {
+    st.view = v;
+    document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.id === 'v-' + v));
+    window.scrollTo(0, 0);
+    if (v === 'quiz') renderQ();
+    if (v === 'result') renderResult();
+    setHash(v === 'result' && coreDone() ? enc(st.answers) : '');
+    $('sharedbar').hidden = !(v === 'result' && st.shared && !canNote());
+    refreshAccess();
+    $('who').textContent = st.nick ? st.nick + 'さんは' : st.shared ? 'この人は' : 'あなたは';
+    $('devfoot').hidden = !(v === 'start' || v === 'result');
+    if (v === 'result') { saveHist(); }
+    if (v === 'devlist') renderList();
+    if (v === 'judge') { if (!canNote()) return show('start'); renderJudge(); }
+    if (v === 'note') { if (!canNote()) return show('result'); renderNote(); }
+  }
+
+  /* 選択肢の並びは質問ごとにシャッフル（「Aが安全」などと読まれないように）。回答はもとの番号で保存するので、URLや辛口ノートはそのまま。
+     #q番号 で開いた確認モードではシャッフルしない（コメントのA〜Dとずれないように） */
+  function orderOf(i) {
+    const n = Q[i].o.length, base = [...Array(n).keys()];
+    if (st.preview) return base;
+    st.ord = st.ord || {};
+    const cur = st.ord[i];
+    if (Array.isArray(cur) && cur.length === n) return cur;
+    for (let j = n - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [base[j], base[r]] = [base[r], base[j]]; }
+    return (st.ord[i] = base);
+  }
+  function renderQ() {
+    const q = Q[st.i];
+    $('qn').textContent = st.i + 1; $('qt').textContent = st.end;
+    $('barfill').style.width = (st.i / st.end * 100) + '%';
+    $('back').disabled = false;
+    $('back').textContent = st.i === 0 ? '← はじめに戻る' : st.i === C ? '← 結果に戻る' : '← 前の質問';
+    $('scene').textContent = q.scene;
+    $('qtext').textContent = q.q;
+    $('opts').innerHTML = orderOf(st.i).map((k, pos) => { const o = q.o[k];
+      return `<button class="opt${st.answers[st.i] === k ? ' sel' : ''}" data-k="${k}"><span class="k">${L[pos]}</span><span>${esc(o.t)}</span></button>`; }).join('');
+    const c = $('qcard'); c.classList.remove('in'); void c.offsetWidth; c.classList.add('in');
+  }
+
+  $('opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b || lock) return;
+    lock = true;
+    st.answers[st.i] = +b.dataset.k;
+    document.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === b));
+    $('barfill').style.width = ((st.i + 1) / st.end * 100) + '%';
+    setTimeout(() => { lock = false; advance(); }, 260);
+  });
+  function advance() {
+    if (st.i < st.end - 1) { st.i++; renderQ(); window.scrollTo(0, 0); }
+    else show(st.end === C && !st.shared && !extraDone() ? 'pre' : 'result');
+  }
+
+  $('preSkip').addEventListener('click', () => show('result'));
+  $('back').addEventListener('click', () => { if (st.i === C && st.end === N) show('result'); else if (st.i > 0) { st.i--; renderQ(); } else show('start'); });
+  $('preExtra').addEventListener('click', () => { st.end = N; st.i = C + Math.max(0, st.answers.slice(C).findIndex(a => a == null)); show('quiz'); });
+  $('go').addEventListener('click', () => { st.shared = false; st.preview = false; st.end = C; st.nick = $('nickIn').value.trim().slice(0, 12); st.notes = st.notes || {}; st.i = st.answers.slice(0, C).findIndex(a => a == null); if (st.i < 0) st.i = 0; show('quiz'); });
+  const resetAll = () => { st.ord = {}; st.preview = false; st.answers = Array(N).fill(null); st.i = 0; st.end = C; st.shared = false; st.nick = ''; st.notes = {}; $('nickIn').value = ''; show('start'); };
+  $('again').addEventListener('click', resetAll);
+  $('mine').addEventListener('click', resetAll);
+  $('share').addEventListener('click', async () => {
+    const rc = MAAI.compute(st.answers), url = shareUrl(rc.code, enc(st.answers)), t = rc.type;
+    const msg = `${st.nick ? st.nick + 'の結果は' : '診断結果は'}、${t.plant}タイプ「${t.name}」だったよ！🌱\n${t.catch}\n\n▼くわしい結果はここから\n${url}`;
+    try { await navigator.clipboard.writeText(msg); $('copied').textContent = 'コピーしました！LINEなどにそのまま貼って送れます'; }
+    catch (e) { const f = $('fallback'); f.value = msg; f.style.display = 'block'; f.style.height = '140px'; f.focus(); f.select(); $('copied').textContent = 'コピーできなかったので、下のURLを長押しでコピーしてください'; }
+  });
+  $('openNote').addEventListener('click', () => show('note'));
+  $('noteBack').addEventListener('click', () => show('result'));
+  $('noteBack2').addEventListener('click', () => show('result'));
+
+  /* 診断した人の一覧: 開発者モードの端末にだけ、開いた結果を保存する（この端末の中だけ。ほかの人には見えない） */
+  const HK = 'maai-history';
+  const loadHist = () => { try { const v = JSON.parse(localStorage.getItem(HK) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+  const storeHist = list => { try { localStorage.setItem(HK, JSON.stringify(list.slice(0, 200))); } catch (e) { } };
+  function calcPct(answers, code) {
+    const F = MAAI.friend; if (!F) return null;
+    const fl = answers.map((k, i) => k == null ? null : F.flags[i][k][0]).filter(Boolean);
+    const ans = fl.length ? fl.reduce((t, f) => t + { good: 1, ok: .6, hmm: .3, red: 0 }[f], 0) / fl.length * 100 : 50;
+    return Math.max(5, Math.min(99, Math.round((15 + F.compat[code][0] * 15) * .4 + ans * .6)));
+  }
+  function saveHist() {
+    if (!canNote() || st.view !== 'result' || !coreDone()) return;
+    const key = enc(st.answers), list = loadHist(), now = Date.now();
+    const base = 'r-' + st.answers.slice(0, C).join('') + '|' + (st.nick || '');
+    const i = list.findIndex(x => x.key === key || x.base === base);
+    const item = { key, base, nick: st.nick || '', answers: digits(st.answers), notes: st.notes || {}, code: MAAI.compute(st.answers).code, at: i >= 0 ? list[i].at : now, seen: now };
+    if (i >= 0) list.splice(i, 1);
+    list.unshift(item); storeHist(list);
+  }
+  const when = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  function renderList() {
+    const list = loadHist().filter(x => typeof x.answers === 'string' && /^[0-3]{20}([0-3]{10})?$/.test(x.answers) && T[x.code]);
+    $('dlList').innerHTML = list.length ? list.map((x, i) => { const t = T[x.code], pct = calcPct(x.answers.split('').map(Number), x.code);
+      return `<div class="dl"><button class="op" data-i="${i}">${MAAI.drawChar(x.code)}<span><b>${esc(x.nick || 'ニックネームなし')}</b><span class="meta">${esc(t.plant)}タイプ（${esc(t.name)}）・${x.answers.length > C ? '30問・' : ''}${when(x.at)}</span></span></button><span>${pct == null ? '' : `<span class="pc">${pct}</span><span class="meta">%</span>`}</span><button class="del" data-i="${i}" aria-label="${esc(x.nick || 'この結果')}を一覧から消す">×</button></div>`; }).join('')
+      : '<p class="empty">まだだれもいません。相手から送られた結果のURLを開くと、ここに追加されます。</p>';
+    $('dlList').dataset.n = list.length;
+    renderList.cur = list;
+  }
+  $('dlList').addEventListener('click', e => {
+    const list = renderList.cur || [];
+    const d = e.target.closest('.del');
+    if (d) { const x = list[+d.dataset.i]; storeHist(loadHist().filter(y => y.key !== x.key)); renderList(); return; }
+    const o = e.target.closest('.op');
+    if (o) { const x = list[+o.dataset.i], a = Array(N).fill(null); x.answers.split('').forEach((d, j) => { if (j < N) a[j] = +d; }); st = { view: 'result', i: C - 1, end: C, answers: a, nick: x.nick, notes: x.notes || {}, shared: true }; res = MAAI.compute(st.answers); show('note'); }
+  });
+  $('dlBack').addEventListener('click', () => show(coreDone() ? 'result' : 'start'));
+  $('toList').addEventListener('click', () => show('devlist'));
+  $('dlCopy').addEventListener('click', async () => {
+    const list = renderList.cur || [];
+    const txt = list.map(x => `${x.nick || 'ニックネームなし'}\t${T[x.code].plant}タイプ\t${calcPct(x.answers.split('').map(Number), x.code) ?? ''}%\t${when(x.at)}\t${shareUrl(x.code, x.key)}`).join('\n') || '（まだだれもいません）';
+    try { await navigator.clipboard.writeText(txt); $('dlMsg').textContent = 'コピーしました'; } catch (err) { $('dlMsg').textContent = 'この端末ではコピーできませんでした'; }
+  });
+  /* 判定モード: 本人に、各選択肢を「いい感じ／ふつう／ちょっと気になる／要注意」で判定してもらう。この端末だけに保存し、コピーして送ってもらう */
+  const JK = 'maai-judge', JL = [['good', 'いいね！'], ['ok', 'まあアリ'], ['hmm', 'うーん…'], ['red', '嫌！']], JC = { good: 'g', ok: 'o', hmm: 'h', red: 'r' };
+  const loadJ = () => { try { const v = JSON.parse(localStorage.getItem(JK) || '{}'); return { r: v.r || {}, c: v.c || {} }; } catch (e) { return { r: {}, c: {} }; } };
+  const saveJ = j => { try { localStorage.setItem(JK, JSON.stringify(j)); } catch (e) { } };
+  const jCount = j => { $('jgCount').textContent = Object.keys(j.r).length; };
+  function renderJudge() {
+    const j = loadJ();
+    $('jgList').innerHTML = Q.map((q, i) => `<div class="jq"><span class="scene">Q${i + 1}　${esc(q.scene)}</span><h2>${esc(q.q)}</h2>` +
+      q.o.map((o, k) => { const key = i + '-' + k, v = j.r[key], c = j.c[key] || '';
+        return `<div class="jo" data-key="${key}"><div class="t"><b>${L[k]}</b><span>${esc(o.t)}</span></div>` +
+          `<div class="jr">${JL.map(([id, lb]) => `<button class="${id}" data-v="${id}" aria-pressed="${v === id}">${lb}</button>`).join('')}</div>` +
+          (c ? '' : `<button class="memo">＋ひと言メモ</button>`) + `<input type="text" placeholder="ひと言メモ（なくてもOK）" value="${esc(c)}"${c ? '' : ' hidden'}></div>`; }).join('') + '</div>').join('');
+    jCount(j);
+  }
+  $('jgList').addEventListener('click', e => {
+    const jo = e.target.closest('.jo'); if (!jo) return;
+    if (e.target.closest('.memo')) { e.target.closest('.memo').hidden = true; const inp = jo.querySelector('input'); inp.hidden = false; inp.focus(); return; }
+    const b = e.target.closest('.jr button'); if (!b) return;
+    const j = loadJ(), key = jo.dataset.key;
+    if (j.r[key] === b.dataset.v) delete j.r[key]; else j.r[key] = b.dataset.v;
+    saveJ(j); jo.querySelectorAll('.jr button').forEach(x => x.setAttribute('aria-pressed', String(j.r[key] === x.dataset.v))); jCount(j);
+  });
+  $('jgList').addEventListener('input', e => {
+    const jo = e.target.closest('.jo'); if (!jo || e.target.tagName !== 'INPUT') return;
+    const j = loadJ(), v = e.target.value.trim(); if (v) j.c[jo.dataset.key] = v.slice(0, 200); else delete j.c[jo.dataset.key]; saveJ(j);
+  });
+  function judgeText() {
+    const j = loadJ(), lb = Object.fromEntries(JL);
+    const lines = ['【16 PLANTS 判定】' + Object.keys(j.r).length + ' / 120'];
+    Q.forEach((q, i) => { lines.push('', `Q${i + 1} ${q.q}`); q.o.forEach((o, k) => { const key = i + '-' + k; lines.push(`${L[k]} ${lb[j.r[key]] || '未判定'}${j.c[key] ? '（' + j.c[key] + '）' : ''}｜${o.t}`); }); });
+    const code = Q.map((q, i) => q.o.map((_, k) => JC[j.r[i + '-' + k]] || '-').join('')).join('.');
+    lines.push('', 'JUDGE1:' + code);
+    return lines.join('\n');
+  }
+  $('toJudge').addEventListener('click', () => show('judge'));
+  $('jgBack').addEventListener('click', () => show('devlist'));
+  $('jgCopy').addEventListener('click', async () => {
+    const txt = judgeText();
+    try { await navigator.clipboard.writeText(txt); $('jgMsg').textContent = 'コピーしました！LINEなどにそのまま貼って送れます'; }
+    catch (err) { const f = $('jgFallback'); f.value = txt; f.style.display = 'block'; f.focus(); f.select(); $('jgMsg').textContent = 'コピーできなかったので、下の文章を長押しでコピーしてください'; }
+  });
+  $('jgReset').addEventListener('click', () => { if (!$('jgReset').dataset.sure) { $('jgReset').dataset.sure = '1'; $('jgReset').textContent = 'もう一度押すと、ぜんぶ消えます'; setTimeout(() => { delete $('jgReset').dataset.sure; $('jgReset').textContent = '判定をぜんぶ消す'; }, 4000); return; } saveJ({ r: {}, c: {} }); delete $('jgReset').dataset.sure; $('jgReset').textContent = '判定をぜんぶ消す'; renderJudge(); });
+  const axisLabel = id => MAAI.axes.find(a => a.id === id).label;
+
+  /* 総合分析: タイプ説明 → いちばん育った芽（実際の回答を引用）→ まだつぼみの芽。数字やほかの人との比較は出さず、その人の7つの芽の中での大きさを言葉で表す */
+  const hiWord = v => v >= 75 ? 'ひときわ大きく育っていました' : v >= 60 ? 'しっかり大きく育っていました' : 'ほかの芽より少しだけ大きめでした';
+  const loWord = v => v <= 25 ? 'まだ出たばかりの小さな双葉でした' : v <= 40 ? 'まだ双葉でした' : 'ほかの芽より少しだけ小さめでした';
+  function buildSummary(r, forCopy) {
+    const out = [{ t: r.type.summary, lead: true }];
+    const [a1, a2] = r.top, lo = r.low[0], ev = MAAI.evidence(r, a1);
+    let s = `${forCopy ? r.answered + '問の答えを7つの「芽」（傾向）に分けてみると' : '7つの芽のうち'}、いちばん目立つのは「${axisLabel(a1)}」。${hiWord(r.score[a1])}。${MAAI.axisNotes[a1].hi}`;
+    if (ev) s += `${Q[ev.qi].scene}の場面で「${ev.o.t.replace(/[「」]/g, '')}」を選んだあたりに、それがよく出ています。`;
+    s += `その次に大きかったのは「${axisLabel(a2)}」です。`;
+    out.push({ t: s });
+    if (r.score[lo] < 45) out.push({ t: `いちばん小さかったのは「${axisLabel(lo)}」で、${loWord(r.score[lo])}。${MAAI.axisNotes[lo].lo}ほかの芽を先に育ててきただけなので、弱点というより伸びしろです。` });
+    return out;
+  }
+
+  function sections(r) {
+    const d = r.dims, S = MAAI.sections, p = k => d[k].plus;
+    let conflict = S.conflict[p('c') ? 'T' : 'S'];
+    if (r.score.rep >= 60) conflict += '答えからは、自分から歩み寄って関係を戻そうとする傾向がはっきり出ています。';
+    else if (r.score.rep <= 38) conflict += '仲直りのきっかけは、相手や時間にまかせることが多いかも。';
+    if (r.score.core >= 60) conflict += '相手の不機嫌に引きずられにくい、どっしり感もあります。';
+    let love = S.love[p('b') ? 'E' : 'C'];
+    if (r.score.love >= 62) love += '相手を喜ばせることそのものを楽しめるのが、いちばんの強み。';
+    let dist = S.distance[p('c') ? 'T' : 'S'];
+    dist += r.score.core >= 58 ? '自分の世界をしっかり持っているので、相手にも同じ自由をあげられます。' : r.score.core <= 40 ? 'つながりを感じられる時間が多いほど、安心して咲けるタイプ。' : '近さと自由のバランスを、相手に合わせて調整できます。';
+    return [
+      ['喧嘩やすれ違いのとき', conflict],
+      ['愛情表現のスタイル', love],
+      ['パートナーとの距離感', dist],
+      ['デートの計画と決め方', S.plan[(p('a') ? 'L' : 'A') + (p('d') ? 'P' : 'F')]],
+      ['長く付き合うと', S.longterm[(p('b') ? 'E' : 'C') + (p('d') ? 'P' : 'F')]]
+    ];
+  }
+
+  function deepQs(r) {
+    const out = [MAAI.deepQs[r.low[0]][0], MAAI.deepQs[r.top[0]][0], MAAI.deepQs[r.low[1]][1], MAAI.deepQs[r.top[1]][1]];
+    return [...new Set(out)];
+  }
+
+  /* あなたらしい答え: よく育った芽の順に、その芽を2以上伸ばした答えを1つずつ（同じ問題は使わない、総合分析で引用した答えも除く）最大3つ */
+  function bestPicks(r) {
+    const ev = MAAI.evidence(r, r.top[0]), used = new Set(ev ? [ev.qi] : []), out = [];
+    const order = MAAI.axes.map(a => a.id).sort((x, y) => r.score[y] - r.score[x]);
+    for (const ax of order) {
+      if (out.length >= 3) break;
+      let b = null;
+      r.picks.forEach(p => { if (used.has(p.qi)) return; const v = p.o.s[ax] || 0; if (v >= 2 && (!b || v > (b.o.s[ax] || 0))) b = p; });
+      if (b) { used.add(b.qi); out.push({ p: b, ax }); }
+    }
+    return out;
+  }
+  $('nb').addEventListener('click', e => { const b = e.target.closest('.nbi'); if (b) openType(b.dataset.k); });
+  function renderResult() {
+    res = MAAI.compute(st.answers);
+    const r = res, t = r.type, m = T[t.match];
+    $('hero').innerHTML = MAAI.drawChar(r.code, 'hero');
+    $('tplant').textContent = t.plant + 'タイプ';
+    $('tname').textContent = t.name;
+    $('tcatch').textContent = t.catch;
+    $('code').innerHTML = r.code.split('').map(c => `<span>${c}</span>`).join('');
+    const sm = buildSummary(r);
+    $('summary').innerHTML = sm.filter(s => s.lead).map(s => `<p class="lead1">${esc(s.t)}</p>`).join('');
+    $('sprout').innerHTML = sm.filter(s => !s.lead).map(s => `<p>${esc(s.t)}</p>`).join('');
+    const flags = [];
+    if (r.skewed) flags.push('同じ記号の選択肢がかなり多めでした。直感で選んだならそのままで大丈夫。気になったら、もう一度試してみてください。');
+    if (r.answered > C) flags.push('追加の10問まで答えた、30問ぶんの結果です。');
+    if (r.flat) flags.push('7つの芽がほぼ同じくらいに育っている、バランス型でした。タイプの特徴は、ゆるめに当てはまると思ってください。');
+    $('flags').innerHTML = flags.map(f => `<div class="flag">${esc(f)}</div>`).join('');
+    /* まんなか（ほぼ半々）の軸: その文字から作ったあるあるは外し、となりのタイプを出す */
+    const mid = Object.keys(MAAI.dims).filter(k => r.dims[k].close || r.dims[k].tie);
+    const midL = new Set(mid.map(k => r.code['abcd'.indexOf(k)]));
+    let ai = t.aruaru.map((_, i) => i).filter(i => !midL.has((t.aruTag || '')[i]));
+    if (ai.length < 3) ai = ai.concat(t.aruaru.map((_, i) => i).filter(i => !ai.includes(i)).slice(0, 3 - ai.length)).sort((x, y) => x - y);
+    $('aru').innerHTML = ai.map(i => `<li>${esc(t.aruaru[i])}</li>`).join('');
+    $('aruNote').hidden = ai.length === t.aruaru.length;
+    const nb = mid.map(k => { const i = 'abcd'.indexOf(k), def = MAAI.dims[k], alt = r.code[i] === def.plus ? def.minus : def.plus; return { code: r.code.slice(0, i) + alt + r.code.slice(i + 1), name: alt === def.plus ? def.plusName : def.minusName }; });
+    $('nb').innerHTML = nb.length ? `<div class="nb"><h3>となりのタイプ</h3><p class="small">まんなかの軸が反対側に少し傾いていたら、このタイプでした。タップすると説明が見られます。</p><div class="nbl">${nb.map(x => `<button class="nbi" data-k="${x.code}">${MAAI.drawChar(x.code)}<span><b>${esc(T[x.code].plant)}タイプ</b>${esc(x.name)}がもう少し強かったら</span></button>`).join('')}</div></div>` : '';
+    $('best').innerHTML = bestPicks(r).map(({ p, ax }) => `<li><span class="bq">Q${p.qi + 1}・${esc(Q[p.qi].scene)}</span>${esc(p.o.t)}<span class="bt">→ 「${esc(axisLabel(ax))}」の芽が育った答え</span></li>`).join('');
+    $('dims').innerHTML = Object.keys(MAAI.dims).map(k => {
+      const def = MAAI.dims[k], dd = r.dims[k], pct = dd.pct, w = Math.abs(pct - 50);
+      const note = dd.tie ? '答えがちょうど半々だったので、関連する芽の育ち具合で判定しました。' : dd.close ? 'どちらの面も持っている、まんなかタイプ。' : (dd.plus ? def.plusDesc : def.minusDesc) + '傾向が強め。';
+      return `<div class="dim"><div class="dimrow"><span>${def.plus} ${def.plusName}</span><div class="track"><i style="left:${pct > 50 ? 50 - w : 50}%;width:${Math.max(w, 2)}%"></i></div><span class="r">${def.minusName} ${def.minus}</span></div><div class="dimnote">${dd.plus ? def.plusName : def.minusName}：${note}</div></div>`;
+    }).join('');
+    $('good').innerHTML = t.good.map(x => `<li>${esc(x)}</li>`).join('');
+    $('care').innerHTML = t.care.map(x => `<li>${esc(x)}</li>`).join('');
+    $('secs').innerHTML = sections(r).map(([h, p]) => `<div class="sec"><h3>${h}</h3><p>${esc(p)}</p></div>`).join('');
+    $('tips').innerHTML = t.tips.map(x => `<li>${esc(x)}</li>`).join('');
+    $('mchar').innerHTML = MAAI.drawChar(t.match);
+    $('mname').textContent = `${m.plant}タイプ（${m.name}）`;
+    $('mtext').textContent = t.matchText;
+    $('deep').innerHTML = deepQs(r).map(x => `<li>${esc(x)}</li>`).join('');
+    $('copied').textContent = ''; $('fallback').style.display = 'none';
+    drawRadar();
+  }
+
+  const rsvg = $('radar');
+  /* 7つの芽: 傾向ごとに土から芽が伸びる縦グラフ。背の高さ＝その傾向の強さ（0〜100）。点線が50。
+     育つ順に、50未満は双葉、50〜69はつぼみ、70以上は花を先に付ける */
+  function drawRadar() {
+    if (!res || st.view !== 'result') return;
+    const W = rsvg.clientWidth, H = rsvg.clientHeight; if (!W) return;
+    const ax = MAAI.axes, n = ax.length, side = 6, colW = (W - side * 2) / n;
+    const soilY = H - 44, topPad = 40, maxH = soilY - topPad;
+    const leaf = 'var(--leaf)', light = 'color-mix(in srgb,var(--leaf) 55%,#ffffff)';
+    const best = res.top[0];
+    let g = `<rect x="0" y="${soilY}" width="${W}" height="14" rx="7" fill="#d9b49a"/><rect x="0" y="${soilY}" width="${W}" height="5" rx="2.5" fill="#e8cbb5"/>`;
+    const midY = soilY - maxH * .5;
+    g += `<line x1="0" x2="${W}" y1="${midY}" y2="${midY}" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>`;
+    ax.forEach((a, i) => {
+      const v = res.score[a.id], cx = side + colW * (i + .5), h = Math.max(10, v / 100 * maxH), y0 = soilY - h;
+      g += `<path d="M${cx} ${soilY} V${y0 + 4}" stroke="${leaf}" stroke-width="4" stroke-linecap="round"/>`;
+      if (h > 70) { const ly = soilY - h * .45, d = i % 2 ? 1 : -1; g += `<path d="M${cx} ${ly} q${14 * d} -2 ${18 * d} -14 q${-14 * d} -1 ${-18 * d} 14z" fill="${light}"/>`; }
+      let topH;
+      if (v >= 70) {
+        for (let k = 0; k < 5; k++) { const t = k / 5 * Math.PI * 2 - Math.PI / 2; g += `<circle cx="${cx + Math.cos(t) * 7}" cy="${y0 - 6 + Math.sin(t) * 7}" r="6" fill="var(--rose)" opacity=".9"/>`; }
+        g += `<circle cx="${cx}" cy="${y0 - 6}" r="4.5" fill="var(--butter)"/>`; topH = 20;
+      } else if (v >= 50) {
+        g += `<ellipse cx="${cx}" cy="${y0 - 3}" rx="5" ry="8" fill="color-mix(in srgb,var(--rose) 55%,#ffffff)"/><path d="M${cx - 6} ${y0 + 2} q6 4 12 0" stroke="${leaf}" stroke-width="3" fill="none" stroke-linecap="round"/>`; topH = 12;
+      } else {
+        g += `<path d="M${cx} ${y0 + 2} q-16 -2 -18 -14 q14 -1 18 14z" fill="${leaf}"/><path d="M${cx} ${y0 + 2} q16 -2 18 -14 q-14 -1 -18 14z" fill="${leaf}"/>`; topH = 14;
+      }
+      g += `<text x="${cx}" y="${y0 - topH - 8}" text-anchor="middle" class="v"${a.id === best ? ' font-size="15"' : ''}>${v}</text>`;
+      g += `<text x="${cx}" y="${soilY + 32}" text-anchor="middle"${a.id === best ? ' class="b"' : ''}>${a.short}</text>`;
+    });
+    rsvg.innerHTML = g;
+  }
+  const ro = new ResizeObserver(drawRadar); ro.observe(rsvg);
+
+  function renderNote() {
+    if (!res) res = MAAI.compute(st.answers);
+    const F = MAAI.friend;
+    $('compat').hidden = $('flagsum').hidden = !F;
+    if (F) {
+      document.querySelector('#v-note .nhead h1').textContent = F.title;
+      document.querySelector('#v-note .nhead p').textContent = F.intro;
+      const [n, txt] = F.compat[res.code], him = T[res.code], me = T[F.me];
+      const picks = Q.map((q, i) => st.answers[i] == null ? null : { i, q, o: q.o[st.answers[i]], f: F.flags[i][st.answers[i]] }).filter(Boolean);
+      const cnt = { good: 0, ok: 0, hmm: 0, red: 0 }; picks.forEach(p => cnt[p.f[0]]++);
+      /* 相性%の出し方: タイプ同士の相性（★1〜5 → 30〜90%）を4割、20問それぞれの判定（いい感じ1 / ふつう0.6 / ちょっと気になる0.3 / あやしい0）の平均を6割で合わせる */
+      const typePct = k => 15 + F.compat[k][0] * 15;
+      const ansPct = picks.length ? picks.reduce((t, p) => t + { good: 1, ok: .6, hmm: .3, red: 0 }[p.f[0]], 0) / picks.length * 100 : 50;
+      const pct = Math.max(5, Math.min(99, Math.round(typePct(res.code) * .4 + ansPct * .6)));
+      const word = pct >= 80 ? 'かなりアリ' : pct >= 65 ? 'いい感じ' : pct >= 50 ? '様子見' : pct >= 35 ? 'ちょっと不安' : '要注意';
+      const ranking = Object.keys(F.compat).sort((x, y) => F.compat[y][0] - F.compat[x][0]);
+      $('compat').innerHTML = `<h2>${esc(me.plant)} × ${st.nick ? esc(st.nick) + 'さん（' + esc(him.plant) + '）' : esc(him.plant)} の相性</h2>` +
+        `<div class="pct"><div class="ring" style="--p:${pct}"><span>${pct}<small>%</small></span></div><div><b class="word">${word}</b><span class="small">タイプの相性 ${typePct(res.code)}% と、答え ${Math.round(ansPct)}% から計算</span></div></div>` +
+        `<div class="cmp"><div>${MAAI.drawChar(res.code)}</div><div><b>${esc(him.plant)}タイプ（${esc(him.name)}）</b><div class="stars" aria-label="5点中${n}点">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</div><p>${esc(txt)}</p></div></div>` +
+        `<details class="rank"><summary>16タイプとの相性の目安を見る</summary><p class="small">タイプだけで見た目安です。実際の%は、その人の20問の答えで上下します。</p>${ranking.map(k => `<div class="rrow${k === res.code ? ' me' : ''}"><span>${esc(T[k].plant)}</span><div class="rbar"><i style="width:${typePct(k)}%"></i></div><span class="rv">${typePct(k)}%</span></div>`).join('')}</details>`;
+      const warn = picks.filter(p => p.f[0] === 'red').concat(picks.filter(p => p.f[0] === 'hmm'));
+      const verdict = cnt.red >= 3 ? '赤信号がちらほら。いったん冷静に、行動をよく見よう。' : cnt.red + cnt.hmm >= 7 ? '気になるポイントは多め。でも答えはあくまで答え。デートで確かめて。' : cnt.good >= 10 ? 'かなりいい感じ。あとは答えどおりに動く人かどうか。' : 'いいところも気になるところも、ほどほど。ここからが本番。';
+      $('flagsum').innerHTML = `<h2>答えの判定</h2><div class="tally">${['good', 'ok', 'hmm', 'red'].map(k => `<div class="f-${k}"><b>${cnt[k]}</b>${F.labels[k]}</div>`).join('')}</div><p><b>${esc(verdict)}</b></p>` +
+        (warn.length ? `<h3 style="font-size:16px;margin:14px 0 4px">ここでこう答える男は、ちょっと注意</h3>` + warn.map(p => `<div class="flagitem f-${p.f[0]}"><span class="fh">Q${p.i + 1} ${esc(p.q.scene)}：${F.labels[p.f[0]]}</span>「${esc(p.o.t.replace(/[「」]/g, ''))}」<br>${esc(p.f[1])}</div>`).join('') : '<p>気になる答えはゼロ。逆に完璧すぎて怪しい…？</p>');
+    }
+    $('ideal').innerHTML = MAAI.ideal.map(it => {
+      const sc = it.axes.map(x => res.score[x]), v = Math.round(sc.reduce((s, x) => s + x, 0) / sc.length);
+      const split = sc.length > 1 && Math.max(...sc) - Math.min(...sc) >= 25;
+      const hiA = it.axes[sc.indexOf(Math.max(...sc))], loA = it.axes[sc.indexOf(Math.min(...sc))];
+      const [cls, lab, why] = split ? ['mid', '一部は一致', `「${axisLabel(hiA)}」は強め、「${axisLabel(loA)}」は控えめと、素質の中で差がありました。`]
+        : v >= 60 ? ['match', '一致する傾向', 'この素質につながる答えが多く見られました。']
+        : v <= 40 ? ['diff', '違うかも', 'この素質とは違うスタイルの答えが多め。実際の行動で確かめてみましょう。']
+        : ['mid', '答えからは判断しにくい', 'どちらとも言えない答え方でした。会話と行動から見ていきたい部分です。'];
+      return `<div class="item"><div class="ihead"><h3>${esc(it.name)}</h3><span class="tag ${cls}">${lab}</span></div><p class="why">${why}（${it.axes.map(a => axisLabel(a) + ' ' + res.score[a]).join('・')}）</p><h4>次のデートで見たい行動</h4><ul>${it.watch.map(w => `<li>${esc(w)}</li>`).join('')}</ul><h4>自然に聞ける質問</h4><ul>${it.ask.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
+    }).join('');
+    $('unknown').innerHTML = MAAI.unknowable.map(x => `<li>${esc(x)}</li>`).join('');
+    const dimWord = (k, v) => { const d = MAAI.dims[k]; return v > 0 ? d.plusName : d.minusName; };
+    $('answers').innerHTML = Q.map((q, i) => {
+      const k = st.answers[i], o = k == null ? null : q.o[k];
+      if (i >= C && k == null) return i === C ? '<p class="anshead">追加の10問</p><p class="small">まだ答えていません。結果画面の「追加の10問に答える」から進めます。</p>' : '';
+      const head = i === C ? '<p class="anshead">追加の10問</p>' : '';
+      const leans = o ? [...Object.entries(o.s).sort((x, y) => y[1] - x[1]).map(([a, v]) => `${axisLabel(a)} ＋${v}`), ...Object.entries(o.d).map(([d, v]) => dimWord(d, v) + '寄り')] : [];
+      const others = q.o.map((x, j) => j === k ? '' : `<div class="other"><span class="k">・</span><span>${esc(x.t)}</span></div>`).join('');
+      return head + `<div class="ans"><div class="qh"><b>Q${i + 1}</b><span>${esc(q.scene)}</span></div><p class="qq">${esc(q.q)}</p>` +
+        (o ? `<div class="pick"><span class="k">✓</span><span>${esc(o.t)}</span></div>` + (MAAI.friend ? `<span class="fbadge f-${MAAI.friend.flags[i][k][0]}">${MAAI.friend.labels[MAAI.friend.flags[i][k][0]]}</span><p class="fcom">${esc(MAAI.friend.flags[i][k][1])}</p>` : '') + `<div class="leans">${leans.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : `<div class="pick none">未回答</div>`) +
+        `<details><summary>ほかの選択肢を見る</summary>${others}</details></div>`;
+    }).join('');
+  }
+
+  window.claude?.hot?.snapshot?.(() => st);
+  /* 確認用: #q27 のようなリンクで、その番号の質問に直接とぶ */
+  const jumpHash = () => { const m = /^#q(\d{1,2})$/.exec(location.hash || ''); const n = m ? +m[1] : 0; if (n < 1 || n > N) return false; setHash(''); st.shared = false; st.preview = true; st.end = n > C ? N : C; st.i = n - 1; show('quiz'); return true; };
+  window.addEventListener('hashchange', jumpHash);
+  const fromHash = () => { if (jumpHash()) return true; const a = dec(location.hash); if (a) { st = { view: 'result', i: C - 1, end: C, answers: a.answers, nick: a.nick, notes: a.notes, shared: true }; show('result'); return true; } return false; };
+  window.addEventListener('hashchange', fromHash);
+  const start = data => {
+    if (fromHash()) return;
+    if (data && Array.isArray(data.answers) && data.answers.length === N) { st = data; show(st.view || 'start'); }
+  };
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
