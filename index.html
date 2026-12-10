@@ -354,7 +354,7 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
       <p class="small">結果を見せ合ったら、このお題でお互いに話してみてください。あなたの結果に合わせて選んでいます。</p>
       <ul class="qs" id="deep"></ul>
     </div>
-    <button class="cmpcard" id="pairNow" hidden><span class="cmpchars" id="pairNowChars"></span><span class="cmptxt"><span class="small" id="pairNowText"></span><b id="pairNowWord"></b><span class="mmore">くわしくくらべる →</span></span></button>
+    <button class="cmpcard" id="pairNow" hidden><span class="cmpchars" id="pairNowChars"></span><span class="cmptxt"><span class="small" id="pairNowText"></span><b id="pairNowWord"></b><span class="mmore">くわしく見る →</span></span></button>
     <div class="actions" id="actions">
       <button class="btn" id="share">結果をシェア用にコピー</button>
       <p class="small sharehint" id="shareHint">シェアした友達とも、結果をくらべられます🌱</p>
@@ -1198,7 +1198,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210135503';
+  const APP_VER = '20261210135554';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
