@@ -72,3 +72,30 @@ MAAI.evidence = function (res, axis) {
   res.picks.forEach(p => { const v = p.o.s[axis] || 0; if (v >= 2 && (!best || v > (best.o.s[axis] || 0))) best = p; });
   return best;
 };
+
+/* 相性モード: 2人の結果から、ふたりの相性％といいところ・コツを出す（だれとだれでも使える一般向け）
+   先導/寄り添い … 役割が分かれるほど◎（2人の合計が100に近いほど高い）
+   表現/気配り・対話/整理・信念/柔軟 … 近いほど◎（対話/整理はいちばん重く見る）
+   さらに、2人の「想像力・配慮」と「関係修復」の育ち具合を少しだけ足す */
+MAAI.pair = function (A, B) {
+  const p = k => [A.dims[k].pct, B.dims[k].pct];
+  const [a1, a2] = p('a'), [b1, b2] = p('b'), [c1, c2] = p('c'), [d1, d2] = p('d');
+  const sa = 100 - Math.abs(a1 + a2 - 100), sb = 100 - .6 * Math.abs(b1 - b2), sc = 100 - Math.abs(c1 - c2), sd = 100 - .5 * Math.abs(d1 - d2);
+  const base = .25 * sa + .2 * sb + .35 * sc + .2 * sd;
+  const skill = (A.score.emp + A.score.rep + B.score.emp + B.score.rep) / 4;
+  const pct = Math.max(55, Math.min(98, Math.round(78 + 1.6 * (base - 91.6) + .3 * (skill - 47))));
+  const word = pct >= 88 ? '最高のふたり' : pct >= 80 ? 'とても相性がいい' : pct >= 70 ? 'いい感じのふたり' : '伸びしろたっぷり';
+  const goods = [], tips = [];
+  const side = v => v > 56 ? 1 : v < 44 ? -1 : 0;
+  if (sa >= 75) goods.push('引っぱる人と寄り添う人で、役割が自然に分かれるふたり。');
+  else if (side(a1) === 1 && side(a2) === 1) tips.push('ふたりとも引っぱり役。行き先や予定は、交代で決めるとぶつかりにくい。');
+  else if (side(a1) === -1 && side(a2) === -1) tips.push('ふたりとも相手に合わせがち。たまにはどちらかが「こうしたい」を言ってみて。');
+  if (Math.abs(b1 - b2) <= 25) goods.push('気持ちの伝え方が似ていて、愛情がすれ違いにくい。');
+  else tips.push('言葉で伝えたい人と、行動で示したい人。「ありがとう」は言葉と行動の両方で返すと伝わりやすい。');
+  if (Math.abs(c1 - c2) <= 25) goods.push('モヤモヤの片づけ方が同じ。ケンカしても長引きにくい。');
+  else tips.push('すぐ話したい人と、少し整理したい人。「あとで話そう」の時間を決めておくと◎。');
+  if (Math.abs(d1 - d2) <= 25) goods.push('大事にしたいことの感覚が近くて、決めごとがスムーズ。');
+  else goods.push('芯のある人と柔らかい人で、バランスがいいふたり。');
+  if (!tips.length) tips.push('相手の「あたりまえ」をときどき聞いてみると、もっと仲良くなれる。');
+  return { pct, word, goods: goods.slice(0, 3), tips: tips.slice(0, 2) };
+};

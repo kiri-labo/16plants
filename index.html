@@ -83,6 +83,7 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
       <h1>あなたは、どんな花を咲かせる人？</h1>
       <p>旅行、仕事、友達、恋人。20のなんでもない場面への答えから、あなたの性格や恋愛の傾向と、そっくりな植物キャラがわかります。</p>
       <div class="chips"><span>全20問（＋追加10問）</span><span>約5〜10分</span><span>登録なし</span><span>16の植物キャラ</span></div>
+      <div class="invbar" id="invBar" hidden><p id="invText"></p><p class="small">あなたも答えると、ふたりの相性がわかります。</p></div>
       <label class="nick" for="nickIn"><span>ニックネーム<em class="req">必須</em></span><input id="nickIn" type="text" maxlength="12" autocomplete="off" placeholder="例：はなこ" required aria-describedby="nickErr"></label>
       <p class="nickerr" id="nickErr" role="alert" hidden>ニックネームを入れてね（結果やシェアに使います）</p>
       <button class="btn" id="go">診断をはじめる</button>
@@ -302,6 +303,7 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
     </div>
   </div>
   <div class="wrap">
+    <div class="invbar" id="pairNow" hidden><p id="pairNowText"></p><button class="btn" id="pairNowBtn">ふたりの相性を見る</button></div>
     <div class="sharedbar" id="sharedbar" hidden>
       <p>友達からシェアされた診断結果です。あなたは何タイプ？</p>
       <button class="btn" id="mine">自分も診断してみる</button>
@@ -352,6 +354,13 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
       <h2>トークテーマ</h2>
       <p class="small">結果を見せ合ったら、このお題でお互いに話してみてください。あなたの結果に合わせて選んでいます。</p>
       <ul class="qs" id="deep"></ul>
+    </div>
+    <div class="panel pairpanel" id="pairInvite">
+      <h2>だれかと相性を見る</h2>
+      <p class="small">友達や恋人にこのリンクを送って答えてもらうと、ふたりの相性がわかります。</p>
+      <button class="btn" id="invCopy">相性診断にさそう</button>
+      <div class="copied" id="invCopied" aria-live="polite"></div>
+      <textarea id="invFallback" readonly aria-label="さそうテキスト" style="width:100%;display:none;border:2px solid var(--line);border-radius:14px;padding:10px;font:14px/1.6 inherit"></textarea>
     </div>
     <div class="actions">
       <button class="btn" id="share">結果をシェア用にコピー</button>
@@ -458,6 +467,65 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .other{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;padding:5px 0;color:var(--sub)}
 .other .k{background:var(--tint)}
 </style>
+<!-- ============ 相性モード ============ -->
+<section class="view" id="v-pair">
+  <div class="rhead pairhero">
+    <div class="wrap" style="padding-bottom:0">
+      <p class="small">16 PLANTS 相性診断</p>
+      <div class="pairchars" id="pairChars"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="panel">
+      <div class="pct"><div class="ring" id="pairRing"><span id="pairPct"></span></div><div><b class="word" id="pairWord"></b><span class="small" id="pairSub"></span></div></div>
+    </div>
+    <div class="panel">
+      <h2>4つの間合いをくらべる</h2>
+      <div class="plegend" id="pairLegend"></div>
+      <div id="pairDims"></div>
+    </div>
+    <div class="panel">
+      <h2>ふたりのいいところ</h2>
+      <ul class="aru" id="pairGood"></ul>
+      <h2 style="margin-top:18px">うまくいくコツ</h2>
+      <ul class="aru tipl" id="pairTip"></ul>
+    </div>
+    <div class="actions">
+      <button class="btn" id="pairShare">相性をシェア用にコピー</button>
+      <div class="copied" id="pairCopied" aria-live="polite"></div>
+      <textarea id="pairFallback" readonly aria-label="相性テキスト"></textarea>
+      <button class="btn ghost" id="pairSeeA"></button>
+      <button class="btn ghost" id="pairSeeB"></button>
+      <button class="btn ghost" id="pairMine">自分も診断してみる</button>
+    </div>
+    <p class="note">相性は、答え方の傾向をもとにした読み物です。ふたりの関係を決めつけるものではないので、会話のネタとして楽しんでください。</p>
+  </div>
+</section>
+<style>
+.pairhero{padding-bottom:22px}
+.pairhero{text-align:center}
+.pairchars{display:grid;grid-template-columns:1fr 34px 1fr;align-items:end;justify-items:center;gap:4px;margin:6px 0 4px}
+.pairchars .pc{display:grid;justify-items:center;gap:4px}
+.pairchars .pc svg{width:min(130px,34vw);height:auto}
+.pairchars .pc b{font-size:15px}
+.pairchars .pc span{font-size:12px;font-weight:700;color:var(--leaf);background:var(--card);border-radius:999px;padding:2px 10px}
+.pairchars .x{font-size:28px;font-weight:900;color:var(--rose);align-self:center;padding-bottom:30px}
+.plegend{display:flex;gap:14px;font-size:13px;font-weight:700;margin:4px 0 6px}
+.plegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.pdim{margin:16px 0}
+.pdim .lab{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--sub)}
+.pdim .tr{position:relative;height:10px;border-radius:10px;background:#ececec;margin:8px 6px 0}
+.pdim .dot{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:3px solid var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.pdim .note2{font-size:12px;color:var(--sub);margin-top:8px}
+.dotA{background:#f08aa8}.dotB{background:#7cc496}.dotAB{background:linear-gradient(90deg,#f08aa8 50%,#7cc496 50%)}
+.tipl li::before{background:#9fd0ea !important}
+#pairFallback{width:100%;font:14px/1.6 inherit;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card);color:var(--ink);display:none}
+.invbar{background:var(--card);border-radius:22px;padding:16px;margin:0 0 14px;text-align:center;box-shadow:0 4px 0 var(--pink)}
+.invbar p{margin:0 0 4px;font-weight:700;line-height:1.6}
+.invbar .btn{width:100%;margin-top:10px}
+.pairpanel .btn{width:100%}
+</style>
+
 <section class="view" id="v-note">
   <div class="wrap">
     <div class="nhead">
@@ -596,7 +664,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
 <style>.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,420px);background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;font-size:14px;font-weight:700;z-index:9;text-align:center}</style>
 <script src="data.js?v=27deefdc"></script>
 <script src="chars.js?v=3018a2fe"></script>
-<script src="logic.js?v=596d0511"></script>
+<script src="logic.js?v=2702f980"></script>
 <script src="friend.enc.js?v=7b58f09f"></script>
 <script>
 {
@@ -735,7 +803,9 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     refreshAccess();
     $('who').textContent = st.nick ? st.nick + 'さんは' : st.shared ? 'この人は' : 'あなたは';
     $('devfoot').hidden = !(v === 'start' || v === 'result');
-    if (v === 'result') { saveHist(); }
+    if (v === 'result') { saveHist(); saveMe(); renderPairBoxes(); }
+    if (v === 'pair') { if (!st.pair) return show('start'); renderPair(); setHash('c-' + keyOf(st.pair.A.answers, st.pair.A.nick) + '~' + keyOf(st.pair.B.answers, st.pair.B.nick)); }
+    if (v === 'start') { $('invBar').hidden = !st.inv; if (st.inv) $('invText').textContent = `${nm(st.inv)}から、相性診断のおさそいが届きました🌱`; }
     if (v === 'devlist') renderList();
     if (v === 'judge') { if (!canNote()) return show('start'); renderJudge(); }
     if (v === 'note') { if (!canNote()) return show('result'); renderNote(); }
@@ -794,6 +864,59 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     try { await navigator.clipboard.writeText(msg); $('copied').textContent = 'コピーしました！LINEなどにそのまま貼って送れます'; }
     catch (e) { const f = $('fallback'); f.value = msg; f.style.display = 'block'; f.style.height = '140px'; f.focus(); f.select(); $('copied').textContent = 'コピーできなかったので、下のURLを長押しでコピーしてください'; }
   });
+
+  /* ===== 相性モード =====
+     キー = 答えの数字 + -N名前(16進)。#i-キー … 相性診断のおさそい / #c-キーA~キーB … ふたりの相性
+     自分の最新の結果はこの端末に保存して（maai-me）、人の結果を見たときに「自分との相性」を出せるようにする */
+  const keyOf = (a, nick) => digits(a) + (nick ? '-N' + toHex(nick) : '');
+  const decKey = k => dec('r-' + k);
+  const KRE = '[0-3]{20}(?:[0-3]{10})?(?:-N[0-9a-f]+)?';
+  const MEK = 'maai-me';
+  const loadMe = () => { try { const k = localStorage.getItem(MEK); return k ? decKey(k) : null; } catch (e) { return null; } };
+  const saveMe = () => { if (st.shared || !coreDone()) return; try { localStorage.setItem(MEK, keyOf(st.answers, st.nick)); } catch (e) { } };
+  async function copyOut(txt, msgId, fbId) {
+    try { await navigator.clipboard.writeText(txt); $(msgId).textContent = 'コピーしました！LINEなどにそのまま貼って送れます'; }
+    catch (e) { const f = $(fbId); f.value = txt; f.style.display = 'block'; f.style.height = '150px'; f.focus(); f.select(); $(msgId).textContent = 'コピーできなかったので、下の文章を長押しでコピーしてください'; }
+  }
+  const nm = p => p.nick ? p.nick + 'さん' : 'あの人';
+  function openPair(A, B) { st.pair = { A, B }; show('pair'); }
+  function renderPair() {
+    const { A, B } = st.pair, ra = MAAI.compute(A.answers), rb = MAAI.compute(B.answers), pr = MAAI.pair(ra, rb);
+    $('pairChars').innerHTML = [[A, ra], [B, rb]].map(([p, r]) => `<div class="pc">${MAAI.drawChar(r.code)}<b>${esc(nm(p))}</b><span>${esc(r.type.plant)}</span></div>`).join('<div class="x">×</div>');
+    $('pairRing').style.setProperty('--p', pr.pct); $('pairPct').innerHTML = `${pr.pct}<small>%</small>`;
+    $('pairWord').textContent = pr.word; $('pairSub').textContent = `${ra.type.plant} × ${rb.type.plant}`;
+    $('pairLegend').innerHTML = `<span><i class="dotA"></i>${esc(nm(A))}</span><span><i class="dotB"></i>${esc(nm(B))}</span>`;
+    $('pairDims').innerHTML = Object.keys(MAAI.dims).map(k => { const d = MAAI.dims[k];
+      const xa = 100 - ra.dims[k].pct, xb = 100 - rb.dims[k].pct, same = Math.abs(xa - xb) < 5;
+      return `<div class="pdim"><div class="lab"><span>${esc(d.plusName)}</span><span>${esc(d.minusName)}</span></div><div class="tr">${same ? `<span class="dot dotAB" style="left:${(xa + xb) / 2}%"></span>` : `<span class="dot dotA" style="left:${xa}%"></span><span class="dot dotB" style="left:${xb}%"></span>`}</div>${same ? '<p class="note2">ふたりともほぼ同じ位置</p>' : ''}</div>`; }).join('');
+    $('pairGood').innerHTML = pr.goods.map(x => `<li>${esc(x)}</li>`).join('');
+    $('pairTip').innerHTML = pr.tips.map(x => `<li>${esc(x)}</li>`).join('');
+    $('pairSeeA').textContent = nm(A) + 'の結果を見る'; $('pairSeeB').textContent = nm(B) + 'の結果を見る';
+    $('pairCopied').textContent = ''; $('pairFallback').style.display = 'none';
+  }
+  const pairUrl = () => SHARE_BASE + 'pair.html#c-' + keyOf(st.pair.A.answers, st.pair.A.nick) + '~' + keyOf(st.pair.B.answers, st.pair.B.nick);
+  $('pairShare').addEventListener('click', () => { const { A, B } = st.pair, pr = MAAI.pair(MAAI.compute(A.answers), MAAI.compute(B.answers));
+    copyOut(`${nm(A)}と${nm(B)}の相性は、${pr.pct}%「${pr.word}」だったよ！🌱\n\n▼くわしくはここから\n${pairUrl()}`, 'pairCopied', 'pairFallback'); });
+  const seeOne = p => { st = { view: 'result', i: C - 1, end: C, answers: p.answers, nick: p.nick, notes: {}, shared: true, pair: st.pair }; show('result'); };
+  $('pairSeeA').addEventListener('click', () => seeOne(st.pair.A));
+  $('pairSeeB').addEventListener('click', () => seeOne(st.pair.B));
+  $('pairMine').addEventListener('click', () => { st.inv = null; resetAll(); });
+  $('invCopy').addEventListener('click', () => {
+    const url = SHARE_BASE + 'pair.html#i-' + keyOf(st.answers, st.nick);
+    copyOut(`${st.nick ? st.nick + 'から' : ''}相性診断のおさそい！🌱\n20問に答えると、ふたりの相性がわかるよ。\n\n▼ここから\n${url}`, 'invCopied', 'invFallback');
+  });
+  $('pairNowBtn').addEventListener('click', () => {
+    if (!st.shared && st.inv) return openPair(st.inv, { answers: st.answers, nick: st.nick });
+    const me = loadMe(); if (me) openPair({ answers: st.answers, nick: st.nick }, me);
+  });
+  function renderPairBoxes() {
+    const me = loadMe();
+    $('pairInvite').hidden = st.shared;
+    let txt = '';
+    if (!st.shared && st.inv) txt = `${nm(st.inv)}から相性診断のおさそいが届いていました。ふたりの相性を見てみよう！`;
+    else if (st.shared && me && keyOf(me.answers, me.nick) !== keyOf(st.answers, st.nick)) txt = `この端末に${me.nick ? me.nick + 'さん' : 'あなた'}の結果が残っています。${nm(st)}との相性も見られます。`;
+    $('pairNow').hidden = !txt; $('pairNowText').textContent = txt;
+  }
   $('openNote').addEventListener('click', () => show('note'));
   $('noteBack').addEventListener('click', () => show('result'));
   $('noteBack2').addEventListener('click', () => show('result'));
@@ -1063,7 +1186,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210125123';
+  const APP_VER = '20261210130610';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
@@ -1075,7 +1198,13 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   /* 確認用: #q27 のようなリンクで、その番号の質問に直接とぶ */
   const jumpHash = () => { const m = /^#q(\d{1,2})$/.exec(location.hash || ''); const n = m ? +m[1] : 0; if (n < 1 || n > N) return false; setHash(''); st.shared = false; st.preview = true; st.end = n > C ? N : C; st.i = n - 1; show('quiz'); return true; };
   window.addEventListener('hashchange', jumpHash);
-  const fromHash = () => { if (jumpHash()) return true; const a = dec(location.hash); if (a) { st = { view: 'result', i: C - 1, end: C, answers: a.answers, nick: a.nick, notes: a.notes, shared: true }; show('result'); return true; } return false; };
+  const pairHash = () => {
+    const h = location.hash || ''; let m;
+    if ((m = new RegExp('^#c-(' + KRE + ')~(' + KRE + ')$').exec(h))) { const A = decKey(m[1]), B = decKey(m[2]); if (A && B) { st = { view: 'pair', i: 0, end: C, answers: Array(N).fill(null), nick: '', notes: {}, shared: true }; openPair(A, B); return true; } }
+    if ((m = new RegExp('^#i-(' + KRE + ')$').exec(h))) { const I = decKey(m[1]); if (I) { st = { view: 'start', i: 0, end: C, answers: Array(N).fill(null), nick: '', notes: {}, shared: false, inv: I }; setHash(''); show('start'); return true; } }
+    return false;
+  };
+  const fromHash = () => { if (jumpHash()) return true; if (pairHash()) return true; const a = dec(location.hash); if (a) { st = { view: 'result', i: C - 1, end: C, answers: a.answers, nick: a.nick, notes: a.notes, shared: true }; show('result'); return true; } return false; };
   window.addEventListener('hashchange', fromHash);
   const start = data => {
     if (fromHash()) return;
