@@ -355,6 +355,13 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
       <ul class="qs" id="deep"></ul>
     </div>
     <button class="cmpcard" id="pairNow" hidden><span class="cmpchars" id="pairNowChars"></span><span class="cmptxt"><span class="small" id="pairNowText"></span><b id="pairNowWord"></b><span class="mmore">くわしく見る →</span></span></button>
+    <details class="pasteme" id="pasteMe" hidden>
+      <summary>自分の結果とくらべる</summary>
+      <p class="small">前に診断したときの、自分の結果のURLを貼りつけてください（LINEで送ったものなど）。</p>
+      <textarea id="pasteIn" rows="3" placeholder="https://kiri-labo.github.io/16plants/…" aria-label="自分の結果のURL"></textarea>
+      <button class="btn" id="pasteGo">くらべる</button>
+      <p class="pasteerr" id="pasteErr" aria-live="polite"></p>
+    </details>
     <div class="actions" id="actions">
       <button class="btn" id="share">結果をシェア用にコピー</button>
       <p class="small sharehint" id="shareHint">シェアした友達とも、結果をくらべられます🌱</p>
@@ -521,6 +528,14 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 #pairWord{word-break:keep-all;overflow-wrap:anywhere}
 .cmpcard{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;width:100%;margin-top:26px;padding:16px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;
   border:3px solid transparent;border-radius:24px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#5cc6a4,#7bc8e8 55%,#a99be8) border-box;box-shadow:0 5px 0 #c9e6ee}
+.pasteme{margin-top:26px;background:var(--card);border-radius:22px;padding:4px 18px;border:2px dashed #b9dbe9}
+.pasteme summary{list-style:none;cursor:pointer;font-weight:700;color:#4a8db5;text-align:center;padding:12px 0;-webkit-tap-highlight-color:transparent}
+.pasteme summary::-webkit-details-marker{display:none}
+.pasteme summary::after{content:" ▼";font-size:11px}
+.pasteme[open] summary::after{content:" ▲"}
+.pasteme textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px;font:14px/1.5 inherit;margin:4px 0 10px;resize:vertical}
+.pasteme .btn{width:100%;margin-bottom:6px}
+.pasteerr{color:var(--rose);font-size:13px;font-weight:700;text-align:center;margin:4px 0 12px;min-height:1em}
 .cmpcard:active{transform:translateY(3px);box-shadow:0 2px 0 #c9e6ee}
 .cmpcard *{pointer-events:none}
 .cmpchars{display:flex;align-items:center}
@@ -934,9 +949,19 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
       $('pairNowChars').innerHTML = MAAI.drawChar(ra.code) + '<i>×</i>' + MAAI.drawChar(rb.code);
       $('pairNowWord').innerHTML = MAAI.pair(ra, rb).word.replace('ふたり', '<wbr>ふたり'); }
     /* 自分の結果のURLを開き直したとき用: 「これは自分の結果」と押すと、自分の結果として扱い、相性診断にさそえるようにする */
+    $('pasteMe').hidden = !(st.shared && !me); $('pasteErr').textContent = '';
     $('itsMe').hidden = true; /* 友達の結果にも出てしまい紛らわしいので出さない */
   }
   $('itsMeBtn').addEventListener('click', () => { st.shared = false; saveMe(); show('result'); setTimeout(() => $('actions').scrollIntoView({ behavior: 'smooth', block: 'center' }), 100); });
+  /* 逃げ道: 自分の結果がこのブラウザにないとき（LINEの中で開いたときなど）、自分の結果のURLを貼ってくらべる */
+  $('pasteGo').addEventListener('click', () => {
+    const m = new RegExp('r-(' + KRE + ')').exec($('pasteIn').value.trim()), me = m && decKey(m[1]);
+    if (!me) { $('pasteErr').textContent = '結果のURLが読みとれませんでした。「結果をシェア用にコピー」でコピーしたURLを貼ってね'; return; }
+    if (m[1] === keyOf(st.answers, st.nick)) { $('pasteErr').textContent = 'これは今ひらいている結果と同じURLみたいです'; return; }
+    try { localStorage.setItem(MEK, m[1]); } catch (e) { }
+    $('pasteIn').value = ''; renderPairBoxes();
+    if ($('pairNow').hidden) openPair({ answers: st.answers, nick: st.nick }, me); else $('pairNow').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
   $('openNote').addEventListener('click', () => show('note'));
   $('noteBack').addEventListener('click', () => show('result'));
   $('noteBack2').addEventListener('click', () => show('result'));
@@ -1206,7 +1231,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210140509';
+  const APP_VER = '20261210141859';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
