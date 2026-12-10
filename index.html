@@ -433,6 +433,10 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .item h4{font-size:13px;margin:10px 0 2px;color:var(--rose)}
 .item ul{margin:0;padding-left:1.2em;font-size:15px}
 .cmp{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center}
+.pairh{margin-top:4px;padding-top:14px;border-top:2px dotted var(--line)}
+.pairabout{margin:0 0 12px;line-height:1.85}
+.pairmix{margin:0;padding:12px 14px;border-radius:16px;background:var(--bg2,#fff3f6);font-size:14px;line-height:1.8}
+.pairmix q{quotes:"「" "」";font-weight:700}
 .pct{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;margin:4px 0 16px}
 .ring{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--rose) calc(var(--p)*1%),var(--tint) 0);display:grid;place-items:center}
 .ring span{width:92px;height:92px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;gap:1px;font-size:34px;font-weight:900;color:var(--rose);font-variant-numeric:tabular-nums}
@@ -486,6 +490,9 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
   <div class="wrap">
     <div class="panel">
       <div class="pct"><div class="ring" id="pairRing"><span id="pairPct"></span></div><div><b class="word" id="pairWord"></b><span class="small" id="pairSub"></span></div></div>
+      <h2 class="pairh">どんなふたり？</h2>
+      <p class="pairabout" id="pairAbout"></p>
+      <p class="pairmix" id="pairMix"></p>
     </div>
     <div class="panel">
       <h2>4つの間合いをくらべる</h2>
@@ -692,7 +699,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
 <style>.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,420px);background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;font-size:14px;font-weight:700;z-index:9;text-align:center}</style>
 <script src="data.js?v=27deefdc"></script>
 <script src="chars.js?v=3018a2fe"></script>
-<script src="logic.js?v=e2a911ad"></script>
+<script src="logic.js?v=27567f21"></script>
 <script src="friend.enc.js?v=7b58f09f"></script>
 <script>
 {
@@ -921,7 +928,17 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     const { A, B } = st.pair, ra = MAAI.compute(A.answers), rb = MAAI.compute(B.answers), pr = MAAI.pair(ra, rb);
     $('pairChars').innerHTML = [[A, ra], [B, rb]].map(([p, r]) => `<div class="pc">${MAAI.drawChar(r.code)}<b>${esc(nm(p))}</b><span>${esc(r.type.plant)}</span></div>`).join('<div class="x">×</div>');
     $('pairRing').style.setProperty('--p', pr.pct); $('pairPct').innerHTML = `${pr.pct}<small>%</small>`;
-    $('pairWord').innerHTML = pr.word.replace('ふたり', '<wbr>ふたり'); $('pairSub').textContent = `${ra.type.plant} × ${rb.type.plant}`;
+    $('pairWord').innerHTML = pr.word.replace('ふたり', '<wbr>ふたり');
+    $('pairAbout').textContent = pr.about;
+    { /* どの記号が同じで、どれがちがうか */
+      const ks = Object.keys(MAAI.dims), nmOf = (k, c) => c === MAAI.dims[k].plus ? MAAI.dims[k].plusName : MAAI.dims[k].minusName;
+      const sameK = ks.filter((k, i) => ra.code[i] === rb.code[i]), diffK = ks.filter((k, i) => ra.code[i] !== rb.code[i]);
+      const q = list => list.map(t => `<q>${esc(t)}</q>`).join('');
+      const idx = k => ks.indexOf(k);
+      let h = '';
+      if (sameK.length) h += `ふたりとも${q(sameK.map(k => nmOf(k, ra.code[idx(k)])))}寄り。`;
+      if (diffK.length) h += `${sameK.length ? '<br>' : ''}${esc(nm(A))}は${q(diffK.map(k => nmOf(k, ra.code[idx(k)])))}、${esc(nm(B))}は${q(diffK.map(k => nmOf(k, rb.code[idx(k)])))}寄りです。`;
+      $('pairMix').innerHTML = h; } $('pairSub').textContent = `${ra.type.plant} × ${rb.type.plant}`;
     $('pairLegend').innerHTML = `<span><i class="dotA"></i>${esc(nm(A))}</span><span><i class="dotB"></i>${esc(nm(B))}</span>`;
     $('pairDims').innerHTML = Object.keys(MAAI.dims).map(k => { const d = MAAI.dims[k];
       const xa = 100 - ra.dims[k].pct, xb = 100 - rb.dims[k].pct, same = Math.abs(xa - xb) < 5;
@@ -1246,7 +1263,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210142322';
+  const APP_VER = '20261210145106';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
