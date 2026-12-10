@@ -500,10 +500,18 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
       <div id="pairDims"></div>
     </div>
     <div class="panel">
-      <h2>ふたりのいいところ</h2>
-      <ul class="aru" id="pairGood"></ul>
-      <h2 style="margin-top:18px">うまくいくコツ</h2>
-      <ul class="aru tipl" id="pairTip"></ul>
+      <h2>ふたりのあるある</h2>
+      <ul class="aru" id="pairAru"></ul>
+    </div>
+    <div class="panel">
+      <h2>おたがいのトリセツ</h2>
+      <p class="small">相手のタイプに合わせた、うまくいく接し方です。</p>
+      <div class="torisetsu" id="pairTori"></div>
+    </div>
+    <div class="panel">
+      <h2>ふたりで話してみたいこと</h2>
+      <p class="small">ちがいが出たところから選んでいます。</p>
+      <ul class="qs" id="pairTalk"></ul>
     </div>
     <div class="actions">
       <button class="btn" id="pairShare">組み合わせをシェア用にコピー</button>
@@ -528,6 +536,15 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .plegend{display:flex;gap:14px;font-size:13px;font-weight:700;margin:4px 0 6px}
 .plegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .pdim{margin:0;padding:16px 0 18px}
+.pdim .pnote{margin:10px 0 0;font-size:13px;line-height:1.75;color:var(--ink)}
+.torisetsu{display:grid;gap:12px;margin-top:10px}
+.tori{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;background:var(--tint);border-radius:18px;padding:12px}
+.tori .tc{text-align:center;font-size:12px;line-height:1.4}
+.tori .tc svg{width:60px;height:auto;display:block;margin:0 auto 2px}
+.tori .tc b{display:block;word-break:keep-all;overflow-wrap:anywhere;font-size:11.5px}
+.tori .tc span{color:var(--sub)}
+.tori ul{margin:0;padding:0 0 0 1.1em;font-size:14px;line-height:1.75}
+.tori li+li{margin-top:4px}
 .pdim+.pdim{border-top:1.5px dashed #ecdfe3}
 .pdim:last-child{padding-bottom:4px}
 .pdim .lab{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--sub)}
@@ -701,7 +718,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
 <style>.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,420px);background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;font-size:14px;font-weight:700;z-index:9;text-align:center}</style>
 <script src="data.js?v=27deefdc"></script>
 <script src="chars.js?v=3018a2fe"></script>
-<script src="logic.js?v=27567f21"></script>
+<script src="logic.js?v=25c4a082"></script>
 <script src="friend.enc.js?v=7b58f09f"></script>
 <script>
 {
@@ -932,21 +949,29 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     $('pairRing').style.setProperty('--p', pr.pct); $('pairPct').innerHTML = `${pr.pct}<small>%</small>`;
     $('pairWord').innerHTML = pr.word.replace('ふたり', '<wbr>ふたり');
     $('pairAbout').textContent = pr.about;
-    { /* どの記号が同じで、どれがちがうか */
-      const ks = Object.keys(MAAI.dims), nmOf = (k, c) => c === MAAI.dims[k].plus ? MAAI.dims[k].plusName : MAAI.dims[k].minusName;
-      const sameK = ks.filter((k, i) => ra.code[i] === rb.code[i]), diffK = ks.filter((k, i) => ra.code[i] !== rb.code[i]);
-      const q = list => list.map(t => `<q>${esc(t)}</q>`).join('');
-      const idx = k => ks.indexOf(k);
-      let h = '';
-      if (sameK.length) h += `ふたりとも${q(sameK.map(k => nmOf(k, ra.code[idx(k)])))}寄り。`;
-      if (diffK.length) h += `${sameK.length ? '<br>' : ''}${esc(nm(A))}は${q(diffK.map(k => nmOf(k, ra.code[idx(k)])))}、${esc(nm(B))}は${q(diffK.map(k => nmOf(k, rb.code[idx(k)])))}寄りです。`;
-      $('pairMix').innerHTML = h; } $('pairSub').textContent = `${ra.type.plant} × ${rb.type.plant}`;
+    { /* 似てるところ・ちがうところ（棒グラフと同じ判定） */
+      const D = MAAI.dims, q = list => list.map(t => `<q>${esc(t)}</q>`).join('');
+      const sameL = pr.cases.filter(x => x.c === 'P' || x.c === 'M').map(x => x.c === 'P' ? D[x.k].plusName : D[x.k].minusName);
+      const midL = pr.cases.filter(x => x.c === 'N').map(x => D[x.k].plusName + '・' + D[x.k].minusName);
+      const sp = pr.cases.filter(x => x.c === 'S');
+      let h = [];
+      if (sameL.length) h.push(`ふたりとも${q(sameL)}寄り。`);
+      if (midL.length) h.push(`${q(midL)}は、ふたりともまんなかあたり。`);
+      if (sp.length) h.push(`${esc(nm(A))}は${q(sp.map(x => x.aLeft ? D[x.k].plusName : D[x.k].minusName))}、${esc(nm(B))}は${q(sp.map(x => x.aLeft ? D[x.k].minusName : D[x.k].plusName))}寄りです。`);
+      $('pairMix').innerHTML = h.join('<br>'); } $('pairSub').textContent = `${ra.type.plant} × ${rb.type.plant}`;
     $('pairLegend').innerHTML = `<span><i class="dotA"></i>${esc(nm(A))}</span><span><i class="dotB"></i>${esc(nm(B))}</span>`;
     $('pairDims').innerHTML = Object.keys(MAAI.dims).map(k => { const d = MAAI.dims[k];
       const xa = 100 - ra.dims[k].pct, xb = 100 - rb.dims[k].pct, same = Math.abs(xa - xb) < 5;
       return `<div class="pdim"><div class="lab"><span>${esc(d.plusName)}</span>${same ? '<em class="samepill">ほぼ同じ</em>' : ''}<span>${esc(d.minusName)}</span></div><div class="tr">${same ? `<span class="dot dotAB" style="left:${(xa + xb) / 2}%"></span>` : `<span class="dot dotA" style="left:${xa}%"></span><span class="dot dotB" style="left:${xb}%"></span>`}</div></div>`; }).join('');
-    $('pairGood').innerHTML = pr.goods.map(x => `<li>${esc(x)}</li>`).join('');
-    $('pairTip').innerHTML = pr.tips.map(x => `<li>${esc(x)}</li>`).join('');
+    { /* 間合いごとの一言・あるある・トリセツ・話してみたいこと */
+      const ks = Object.keys(MAAI.dims), sub = (t, X, Y) => esc(t).replace(/\{X\}/g, esc(nm(X))).replace(/\{Y\}/g, esc(nm(Y)));
+      const cases = pr.cases.map(({ k, c, aLeft }) => { const X = aLeft ? A : B, Y = aLeft ? B : A, T = MAAI.PAIR_DIM[k][c];
+        return { k, c, note: sub(T[0], X, Y), aru: sub(T[1], X, Y) }; });
+      $('pairDims').querySelectorAll('.pdim').forEach((el, i) => el.insertAdjacentHTML('beforeend', `<p class="pnote">${cases[i].note}</p>`));
+      $('pairAru').innerHTML = [...cases.filter(c => c.c === 'S'), ...cases.filter(c => c.c === 'P' || c.c === 'M'), ...cases.filter(c => c.c === 'N')].slice(0, 3).map(c => `<li>${c.aru}</li>`).join('');
+      $('pairTori').innerHTML = [[A, ra], [B, rb]].map(([p, r]) => `<div class="tori"><div class="tc">${MAAI.drawChar(r.code)}<b>${esc(nm(p))}</b><span>${esc(r.type.plant)}</span></div><ul>${r.type.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+      const talk = [...cases.filter(c => c.c === 'S').map(c => MAAI.PAIR_TALK[c.k]), ...MAAI.PAIR_TALK.x].slice(0, 3);
+      $('pairTalk').innerHTML = talk.map(t => `<li>${esc(t)}</li>`).join(''); }
     $('pairSeeA').textContent = nm(A) + 'の結果を見る'; $('pairSeeB').textContent = nm(B) + 'の結果を見る';
     $('pairCopied').textContent = ''; $('pairFallback').style.display = 'none';
   }
@@ -1265,7 +1290,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210153106';
+  const APP_VER = '20261210153553';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
