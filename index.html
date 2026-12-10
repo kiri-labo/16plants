@@ -926,7 +926,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
       $('pairNowChars').innerHTML = MAAI.drawChar(ra.code) + '<i>×</i>' + MAAI.drawChar(rb.code);
       $('pairNowWord').innerHTML = MAAI.pair(ra, rb).word.replace('ふたり', '<wbr>ふたり'); }
     /* 自分の結果のURLを開き直したとき用: 「これは自分の結果」と押すと、自分の結果として扱い、相性診断にさそえるようにする */
-    $('itsMe').hidden = !(st.shared && !isMine);
+    $('itsMe').hidden = true; /* 友達の結果にも出てしまい紛らわしいので出さない */
   }
   $('itsMeBtn').addEventListener('click', () => { st.shared = false; saveMe(); show('result'); setTimeout(() => $('actions').scrollIntoView({ behavior: 'smooth', block: 'center' }), 100); });
   $('openNote').addEventListener('click', () => show('note'));
@@ -1198,7 +1198,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210135554';
+  const APP_VER = '20261210140302';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
