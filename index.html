@@ -364,14 +364,14 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
     <button class="cmpcard" id="pairNow" hidden><span class="cmpchars" id="pairNowChars"></span><span class="cmptxt"><span class="small" id="pairNowText"></span><b id="pairNowWord"></b><span class="mmore">くわしく見る →</span></span></button>
     <div class="chgme" id="chgMe" hidden><span class="mechip" id="meChip"></span><span>を自分の結果として使っています</span><button id="chgMeBtn">ちがう？選びなおす</button></div>
     <div class="pickme" id="pickMe" hidden>
-      <h3>自分の結果はどれ？</h3>
-      <div class="pickopts" id="pickOpts"></div>
-      <div id="pickPaste" hidden>
-        <textarea id="pickIn" rows="3" placeholder="くらべるコード（PLANTS-…）かURL" aria-label="自分の結果のURL"></textarea>
-      </div>
+      <h3>自分の結果は？</h3>
+      <div class="pickopts" id="pickMeOpts"></div>
+      <textarea id="pickMeIn" rows="2" placeholder="自分のくらべるコード（PLANTS-…）" aria-label="自分のくらべるコード" hidden></textarea>
+      <h3 style="margin-top:16px">くらべる相手は？</h3>
+      <div class="pickopts" id="pickOtOpts"></div>
+      <textarea id="pickOtIn" rows="2" placeholder="相手のくらべるコード（PLANTS-…）" aria-label="相手のくらべるコード" hidden></textarea>
       <button class="btn" id="pickGo">決定</button>
       <p class="pasteerr" id="pickErr" aria-live="polite"></p>
-      <p class="pickalt">別の組み合わせを見たいときは <button id="pickTwo">ふたつの結果を選んでくらべる</button></p>
     </div>
     <details class="pasteme" id="pasteMe" hidden>
       <summary>自分の結果とくらべる</summary>
@@ -967,7 +967,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   $('go').addEventListener('click', () => {
     if (!$('nickIn').value.trim()) { const i = $('nickIn'); $('nickErr').hidden = false; i.classList.remove('err'); void i.offsetWidth; i.classList.add('err'); i.focus(); return; }
     st.shared = false; st.preview = false; st.end = C; st.nick = $('nickIn').value.trim().slice(0, 12); st.notes = st.notes || {}; st.i = st.answers.slice(0, C).findIndex(a => a == null); if (st.i < 0) st.i = 0; show('quiz'); });
-  const resetAll = () => { st.inv = null; st.ord = {}; st.preview = false; st.answers = Array(N).fill(null); st.i = 0; st.end = C; st.shared = false; st.nick = ''; st.notes = {}; $('nickIn').value = ''; show('start'); };
+  const resetAll = () => { st.inv = null; st.cmp = null; st.ord = {}; st.preview = false; st.answers = Array(N).fill(null); st.i = 0; st.end = C; st.shared = false; st.nick = ''; st.notes = {}; $('nickIn').value = ''; show('start'); };
   $('again').addEventListener('click', resetAll);
   /* 人の結果から「自分も診断してみる」→ 答え終わったら、その人とくらべられるようにする */
   $('mine').addEventListener('click', () => { const I = st.shared && coreDone() ? { answers: st.answers.slice(), nick: st.nick } : null; resetAll(); st.inv = I; st.invSent = false; show('start'); });
@@ -1052,29 +1052,29 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   $('pairSeeA').addEventListener('click', () => seeOne(st.pair.A));
   $('pairSeeB').addEventListener('click', () => seeOne(st.pair.B));
   $('pairMine').addEventListener('click', () => { st.inv = null; resetAll(); });
-  $('pairNow').addEventListener('click', () => {
-    if (!st.shared && st.inv) return openPair(st.inv, { answers: st.answers, nick: st.nick });
-    const me = loadMe(); if (me) openPair({ answers: st.answers, nick: st.nick }, me);
-  });
+  let curPair = null; /* いまカードに出している { me, other } */
+  $('pairNow').addEventListener('click', () => { if (curPair) openPair(curPair.me, curPair.other); });
   function renderPairBoxes() {
-    const me = loadMe(), isMine = !!me && keyOf(me.answers, me.nick) === keyOf(st.answers, st.nick);
+    const me = loadMe(), cur = { answers: st.answers, nick: st.nick }, curKey = keyOf(st.answers, st.nick);
+    const isMine = !!me && keyOf(me.answers, me.nick) === curKey;
     $('shareHint').hidden = st.shared && !isMine;
     $('cmpCode').textContent = coreDone() ? codeOf(st.answers, st.nick) : ''; $('codeCopied').textContent = '';
     if (isMine) $('sharedbar').hidden = true;
-    let txt = '';
-    if (!st.shared && st.inv) txt = `${nm(st.inv)}とくらべると…`;
-    else if (st.shared && me && !isMine) txt = `${me.nick ? me.nick + 'さん' : 'あなた'}と${nm(st)}をくらべると…`;
-    $('pairNow').hidden = !txt; $('pairNowText').textContent = txt;
-    if (txt) { /* 相手がいるときは、ボタンではなく「ふたりの組み合わせ」の小さなカードを結果の最後に出す */
-      const me2 = !st.shared && st.inv ? { answers: st.answers, nick: st.nick } : me, other = !st.shared && st.inv ? st.inv : { answers: st.answers, nick: st.nick };
-      const ra = MAAI.compute(other.answers), rb = MAAI.compute(me2.answers);
-      $('pairNowChars').innerHTML = MAAI.drawChar(rb.code) + '<i>×</i>' + MAAI.drawChar(ra.code); /* 自分 × 相手 の順（文の順と合わせる） */
-      const pp = MAAI.pair(ra, rb); $('pairNowWord').innerHTML = pp.word.replace('ふたり', '<wbr>ふたり') + `<span class="cmppct">相性 ${pp.pct}%</span>`; }
-    /* 自分の結果のURLを開き直したとき用: 「これは自分の結果」と押すと、自分の結果として扱い、相性診断にさそえるようにする */
-    $('pasteMe').hidden = !(st.shared && !me); $('pasteErr').textContent = ''; $('pasteMe').querySelector('summary').textContent = '自分の結果とくらべる';
-    $('chgMe').hidden = !(st.shared && me && !isMine);
+    /* カードに出す組み合わせ: 選びなおしたもの > おさそい > 覚えている自分の結果 × いま開いている結果 */
+    curPair = st.cmp && st.cmp.view === curKey ? { me: st.cmp.me, other: st.cmp.other }
+      : !st.shared && st.inv ? { me: cur, other: st.inv }
+      : st.shared && me && !isMine ? { me, other: cur } : null;
+    $('pairNow').hidden = !curPair;
+    if (curPair) {
+      const rm = MAAI.compute(curPair.me.answers), ro = MAAI.compute(curPair.other.answers), pp = MAAI.pair(rm, ro);
+      $('pairNowText').textContent = `${nm(curPair.me)}と${nm(curPair.other)}をくらべると…`;
+      $('pairNowChars').innerHTML = MAAI.drawChar(rm.code) + '<i>×</i>' + MAAI.drawChar(ro.code); /* 自分 × 相手 の順（文の順と合わせる） */
+      $('pairNowWord').innerHTML = pp.word.replace('ふたり', '<wbr>ふたり') + `<span class="cmppct">相性 ${pp.pct}%</span>`;
+      $('meChip').innerHTML = MAAI.drawChar(rm.code) + `<b>${esc(nm(curPair.me))}</b><small>${esc(rm.type.plant)}</small>`;
+    }
+    $('pasteMe').hidden = !(st.shared && !me && !curPair); $('pasteErr').textContent = ''; $('pasteMe').querySelector('summary').textContent = '自分の結果とくらべる';
+    $('chgMe').hidden = !curPair || (!st.shared && !st.cmp);
     $('pickMe').hidden = true;
-    if (me) { const rm = MAAI.compute(me.answers); $('meChip').innerHTML = MAAI.drawChar(rm.code) + `<b>${esc(me.nick ? me.nick + 'さん' : 'あなた')}</b><small>${esc(rm.type.plant)}</small>`; }
     $('itsMe').hidden = true; /* 友達の結果にも出てしまい紛らわしいので出さない */
   }
   $('itsMeBtn').addEventListener('click', () => { st.shared = false; saveMe(); show('result'); setTimeout(() => $('actions').scrollIntoView({ behavior: 'smooth', block: 'center' }), 100); });
@@ -1096,27 +1096,37 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     setTimeout(() => { $('topCopied').textContent = ''; }, 4000);
   });
   /* 端末に残っている「自分の結果」がちがうとき、入れなおす */
-  /* 「ちがう？選びなおす」: いま開いている結果 / 覚えている結果 / ほかの結果（URLを貼る）から、自分を選ぶ */
+  /* 「ちがう？選びなおす」: その場で「自分」と「くらべる相手」を選びなおす（ページは移動しない） */
+  let pickCands = [];
   $('chgMeBtn').addEventListener('click', () => {
-    const me = loadMe(), opt = (v, p, sub) => { const r = MAAI.compute(p.answers);
-      return `<label class="pickopt"><input type="radio" name="pickme" value="${v}">${MAAI.drawChar(r.code)}<span><b>${esc(nm(p))}</b><small>${esc(r.type.plant)}</small></span></label>`; };
-    $('pickOpts').innerHTML = opt('cur', st, 'いま開いている結果') + (me ? opt('me', me, 'いまの自分の結果') : '') +
-      `<label class="pickopt"><input type="radio" name="pickme" value="other"><span class="pickq">？</span><span><b>ほかの結果</b></span></label>`;
-    $('pickOpts').querySelectorAll('input').forEach(el => el.addEventListener('change', () => { $('pickPaste').hidden = el.value !== 'other' || !el.checked; $('pickErr').textContent = ''; }));
-    $('chgMe').hidden = true; $('pickPaste').hidden = true; $('pickErr').textContent = ''; $('pickMe').hidden = false;
+    const saved = loadMe(), cur = { answers: st.answers, nick: st.nick }, list = [cur, saved, curPair && curPair.me, curPair && curPair.other].filter(Boolean);
+    const seen = new Set(); pickCands = list.filter(p => { const k = keyOf(p.answers, p.nick); if (seen.has(k)) return false; seen.add(k); return true; });
+    const kOf = p => p ? keyOf(p.answers, p.nick) : '';
+    const opts = (name, sel) => pickCands.map((p, i) => { const r = MAAI.compute(p.answers);
+        return `<label class="pickopt"><input type="radio" name="${name}" value="${i}"${kOf(p) === sel ? ' checked' : ''}>${MAAI.drawChar(r.code)}<span><b>${esc(nm(p))}</b><small>${esc(r.type.plant)}</small></span></label>`; }).join('') +
+      `<label class="pickopt"><input type="radio" name="${name}" value="code"><span class="pickq">？</span><span><b>コードを入れる</b></span></label>`;
+    $('pickMeOpts').innerHTML = opts('pkme', kOf(curPair && curPair.me));
+    $('pickOtOpts').innerHTML = opts('pkot', kOf(curPair && curPair.other));
+    const sync = () => { $('pickMeIn').hidden = (document.querySelector('input[name=pkme]:checked') || {}).value !== 'code';
+      $('pickOtIn').hidden = (document.querySelector('input[name=pkot]:checked') || {}).value !== 'code'; $('pickErr').textContent = ''; };
+    $('pickMe').querySelectorAll('input[type=radio]').forEach(el => el.addEventListener('change', sync)); sync();
+    $('chgMe').hidden = true; $('pickMe').hidden = false;
     $('pickMe').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
   $('pickGo').addEventListener('click', () => {
-    const v = (document.querySelector('input[name=pickme]:checked') || {}).value;
-    if (!v) { $('pickErr').textContent = 'どれかひとつ選んでね'; return; }
-    let key = null;
-    if (v === 'cur') key = keyOf(st.answers, st.nick);
-    else if (v === 'me') key = null;
-    else { key = readKey($('pickIn').value); if (!key) { $('pickErr').textContent = 'くらべるコードかURLが読みとれませんでした'; return; } }
-    if (key) { try { localStorage.setItem(MEK, key); } catch (e) { } }
-    $('pickMe').hidden = true; $('pickIn').value = ''; renderPairBoxes();
+    const get = (name, inId, who) => { const v = (document.querySelector(`input[name=${name}]:checked`) || {}).value;
+      if (v == null) throw `${who}を選んでね`;
+      if (v !== 'code') return pickCands[+v];
+      const k = readKey($(inId).value); if (!k) throw `${who}のくらべるコードが読みとれませんでした`; return decKey(k); };
+    let me2, ot2;
+    try { me2 = get('pkme', 'pickMeIn', '自分'); ot2 = get('pkot', 'pickOtIn', 'くらべる相手'); } catch (e) { $('pickErr').textContent = e; return; }
+    if (keyOf(me2.answers, me2.nick) === keyOf(ot2.answers, ot2.nick)) { $('pickErr').textContent = '自分とくらべる相手は、ちがう人を選んでね'; return; }
+    try { localStorage.setItem(MEK, keyOf(me2.answers, me2.nick)); } catch (e) { }
+    st.cmp = { view: keyOf(st.answers, st.nick), me: { answers: me2.answers, nick: me2.nick }, other: { answers: ot2.answers, nick: ot2.nick } };
+    $('pickMeIn').value = $('pickOtIn').value = '';
+    renderPairBoxes();
+    $('pairNow').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
-  $('pickTwo').addEventListener('click', () => { $('pickMe').hidden = true; renderPairBoxes(); const d = $('pasteTwo'); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   /* 友達2人の結果を、URLを2つ貼ってくらべる（自分の結果としては保存しない） */
   $('twoGo').addEventListener('click', () => {
     const rd = id => { const k = readKey($(id).value); return k && decKey(k); };
@@ -1126,7 +1136,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   });
   $('codeCopy').addEventListener('click', async () => {
     const c = $('cmpCode').textContent;
-    try { await navigator.clipboard.writeText(c); $('codeCopied').textContent = 'コピーしました！くらべたい相手に送ってね'; }
+    try { await navigator.clipboard.writeText(c); $('codeCopied').textContent = 'コピーしました！'; }
     catch (e) { const r = document.createRange(); r.selectNodeContents($('cmpCode')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $('codeCopied').textContent = 'コードを長押しでコピーしてください'; }
   });
   $('openNote').addEventListener('click', () => show('note'));
@@ -1398,7 +1408,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210163639';
+  const APP_VER = '20261210164257';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
