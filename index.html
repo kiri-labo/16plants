@@ -439,8 +439,11 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .pairmix q{quotes:"「" "」";font-weight:700}
 .pct{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;margin:4px 0 16px}
 .ring{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--rose) calc(var(--p)*1%),var(--tint) 0);display:grid;place-items:center}
-.ring span{width:92px;height:92px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;gap:1px;font-size:34px;font-weight:900;color:var(--rose);font-variant-numeric:tabular-nums}
+.ring span{width:92px;height:92px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:34px;font-weight:900;color:var(--rose);font-variant-numeric:tabular-nums}
 .ring small{font-size:15px}
+.ring span em{font-style:normal;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.1em;line-height:1;margin-bottom:2px}
+.ring span span{width:auto;height:auto;border-radius:0;background:none;display:flex;flex-direction:row;gap:1px;align-items:baseline;font-size:34px;line-height:1}
+.cmptxt .cmppct{display:inline-block;font-size:12px;font-weight:700;color:var(--rose);background:var(--tint);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px}
 .word{display:block;font-size:22px;font-weight:900}
 .rank{margin-top:14px}
 .rank summary{cursor:pointer;font-weight:700;color:var(--rose);min-height:40px;display:flex;align-items:center}
@@ -946,7 +949,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   function renderPair() {
     const { A, B } = st.pair, ra = MAAI.compute(A.answers), rb = MAAI.compute(B.answers), pr = MAAI.pair(ra, rb);
     $('pairChars').innerHTML = [[A, ra], [B, rb]].map(([p, r]) => `<div class="pc">${MAAI.drawChar(r.code)}<b>${esc(nm(p))}</b><span>${esc(r.type.plant)}</span></div>`).join('<div class="x">×</div>');
-    $('pairRing').style.setProperty('--p', pr.pct); $('pairPct').innerHTML = `${pr.pct}<small>%</small>`;
+    $('pairRing').style.setProperty('--p', pr.pct); $('pairPct').innerHTML = `<em>相性</em><span>${pr.pct}<small>%</small></span>`;
     $('pairWord').innerHTML = pr.word.replace('ふたり', '<wbr>ふたり');
     $('pairAbout').textContent = pr.about;
     { /* 似てるところ・ちがうところ（棒グラフと同じ判定） */
@@ -977,7 +980,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
   const pairUrl = () => SHARE_BASE + 'pair.html#c-' + keyOf(st.pair.A.answers, st.pair.A.nick) + '~' + keyOf(st.pair.B.answers, st.pair.B.nick);
   $('pairShare').addEventListener('click', () => { const { A, B } = st.pair, pr = MAAI.pair(MAAI.compute(A.answers), MAAI.compute(B.answers));
-    copyOut(`${nm(A)}と${nm(B)}の組み合わせは、${pr.pct}%「${pr.word}」だったよ！🌱\n\n▼くわしくはここから\n${pairUrl()}`, 'pairCopied', 'pairFallback'); });
+    copyOut(`${nm(A)}と${nm(B)}の相性は${pr.pct}%、「${pr.word}」だったよ！🌱\n\n▼くわしくはここから\n${pairUrl()}`, 'pairCopied', 'pairFallback'); });
   const seeOne = p => { st = { view: 'result', i: C - 1, end: C, answers: p.answers, nick: p.nick, notes: {}, shared: true, pair: st.pair }; show('result'); };
   $('pairSeeA').addEventListener('click', () => seeOne(st.pair.A));
   $('pairSeeB').addEventListener('click', () => seeOne(st.pair.B));
@@ -998,7 +1001,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
       const me2 = !st.shared && st.inv ? { answers: st.answers, nick: st.nick } : me, other = !st.shared && st.inv ? st.inv : { answers: st.answers, nick: st.nick };
       const ra = MAAI.compute(other.answers), rb = MAAI.compute(me2.answers);
       $('pairNowChars').innerHTML = MAAI.drawChar(ra.code) + '<i>×</i>' + MAAI.drawChar(rb.code);
-      $('pairNowWord').innerHTML = MAAI.pair(ra, rb).word.replace('ふたり', '<wbr>ふたり'); }
+      const pp = MAAI.pair(ra, rb); $('pairNowWord').innerHTML = pp.word.replace('ふたり', '<wbr>ふたり') + `<span class="cmppct">相性 ${pp.pct}%</span>`; }
     /* 自分の結果のURLを開き直したとき用: 「これは自分の結果」と押すと、自分の結果として扱い、相性診断にさそえるようにする */
     $('pasteMe').hidden = !(st.shared && !me); $('pasteErr').textContent = '';
     $('itsMe').hidden = true; /* 友達の結果にも出てしまい紛らわしいので出さない */
@@ -1290,7 +1293,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210153553';
+  const APP_VER = '20261210155628';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
