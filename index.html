@@ -59,6 +59,10 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 .chips span{background:var(--card);border-radius:999px;padding:4px 13px;font-size:13px;font-weight:700}
 .cover .btn{width:100%}
 .nick{display:grid;gap:6px;margin:0 0 14px;font-size:13px;font-weight:700}
+.nick .req{font-style:normal;font-size:11px;font-weight:900;color:#fff;background:var(--rose);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.nick input.err{border-color:var(--rose);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.nickerr{margin:-4px 0 16px;color:var(--rose);font-size:13px;font-weight:700}
 .nick input{font:inherit;font-size:16px;font-weight:500;min-height:50px;border:2px solid transparent;border-radius:16px;padding:0 16px;background:var(--card);color:var(--ink)}
 .nick input:focus{outline:none;border-color:var(--rose)}
 .card{background:var(--card);border-radius:26px;padding:22px 20px;margin-top:16px}
@@ -79,7 +83,8 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
       <h1>あなたは、どんな花を咲かせる人？</h1>
       <p>旅行、仕事、友達、恋人。20のなんでもない場面への答えから、あなたの性格や恋愛の傾向と、そっくりな植物キャラがわかります。</p>
       <div class="chips"><span>全20問（＋追加10問）</span><span>約5〜10分</span><span>登録なし</span><span>16の植物キャラ</span></div>
-      <label class="nick" for="nickIn"><span>ニックネーム</span><input id="nickIn" type="text" maxlength="12" autocomplete="off" placeholder="例：はなこ"></label>
+      <label class="nick" for="nickIn"><span>ニックネーム<em class="req">必須</em></span><input id="nickIn" type="text" maxlength="12" autocomplete="off" placeholder="例：はなこ" required aria-describedby="nickErr"></label>
+      <p class="nickerr" id="nickErr" role="alert" hidden>ニックネームを入れてね（結果やシェアに使います）</p>
       <button class="btn" id="go">診断をはじめる</button>
     </div>
   </div>
@@ -776,7 +781,10 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   $('back').addEventListener('click', () => { if (st.i === C && st.end === N) show('result'); else if (st.i > 0) { st.i--; renderQ(); } else show('start'); });
   $('flags').addEventListener('click', e => { if (e.target.closest('#toExtra')) $('preExtra').click(); });
   $('preExtra').addEventListener('click', () => { st.end = N; st.i = C + Math.max(0, st.answers.slice(C).findIndex(a => a == null)); show('quiz'); });
-  $('go').addEventListener('click', () => { st.shared = false; st.preview = false; st.end = C; st.nick = $('nickIn').value.trim().slice(0, 12); st.notes = st.notes || {}; st.i = st.answers.slice(0, C).findIndex(a => a == null); if (st.i < 0) st.i = 0; show('quiz'); });
+  $('nickIn').addEventListener('input', () => { $('nickErr').hidden = true; $('nickIn').classList.remove('err'); });
+  $('go').addEventListener('click', () => {
+    if (!$('nickIn').value.trim()) { const i = $('nickIn'); $('nickErr').hidden = false; i.classList.remove('err'); void i.offsetWidth; i.classList.add('err'); i.focus(); return; }
+    st.shared = false; st.preview = false; st.end = C; st.nick = $('nickIn').value.trim().slice(0, 12); st.notes = st.notes || {}; st.i = st.answers.slice(0, C).findIndex(a => a == null); if (st.i < 0) st.i = 0; show('quiz'); });
   const resetAll = () => { st.ord = {}; st.preview = false; st.answers = Array(N).fill(null); st.i = 0; st.end = C; st.shared = false; st.nick = ''; st.notes = {}; $('nickIn').value = ''; show('start'); };
   $('again').addEventListener('click', resetAll);
   $('mine').addEventListener('click', resetAll);
@@ -1055,7 +1063,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210032946';
+  const APP_VER = '20261210104257';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
