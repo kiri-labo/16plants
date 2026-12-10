@@ -354,7 +354,7 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
       <p class="small">結果を見せ合ったら、このお題でお互いに話してみてください。あなたの結果に合わせて選んでいます。</p>
       <ul class="qs" id="deep"></ul>
     </div>
-    <div class="cmpbox" id="pairNow" hidden><p id="pairNowText"></p><button class="cmpbtn" id="pairNowBtn"><span class="spark">✦</span>くらべてみよう！<span class="spark">✦</span></button></div>
+    <button class="cmpcard" id="pairNow" hidden><span class="cmpchars" id="pairNowChars"></span><span class="cmptxt"><span class="small" id="pairNowText"></span><b id="pairNowWord"></b><span class="mmore">くわしくくらべる →</span></span></button>
     <div class="actions" id="actions">
       <button class="btn" id="share">結果をシェア用にコピー</button>
       <p class="small sharehint" id="shareHint">シェアした友達とも、結果をくらべられます🌱</p>
@@ -519,18 +519,15 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .invbar .btn{width:100%;margin-top:10px}
 .sharehint{text-align:center;margin:-4px 0 0}
 #pairWord{word-break:keep-all;overflow-wrap:anywhere}
-.cmpbox{margin-top:26px;text-align:center}
-.cmpbox p{margin:0 0 10px;font-weight:700}
-.cmpbtn{position:relative;width:100%;min-height:62px;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:19px;letter-spacing:.04em;color:#fff;
-  background:linear-gradient(120deg,#5cc6a4,#7bc8e8 55%,#a99be8);box-shadow:0 5px 0 #4a8f9e;overflow:hidden;animation:cmpBob 2.4s ease-in-out infinite}
-.cmpbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:cmpShine 3s ease-in-out infinite}
-.cmpbtn .spark{display:inline-block;margin:0 10px;font-size:14px;animation:cmpTw 1.6s ease-in-out infinite}
-.cmpbtn .spark:last-child{animation-delay:.8s}
-.cmpbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #4a8f9e}
-@keyframes cmpBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes cmpShine{0%,40%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
-@keyframes cmpTw{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
-@media (prefers-reduced-motion:reduce){.cmpbtn,.cmpbtn::after,.cmpbtn .spark{animation:none}}
+.cmpcard{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;width:100%;margin-top:26px;padding:16px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  border:3px solid transparent;border-radius:24px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#5cc6a4,#7bc8e8 55%,#a99be8) border-box;box-shadow:0 5px 0 #c9e6ee}
+.cmpcard:active{transform:translateY(3px);box-shadow:0 2px 0 #c9e6ee}
+.cmpcard *{pointer-events:none}
+.cmpchars{display:flex;align-items:center}
+.cmpchars svg{width:52px;height:auto}
+.cmpchars i{font-style:normal;font-weight:700;color:#7aa9c9;margin:0 1px}
+.cmptxt b{display:block;font-size:18px;line-height:1.4;margin:2px 0;word-break:keep-all;overflow-wrap:anywhere}
+.cmptxt .mmore{display:block;font-size:13px;font-weight:700;color:#4a8db5}
 .itsme{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;margin:0 0 14px;font-size:13px;color:var(--sub)}
 .itsme button{border:0;background:none;color:var(--rose);font-weight:700;font-size:13px;text-decoration:underline;min-height:36px;padding:0 4px}
 </style>
@@ -911,7 +908,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   $('pairSeeA').addEventListener('click', () => seeOne(st.pair.A));
   $('pairSeeB').addEventListener('click', () => seeOne(st.pair.B));
   $('pairMine').addEventListener('click', () => { st.inv = null; resetAll(); });
-  $('pairNowBtn').addEventListener('click', () => {
+  $('pairNow').addEventListener('click', () => {
     if (!st.shared && st.inv) return openPair(st.inv, { answers: st.answers, nick: st.nick });
     const me = loadMe(); if (me) openPair({ answers: st.answers, nick: st.nick }, me);
   });
@@ -920,9 +917,14 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     $('shareHint').hidden = st.shared && !isMine;
     if (isMine) $('sharedbar').hidden = true;
     let txt = '';
-    if (!st.shared && st.inv) txt = `${nm(st.inv)}の結果と`;
-    else if (st.shared && me && !isMine) txt = `${me.nick ? me.nick + 'さん' : 'あなた'}と${nm(st)}の結果を`;
+    if (!st.shared && st.inv) txt = `${nm(st.inv)}とくらべると…`;
+    else if (st.shared && me && !isMine) txt = `${me.nick ? me.nick + 'さん' : 'あなた'}と${nm(st)}をくらべると…`;
     $('pairNow').hidden = !txt; $('pairNowText').textContent = txt;
+    if (txt) { /* 相手がいるときは、ボタンではなく「ふたりの組み合わせ」の小さなカードを結果の最後に出す */
+      const me2 = !st.shared && st.inv ? { answers: st.answers, nick: st.nick } : me, other = !st.shared && st.inv ? st.inv : { answers: st.answers, nick: st.nick };
+      const ra = MAAI.compute(other.answers), rb = MAAI.compute(me2.answers);
+      $('pairNowChars').innerHTML = MAAI.drawChar(ra.code) + '<i>×</i>' + MAAI.drawChar(rb.code);
+      $('pairNowWord').innerHTML = MAAI.pair(ra, rb).word.replace('ふたり', '<wbr>ふたり'); }
     /* 自分の結果のURLを開き直したとき用: 「これは自分の結果」と押すと、自分の結果として扱い、相性診断にさそえるようにする */
     $('itsMe').hidden = !(st.shared && !isMine);
   }
@@ -1196,7 +1198,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210132608';
+  const APP_VER = '20261210135503';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
