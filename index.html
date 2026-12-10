@@ -242,7 +242,7 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 .aru li::before{content:"";position:absolute;left:14px;top:17px;width:14px;height:10px;border-radius:14px 0 14px 0;background:var(--leaf);transform:rotate(-20deg)}
 .radar{position:relative;height:270px;margin:4px -4px 8px}
 .radar svg{position:absolute;inset:0;width:100%;height:100%}
-.radar text{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.radar text{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#ffffff;stroke-width:4px}
 .radar .v{fill:var(--rose)}
 .radar .b{fill:var(--rose)}
 .small{font-size:13px;color:var(--sub)}
@@ -276,6 +276,11 @@ ul.list li{margin:6px 0}
 .mbtn{justify-self:stretch;width:100%;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--rose);background:var(--card);color:var(--rose);font-size:14px;font-weight:700}
 .matchbox .mmore{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--rose)}
 .matchbox,.nbi,.mmatch{cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* タップできるカードの決まり: 白地 + ピンク→むらさきのグラデのふち + 右に「›」。タップできない情報（あるある等）はうすいピンクの面のまま */
+.nbi,.matchbox{position:relative;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#f4a3bd,#b9a6ee) border-box;border:2px solid transparent;border-radius:18px;padding-right:34px}
+.matchbox{padding:12px 34px 12px 12px}
+.nbi::after,.matchbox::after{content:"›";position:absolute;right:13px;top:50%;transform:translateY(-52%);font-size:24px;font-weight:700;color:#b49be6;line-height:1}
+.nbi:active,.matchbox:active{transform:scale(.985)}
 .nbi,.mmatch{transition:transform .12s}
 .nbi:active,.mmatch:active{transform:scale(.97)}
 .matchbox svg,.matchbox b,.matchbox span{pointer-events:none}
@@ -1310,9 +1315,15 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     const soilY = H - 44, topPad = 40, maxH = soilY - topPad;
     const leaf = 'var(--leaf)', light = 'color-mix(in srgb,var(--leaf) 55%,#ffffff)';
     const best = res.top[0];
-    let g = `<rect x="0" y="${soilY}" width="${W}" height="14" rx="7" fill="#d9b49a"/><rect x="0" y="${soilY}" width="${W}" height="5" rx="2.5" fill="#e8cbb5"/>`;
+    /* 背景: うすい青空（おひさま・雲）。芽が低くても上の余白がさみしく見えないように */
+    const cloud = (x, y, k) => `<g fill="#ffffff" opacity=".95"><ellipse cx="${x}" cy="${y}" rx="${22 * k}" ry="${9 * k}"/><ellipse cx="${x - 10 * k}" cy="${y - 5 * k}" rx="${11 * k}" ry="${9 * k}"/><ellipse cx="${x + 7 * k}" cy="${y - 8 * k}" rx="${13 * k}" ry="${11 * k}"/></g>`;
+    let g = `<defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ecfa"/><stop offset="1" stop-color="#f3f9fd"/></linearGradient></defs>`
+      + `<rect x="0" y="0" width="${W}" height="${soilY + 4}" rx="18" fill="url(#skyG)"/>`
+      + `<circle cx="${W - 34}" cy="30" r="22" fill="#ffe7a3" opacity=".55"/><circle cx="${W - 34}" cy="30" r="14" fill="#ffd36e"/>`
+      + cloud(W * .22, 34, 1) + cloud(W * .58, 22, .75) + cloud(W * .82, 74, .6)
+      + `<rect x="0" y="${soilY}" width="${W}" height="14" rx="7" fill="#d9b49a"/><rect x="0" y="${soilY}" width="${W}" height="5" rx="2.5" fill="#e8cbb5"/>`;
     const midY = soilY - maxH * .5;
-    g += `<line x1="0" x2="${W}" y1="${midY}" y2="${midY}" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>`;
+    g += `<line x1="0" x2="${W}" y1="${midY}" y2="${midY}" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 5" opacity=".9"/>`;
     ax.forEach((a, i) => {
       const v = res.score[a.id], cx = side + colW * (i + .5), h = Math.max(10, v / 100 * maxH), y0 = soilY - h;
       g += `<path d="M${cx} ${soilY} V${y0 + 4}" stroke="${leaf}" stroke-width="4" stroke-linecap="round"/>`;
@@ -1382,7 +1393,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210165014';
+  const APP_VER = '20261210165528';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
