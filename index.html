@@ -279,10 +279,10 @@ ul.list li{margin:6px 0}
 .matchbox .mmore{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--rose)}
 .matchbox,.nbi,.mmatch{cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* タップできるカードの決まり: 白地 + 緑→水色→むらさきのグラデのふち（くらべるカードと同じ） + 右に「›」。タップできない情報（あるある等）はうすいピンクの面のまま */
-.nbi,.matchbox{position:relative;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#5cc6a4,#7bc8e8 55%,#a99be8) border-box;border:3px solid transparent;border-radius:20px;box-shadow:0 4px 0 #c9e6ee;padding-right:34px}
+.nbi,.matchbox{position:relative;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#f4a3bd,#b9a6ee) border-box;border:2px solid transparent;border-radius:18px;padding-right:34px}
 .matchbox{padding:12px 34px 12px 12px}
-.nbi::after,.matchbox::after{content:"›";position:absolute;right:13px;top:50%;transform:translateY(-52%);font-size:24px;font-weight:700;color:#7aa9c9;line-height:1}
-.nbi:active,.matchbox:active{transform:translateY(3px);box-shadow:0 1px 0 #c9e6ee}
+.nbi::after,.matchbox::after{content:"›";position:absolute;right:13px;top:50%;transform:translateY(-52%);font-size:24px;font-weight:700;color:#b49be6;line-height:1}
+.nbi:active,.matchbox:active{transform:scale(.985)}
 .nbi,.mmatch{transition:transform .12s}
 .nbi:active,.mmatch:active{transform:scale(.97)}
 .matchbox svg,.matchbox b,.matchbox span{pointer-events:none}
@@ -368,7 +368,7 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
       <p class="small">結果を見せ合ったら、このお題でお互いに話してみてください。あなたの結果に合わせて選んでいます。</p>
       <ul class="qs" id="deep"></ul>
     </div>
-    <button class="cmpcard" id="pairNow" hidden><span class="cmpchars" id="pairNowChars"></span><span class="cmptxt"><span class="small" id="pairNowText"></span><b id="pairNowWord"></b><span class="mmore">くわしく見る →</span></span></button>
+    <button class="cmpcard" id="pairNow" hidden><span class="cmpchars" id="pairNowChars"></span><span class="cmptxt"><span class="small" id="pairNowText"></span><b id="pairNowWord"></b></span></button>
     <div class="chgme" id="chgMe" hidden><span id="meWrap"><span class="mechip" id="meChip"></span><span>を自分の結果として使っています</span></span><button id="chgMeBtn">組み合わせを変える</button></div>
     <div class="pickme" id="pickMe" hidden>
       <h3>自分の結果は？</h3>
@@ -575,15 +575,10 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .invbar .btn{width:100%;margin-top:10px}
 .sharehint{text-align:center;margin:-4px 0 0}
 #pairWord{word-break:keep-all;overflow-wrap:anywhere}
-.cmpcard{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;width:100%;margin-top:26px;padding:16px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;
-  border:3px solid transparent;border-radius:24px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#5cc6a4,#7bc8e8 55%,#a99be8) border-box;box-shadow:0 5px 0 #c9e6ee}
-.pasteme{margin-top:26px;background:var(--card);border-radius:22px;padding:4px 18px;border:2px dashed #b9dbe9}
-.pasteme summary{list-style:none;cursor:pointer;font-weight:700;color:#4a8db5;text-align:center;padding:12px 0;-webkit-tap-highlight-color:transparent}
-.pasteme summary::-webkit-details-marker{display:none}
-.pasteme summary::after{content:" ▼";font-size:11px}
-.pasteme[open] summary::after{content:" ▲"}
-.pasteme textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px;font-family:inherit;font-size:13px;line-height:1.5;color:var(--ink);background:#fff;margin:4px 0 10px;resize:vertical}
-.pasteme .btn{width:100%;margin-bottom:6px}
+.cmpcard{position:relative;display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;width:100%;margin-top:26px;padding:14px 34px 14px 14px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  border:2px solid transparent;border-radius:18px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#f4a3bd,#b9a6ee) border-box}
+.cmpcard::after{content:"›";position:absolute;right:13px;top:50%;transform:translateY(-52%);font-size:24px;font-weight:700;color:#b49be6;line-height:1}
+.cmpcard:active{transform:scale(.985)}
 .chgme{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 6px;font-size:12px;color:var(--sub);margin:10px 0 0;text-align:center}
 .pickme{margin-top:14px;background:var(--card);border-radius:20px;padding:12px 14px;border:2px dashed #b9dbe9}
 .pickme h3{margin:0 0 6px;font-size:13px;color:#4a8db5}
@@ -613,7 +608,6 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .codebox button{border:0;border-radius:999px;background:linear-gradient(120deg,#5cc6a4,#7bc8e8);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:0 14px;min-height:34px;white-space:nowrap;cursor:pointer}
 .codebox button:active{transform:scale(.96)}
 .pasteerr{color:var(--rose);font-size:13px;font-weight:700;text-align:center;margin:4px 0 12px;min-height:1em}
-.cmpcard:active{transform:translateY(3px);box-shadow:0 2px 0 #c9e6ee}
 .cmpcard *{pointer-events:none}
 .cmpchars{display:flex;align-items:center}
 .cmpchars svg{width:52px;height:auto}
@@ -1409,7 +1403,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210170948';
+  const APP_VER = '20261210171441';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
