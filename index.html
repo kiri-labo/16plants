@@ -367,7 +367,7 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
       <h3>自分の結果はどれ？</h3>
       <div class="pickopts" id="pickOpts"></div>
       <div id="pickPaste" hidden>
-        <textarea id="pickIn" rows="3" placeholder="自分の結果のURLを貼りつけ" aria-label="自分の結果のURL"></textarea>
+        <textarea id="pickIn" rows="3" placeholder="くらべるコード（PLANTS-…）かURL" aria-label="自分の結果のURL"></textarea>
       </div>
       <button class="btn" id="pickGo">決定</button>
       <p class="pasteerr" id="pickErr" aria-live="polite"></p>
@@ -375,21 +375,23 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
     </div>
     <details class="pasteme" id="pasteMe" hidden>
       <summary>自分の結果とくらべる</summary>
-      <p class="small">前に診断したときの、自分の結果のURLを貼りつけてください（LINEで送ったものなど）。</p>
-      <textarea id="pasteIn" rows="3" placeholder="https://kiri-labo.github.io/16plants/…" aria-label="自分の結果のURL"></textarea>
+      <p class="small">自分の結果の「くらべるコード」か、結果のURLを貼りつけてください。</p>
+      <textarea id="pasteIn" rows="3" placeholder="くらべるコード（PLANTS-…）かURL" aria-label="自分の結果のURL"></textarea>
       <button class="btn" id="pasteGo">くらべる</button>
       <p class="pasteerr" id="pasteErr" aria-live="polite"></p>
     </details>
     <div class="actions" id="actions">
       <button class="btn" id="share">結果をシェア用にコピー</button>
       <p class="small sharehint" id="shareHint">シェアした友達とも、結果をくらべられます🌱</p>
+      <div class="codebox"><span class="codelab">くらべるコード</span><code id="cmpCode"></code><button id="codeCopy">コピー</button></div>
+      <div class="copied" id="codeCopied" aria-live="polite"></div>
       <div class="copied" id="copied" aria-live="polite"></div>
       <textarea id="fallback" readonly aria-label="結果テキスト"></textarea>
       <details class="pasteme pastetwo" id="pasteTwo">
         <summary>ふたつの結果をくらべる</summary>
-        <p class="small">くらべたいふたつの結果のURLを、それぞれ貼りつけてください。</p>
-        <textarea id="twoA" rows="2" placeholder="ひとつ目の結果のURL" aria-label="ひとつ目の結果のURL"></textarea>
-        <textarea id="twoB" rows="2" placeholder="ふたつ目の結果のURL" aria-label="ふたつ目の結果のURL"></textarea>
+        <p class="small">くらべたいふたつの結果の「くらべるコード」かURLを、それぞれ貼りつけてください。</p>
+        <textarea id="twoA" rows="2" placeholder="ひとつ目（PLANTS-… かURL）" aria-label="ひとつ目の結果のURL"></textarea>
+        <textarea id="twoB" rows="2" placeholder="ふたつ目（PLANTS-… かURL）" aria-label="ふたつ目の結果のURL"></textarea>
         <button class="btn" id="twoGo">くらべる</button>
         <p class="pasteerr" id="twoErr" aria-live="polite"></p>
       </details>
@@ -611,6 +613,11 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .mechip small{font-size:11px;color:var(--sub)}
 .chgme button{border:0;background:none;color:#4a8db5;font:inherit;font-weight:700;text-decoration:underline;padding:4px 2px;min-height:32px}
 .pastetwo{margin-top:0}
+.codebox{display:flex;align-items:center;gap:8px;background:var(--card);border:2px dashed #b9dbe9;border-radius:16px;padding:8px 8px 8px 12px;margin-top:2px}
+.codelab{font-size:11px;font-weight:700;color:#4a8db5;white-space:nowrap}
+.codebox code{flex:1;min-width:0;font-size:12px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
+.codebox button{border:0;border-radius:999px;background:linear-gradient(120deg,#5cc6a4,#7bc8e8);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:0 14px;min-height:34px;white-space:nowrap;cursor:pointer}
+.codebox button:active{transform:scale(.96)}
 .pasteerr{color:var(--rose);font-size:13px;font-weight:700;text-align:center;margin:4px 0 12px;min-height:1em}
 .cmpcard:active{transform:translateY(3px);box-shadow:0 2px 0 #c9e6ee}
 .cmpcard *{pointer-events:none}
@@ -978,6 +985,26 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   const decKey = k => dec('r-' + k);
   const KRE = '[0-3]{20}(?:[0-3]{10})?(?:-N[0-9a-f]+)?';
   const MEK = 'maai-me';
+  /* くらべるコード: 結果のキーを短くした文字列（PLANTS-xxxx）。URLの代わりに貼りつけて使う
+     中身 = [答えの数] + [答えを2ビットずつ詰めたもの] + [ニックネームのUTF-8] を base64url に */
+  const b64u = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unb64u = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const codeOf = (answers, nick) => {
+    const d = digits(answers), out = [d.length];
+    for (let i = 0; i < d.length; i += 4) { let v = 0; for (let j = 0; j < 4; j++) v = v * 4 + (+(d[i + j] || 0)); out.push(v); }
+    return 'PLANTS-' + b64u([...out, ...new TextEncoder().encode(nick || '')]);
+  };
+  const keyOfCode = c => { try {
+      const by = unb64u(c), n = by[0]; if (n !== C && n !== N) return null;
+      const nb = Math.ceil(n / 4); let d = '';
+      for (let i = 0; i < nb; i++) { const v = by[1 + i]; d += [6, 4, 2, 0].map(sh => (v >> sh) & 3).join(''); }
+      d = d.slice(0, n); const nick = new TextDecoder('utf-8', { fatal: true }).decode(by.slice(1 + nb)).slice(0, 12);
+      const k = d + (nick ? '-N' + toHex(nick) : ''); return decKey(k) ? k : null;
+    } catch (e) { return null; } };
+  /* 貼りつけられた文章から、結果のURLかくらべるコードを探してキーにする */
+  const readKey = t => { t = (t || '').trim();
+    const m = new RegExp('r-(' + KRE + ')').exec(t); if (m && decKey(m[1])) return m[1];
+    const c = /PLANTS-([A-Za-z0-9_-]{6,})/.exec(t); return c ? keyOfCode(c[1]) : null; };
   const loadMe = () => { try { const k = localStorage.getItem(MEK); return k ? decKey(k) : null; } catch (e) { return null; } };
   const saveMe = () => { if (st.shared || !coreDone()) return; try { localStorage.setItem(MEK, keyOf(st.answers, st.nick)); } catch (e) { } };
   async function copyOut(txt, msgId, fbId) {
@@ -1032,6 +1059,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   function renderPairBoxes() {
     const me = loadMe(), isMine = !!me && keyOf(me.answers, me.nick) === keyOf(st.answers, st.nick);
     $('shareHint').hidden = st.shared && !isMine;
+    $('cmpCode').textContent = coreDone() ? codeOf(st.answers, st.nick) : ''; $('codeCopied').textContent = '';
     if (isMine) $('sharedbar').hidden = true;
     let txt = '';
     if (!st.shared && st.inv) txt = `${nm(st.inv)}とくらべると…`;
@@ -1052,10 +1080,10 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   $('itsMeBtn').addEventListener('click', () => { st.shared = false; saveMe(); show('result'); setTimeout(() => $('actions').scrollIntoView({ behavior: 'smooth', block: 'center' }), 100); });
   /* 逃げ道: 自分の結果がこのブラウザにないとき（LINEの中で開いたときなど）、自分の結果のURLを貼ってくらべる */
   $('pasteGo').addEventListener('click', () => {
-    const m = new RegExp('r-(' + KRE + ')').exec($('pasteIn').value.trim()), me = m && decKey(m[1]);
-    if (!me) { $('pasteErr').textContent = '結果のURLが読みとれませんでした。「結果をシェア用にコピー」でコピーしたURLを貼ってね'; return; }
-    if (m[1] === keyOf(st.answers, st.nick)) { $('pasteErr').textContent = 'これは今ひらいている結果と同じURLみたいです'; return; }
-    try { localStorage.setItem(MEK, m[1]); } catch (e) { }
+    const k = readKey($('pasteIn').value), me = k && decKey(k);
+    if (!me) { $('pasteErr').textContent = 'くらべるコードかURLが読みとれませんでした'; return; }
+    if (k === keyOf(st.answers, st.nick)) { $('pasteErr').textContent = 'これは今ひらいている結果と同じみたいです'; return; }
+    try { localStorage.setItem(MEK, k); } catch (e) { }
     $('pasteIn').value = ''; renderPairBoxes();
     if ($('pairNow').hidden) openPair({ answers: st.answers, nick: st.nick }, me); else $('pairNow').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
@@ -1073,7 +1101,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     const me = loadMe(), opt = (v, p, sub) => { const r = MAAI.compute(p.answers);
       return `<label class="pickopt"><input type="radio" name="pickme" value="${v}">${MAAI.drawChar(r.code)}<span><b>${esc(nm(p))}</b><small>${esc(r.type.plant)}・${sub}</small></span></label>`; };
     $('pickOpts').innerHTML = opt('cur', st, 'いま開いている結果') + (me ? opt('me', me, 'いまの自分の結果') : '') +
-      `<label class="pickopt"><input type="radio" name="pickme" value="other"><span class="pickq">？</span><span><b>ほかの結果</b><small>URLを貼りつける</small></span></label>`;
+      `<label class="pickopt"><input type="radio" name="pickme" value="other"><span class="pickq">？</span><span><b>ほかの結果</b><small>くらべるコードかURLを貼りつける</small></span></label>`;
     $('pickOpts').querySelectorAll('input').forEach(el => el.addEventListener('change', () => { $('pickPaste').hidden = el.value !== 'other' || !el.checked; $('pickErr').textContent = ''; }));
     $('chgMe').hidden = true; $('pickPaste').hidden = true; $('pickErr').textContent = ''; $('pickMe').hidden = false;
     $('pickMe').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1084,17 +1112,22 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     let key = null;
     if (v === 'cur') key = keyOf(st.answers, st.nick);
     else if (v === 'me') key = null;
-    else { const m = new RegExp('r-(' + KRE + ')').exec($('pickIn').value.trim()); if (!m || !decKey(m[1])) { $('pickErr').textContent = '結果のURLが読みとれませんでした'; return; } key = m[1]; }
+    else { key = readKey($('pickIn').value); if (!key) { $('pickErr').textContent = 'くらべるコードかURLが読みとれませんでした'; return; } }
     if (key) { try { localStorage.setItem(MEK, key); } catch (e) { } }
     $('pickMe').hidden = true; $('pickIn').value = ''; renderPairBoxes();
   });
   $('pickTwo').addEventListener('click', () => { $('pickMe').hidden = true; renderPairBoxes(); const d = $('pasteTwo'); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   /* 友達2人の結果を、URLを2つ貼ってくらべる（自分の結果としては保存しない） */
   $('twoGo').addEventListener('click', () => {
-    const rd = id => { const m = new RegExp('r-(' + KRE + ')').exec($(id).value.trim()); return m && decKey(m[1]); };
+    const rd = id => { const k = readKey($(id).value); return k && decKey(k); };
     const a = rd('twoA'), b = rd('twoB');
-    if (!a || !b) { $('twoErr').textContent = (!a && !b ? 'ふたつとも' : !a ? 'ひとつ目の' : 'ふたつ目の') + 'URLが読みとれませんでした'; return; }
+    if (!a || !b) { $('twoErr').textContent = (!a && !b ? 'ふたつとも' : !a ? 'ひとつ目の' : 'ふたつ目の') + 'くらべるコードかURLが読みとれませんでした'; return; }
     $('twoErr').textContent = ''; $('twoA').value = $('twoB').value = ''; $('pasteTwo').open = false; openPair(a, b);
+  });
+  $('codeCopy').addEventListener('click', async () => {
+    const c = $('cmpCode').textContent;
+    try { await navigator.clipboard.writeText(c); $('codeCopied').textContent = 'コピーしました！くらべたい相手に送ってね'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($('cmpCode')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $('codeCopied').textContent = 'コードを長押しでコピーしてください'; }
   });
   $('openNote').addEventListener('click', () => show('note'));
   $('noteBack').addEventListener('click', () => show('result'));
@@ -1365,7 +1398,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210163203';
+  const APP_VER = '20261210163620';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
