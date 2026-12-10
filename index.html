@@ -74,11 +74,18 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 .zoo div{text-align:center;font-size:13px;font-weight:700;line-height:1.3}
 .zoo svg{width:100%;height:auto;display:block}
 .note{font-size:13px;color:var(--sub);margin-top:16px;line-height:1.75}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.topshare{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:999px;background:var(--card);color:var(--rose);font:inherit;font-size:12px;font-weight:700;padding:5px 12px;min-height:32px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.topshare svg{fill:currentColor;stroke:currentColor}
+.topshare:active{transform:scale(.96)}
+.topcopied{text-align:right;font-size:12px;font-weight:700;color:var(--rose);min-height:0}
+.topcopied:empty{display:none}
 </style>
 <section class="view on" id="v-start">
   <div class="cover">
     <div class="wrap" style="padding-bottom:0">
-      <span class="brand">16 PLANTS 性格診断</span>
+      <div class="toprow"><span class="brand">16 PLANTS 性格診断</span><button class="topshare" id="topShare" aria-label="この診断を友達に教える"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3" stroke-width="2" fill="none"/></svg>友達に教える</button></div>
+      <div class="topcopied" id="topCopied" aria-live="polite"></div>
       <div class="shelf" id="shelf" aria-hidden="true"></div>
       <h1>あなたは、どんな花を咲かせる人？</h1>
       <p>旅行、仕事、友達、恋人。20のなんでもない場面への答えから、あなたの性格や恋愛の傾向と、そっくりな植物キャラがわかります。</p>
@@ -962,6 +969,14 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     $('pasteIn').value = ''; renderPairBoxes();
     if ($('pairNow').hidden) openPair({ answers: st.answers, nick: st.nick }, me); else $('pairNow').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
+  /* トップの「友達に教える」: スマホなら共有メニュー、だめならコピー */
+  $('topShare').addEventListener('click', async () => {
+    const text = '恋愛と性格の傾向がわかる、16の植物キャラの診断だよ🌱 やってみて！', url = SHARE_BASE;
+    if (navigator.share) { try { await navigator.share({ title: '16 PLANTS 性格診断', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(text + '\n' + url); $('topCopied').textContent = 'コピーしました！LINEなどに貼って送れます'; }
+    catch (e) { $('topCopied').textContent = url; }
+    setTimeout(() => { $('topCopied').textContent = ''; }, 4000);
+  });
   $('openNote').addEventListener('click', () => show('note'));
   $('noteBack').addEventListener('click', () => show('result'));
   $('noteBack2').addEventListener('click', () => show('result'));
@@ -1231,7 +1246,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210141859';
+  const APP_VER = '20261210142322';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
