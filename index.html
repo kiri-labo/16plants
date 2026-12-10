@@ -83,7 +83,6 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
       <h1>あなたは、どんな花を咲かせる人？</h1>
       <p>旅行、仕事、友達、恋人。20のなんでもない場面への答えから、あなたの性格や恋愛の傾向と、そっくりな植物キャラがわかります。</p>
       <div class="chips"><span>全20問（＋追加10問）</span><span>約5〜10分</span><span>登録なし</span><span>16の植物キャラ</span></div>
-      <div class="invbar" id="invBar" hidden><p id="invText"></p><p class="small">答え終わると、ふたりの結果をくらべられます。</p></div>
       <label class="nick" for="nickIn"><span>ニックネーム<em class="req">必須</em></span><input id="nickIn" type="text" maxlength="12" autocomplete="off" placeholder="例：はなこ" required aria-describedby="nickErr"></label>
       <p class="nickerr" id="nickErr" role="alert" hidden>ニックネームを入れてね（結果やシェアに使います）</p>
       <button class="btn" id="go">診断をはじめる</button>
@@ -303,8 +302,7 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
     </div>
   </div>
   <div class="wrap">
-    <div class="invbar" id="pairNow" hidden><p id="pairNowText"></p><button class="btn" id="pairNowBtn">ふたりの組み合わせを見る</button></div>
-    <div class="itsme" id="itsMe" hidden><span>これが自分の結果なら</span><button id="itsMeBtn">自分の結果にして、友達とくらべる</button></div>
+    <div class="itsme" id="itsMe" hidden><span>これが自分の結果なら</span><button id="itsMeBtn">自分の結果にする</button></div>
     <div class="sharedbar" id="sharedbar" hidden>
       <p>友達からシェアされた診断結果です。あなたは何タイプ？</p>
       <button class="btn" id="mine">自分も診断してみる</button>
@@ -356,15 +354,10 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
       <p class="small">結果を見せ合ったら、このお題でお互いに話してみてください。あなたの結果に合わせて選んでいます。</p>
       <ul class="qs" id="deep"></ul>
     </div>
-    <div class="panel pairpanel" id="pairInvite">
-      <h2>友達と結果をくらべる</h2>
-      <p class="small">このリンクを送って答えてもらうと、ふたりの結果をくらべられます。友達・家族・恋人、だれとでもどうぞ。</p>
-      <button class="btn" id="invCopy">くらべる用のリンクをコピー</button>
-      <div class="copied" id="invCopied" aria-live="polite"></div>
-      <textarea id="invFallback" readonly aria-label="さそうテキスト" style="width:100%;display:none;border:2px solid var(--line);border-radius:14px;padding:10px;font:14px/1.6 inherit"></textarea>
-    </div>
-    <div class="actions">
+    <div class="cmpbox" id="pairNow" hidden><p id="pairNowText"></p><button class="cmpbtn" id="pairNowBtn"><span class="spark">✦</span>くらべてみよう！<span class="spark">✦</span></button></div>
+    <div class="actions" id="actions">
       <button class="btn" id="share">結果をシェア用にコピー</button>
+      <p class="small sharehint" id="shareHint">シェアした友達とも、結果をくらべられます🌱</p>
       <div class="copied" id="copied" aria-live="polite"></div>
       <textarea id="fallback" readonly aria-label="結果テキスト"></textarea>
       <button class="btn ghost" id="seeAll">ほかのタイプも見てみる</button>
@@ -524,7 +517,20 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .invbar{background:var(--card);border-radius:22px;padding:16px;margin:0 0 14px;text-align:center;box-shadow:0 4px 0 var(--pink)}
 .invbar p{margin:0 0 4px;font-weight:700;line-height:1.6}
 .invbar .btn{width:100%;margin-top:10px}
-.pairpanel .btn{width:100%}
+.sharehint{text-align:center;margin:-4px 0 0}
+#pairWord{word-break:keep-all;overflow-wrap:anywhere}
+.cmpbox{margin-top:26px;text-align:center}
+.cmpbox p{margin:0 0 10px;font-weight:700}
+.cmpbtn{position:relative;width:100%;min-height:62px;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:19px;letter-spacing:.04em;color:#fff;
+  background:linear-gradient(120deg,#5cc6a4,#7bc8e8 55%,#a99be8);box-shadow:0 5px 0 #4a8f9e;overflow:hidden;animation:cmpBob 2.4s ease-in-out infinite}
+.cmpbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:cmpShine 3s ease-in-out infinite}
+.cmpbtn .spark{display:inline-block;margin:0 10px;font-size:14px;animation:cmpTw 1.6s ease-in-out infinite}
+.cmpbtn .spark:last-child{animation-delay:.8s}
+.cmpbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #4a8f9e}
+@keyframes cmpBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes cmpShine{0%,40%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+@keyframes cmpTw{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@media (prefers-reduced-motion:reduce){.cmpbtn,.cmpbtn::after,.cmpbtn .spark{animation:none}}
 .itsme{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;margin:0 0 14px;font-size:13px;color:var(--sub)}
 .itsme button{border:0;background:none;color:var(--rose);font-weight:700;font-size:13px;text-decoration:underline;min-height:36px;padding:0 4px}
 </style>
@@ -667,7 +673,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
 <style>.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,420px);background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;font-size:14px;font-weight:700;z-index:9;text-align:center}</style>
 <script src="data.js?v=27deefdc"></script>
 <script src="chars.js?v=3018a2fe"></script>
-<script src="logic.js?v=2702f980"></script>
+<script src="logic.js?v=e2a911ad"></script>
 <script src="friend.enc.js?v=7b58f09f"></script>
 <script>
 {
@@ -808,7 +814,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     $('devfoot').hidden = !(v === 'start' || v === 'result');
     if (v === 'result') { saveHist(); saveMe(); renderPairBoxes(); }
     if (v === 'pair') { if (!st.pair) return show('start'); renderPair(); setHash('c-' + keyOf(st.pair.A.answers, st.pair.A.nick) + '~' + keyOf(st.pair.B.answers, st.pair.B.nick)); }
-    if (v === 'start') { $('invBar').hidden = !st.inv; if (st.inv) $('invText').textContent = st.invSent ? `${nm(st.inv)}から「結果くらべよう」が届きました🌱` : `${nm(st.inv)}の結果とくらべられます🌱`; }
+
     if (v === 'devlist') renderList();
     if (v === 'judge') { if (!canNote()) return show('start'); renderJudge(); }
     if (v === 'note') { if (!canNote()) return show('result'); renderNote(); }
@@ -870,7 +876,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   });
 
   /* ===== 相性モード =====
-     キー = 答えの数字 + -N名前(16進)。#i-キー … 相性診断のおさそい / #c-キーA~キーB … ふたりの相性
+     キー = 答えの数字 + -N名前(16進)。#i-キー … くらべる用（古いリンク） / #c-キーA~キーB … ふたりの組み合わせ
      自分の最新の結果はこの端末に保存して（maai-me）、人の結果を見たときに「自分との相性」を出せるようにする */
   const keyOf = (a, nick) => digits(a) + (nick ? '-N' + toHex(nick) : '');
   const decKey = k => dec('r-' + k);
@@ -888,7 +894,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     const { A, B } = st.pair, ra = MAAI.compute(A.answers), rb = MAAI.compute(B.answers), pr = MAAI.pair(ra, rb);
     $('pairChars').innerHTML = [[A, ra], [B, rb]].map(([p, r]) => `<div class="pc">${MAAI.drawChar(r.code)}<b>${esc(nm(p))}</b><span>${esc(r.type.plant)}</span></div>`).join('<div class="x">×</div>');
     $('pairRing').style.setProperty('--p', pr.pct); $('pairPct').innerHTML = `${pr.pct}<small>%</small>`;
-    $('pairWord').textContent = pr.word; $('pairSub').textContent = `${ra.type.plant} × ${rb.type.plant}`;
+    $('pairWord').innerHTML = pr.word.replace('ふたり', '<wbr>ふたり'); $('pairSub').textContent = `${ra.type.plant} × ${rb.type.plant}`;
     $('pairLegend').innerHTML = `<span><i class="dotA"></i>${esc(nm(A))}</span><span><i class="dotB"></i>${esc(nm(B))}</span>`;
     $('pairDims').innerHTML = Object.keys(MAAI.dims).map(k => { const d = MAAI.dims[k];
       const xa = 100 - ra.dims[k].pct, xb = 100 - rb.dims[k].pct, same = Math.abs(xa - xb) < 5;
@@ -905,26 +911,22 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   $('pairSeeA').addEventListener('click', () => seeOne(st.pair.A));
   $('pairSeeB').addEventListener('click', () => seeOne(st.pair.B));
   $('pairMine').addEventListener('click', () => { st.inv = null; resetAll(); });
-  $('invCopy').addEventListener('click', () => {
-    const url = SHARE_BASE + 'pair.html#i-' + keyOf(st.answers, st.nick);
-    copyOut(`この診断やってみて！結果くらべよう🌱\n\n▼ここから\n${url}`, 'invCopied', 'invFallback');
-  });
   $('pairNowBtn').addEventListener('click', () => {
     if (!st.shared && st.inv) return openPair(st.inv, { answers: st.answers, nick: st.nick });
     const me = loadMe(); if (me) openPair({ answers: st.answers, nick: st.nick }, me);
   });
   function renderPairBoxes() {
     const me = loadMe(), isMine = !!me && keyOf(me.answers, me.nick) === keyOf(st.answers, st.nick);
-    $('pairInvite').hidden = st.shared && !isMine;
+    $('shareHint').hidden = st.shared && !isMine;
     if (isMine) $('sharedbar').hidden = true;
     let txt = '';
-    if (!st.shared && st.inv) txt = `${nm(st.inv)}と結果をくらべてみよう！`;
-    else if (st.shared && me && !isMine) txt = `この端末に${me.nick ? me.nick + 'さん' : 'あなた'}の結果が残っています。${nm(st)}とくらべてみる？`;
+    if (!st.shared && st.inv) txt = `${nm(st.inv)}の結果と`;
+    else if (st.shared && me && !isMine) txt = `${me.nick ? me.nick + 'さん' : 'あなた'}と${nm(st)}の結果を`;
     $('pairNow').hidden = !txt; $('pairNowText').textContent = txt;
     /* 自分の結果のURLを開き直したとき用: 「これは自分の結果」と押すと、自分の結果として扱い、相性診断にさそえるようにする */
     $('itsMe').hidden = !(st.shared && !isMine);
   }
-  $('itsMeBtn').addEventListener('click', () => { st.shared = false; saveMe(); show('result'); setTimeout(() => $('pairInvite').scrollIntoView({ behavior: 'smooth', block: 'center' }), 100); });
+  $('itsMeBtn').addEventListener('click', () => { st.shared = false; saveMe(); show('result'); setTimeout(() => $('actions').scrollIntoView({ behavior: 'smooth', block: 'center' }), 100); });
   $('openNote').addEventListener('click', () => show('note'));
   $('noteBack').addEventListener('click', () => show('result'));
   $('noteBack2').addEventListener('click', () => show('result'));
@@ -1194,7 +1196,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210131432';
+  const APP_VER = '20261210132608';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;

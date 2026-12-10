@@ -84,7 +84,9 @@ MAAI.pair = function (A, B) {
   const base = .25 * sa + .2 * sb + .35 * sc + .2 * sd;
   const skill = (A.score.emp + A.score.rep + B.score.emp + B.score.rep) / 4;
   const pct = Math.max(55, Math.min(98, Math.round(78 + 1.6 * (base - 91.6) + .3 * (skill - 47))));
-  const word = pct >= 88 ? '最高のふたり' : pct >= 80 ? 'とても相性がいい' : pct >= 70 ? 'いい感じのふたり' : '伸びしろたっぷり';
+  /* 判定ことば: 点数の高い低いではなく、4つの記号がいくつ同じかで「どんな組み合わせか」を表す */
+  const same = [0, 1, 2, 3].filter(i => A.code[i] === B.code[i]).length;
+  const word = ['正反対でおもしろいふたり', 'おぎない合うふたり', '半分似てるふたり', 'よく似たふたり', 'そっくりなふたり'][same];
   const goods = [], tips = [];
   const side = v => v > 56 ? 1 : v < 44 ? -1 : 0;
   if (sa >= 75) goods.push('引っぱる人と寄り添う人で、役割が自然に分かれるふたり。');
