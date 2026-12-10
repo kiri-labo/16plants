@@ -278,11 +278,11 @@ ul.list li{margin:6px 0}
 .mbtn{justify-self:stretch;width:100%;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--rose);background:var(--card);color:var(--rose);font-size:14px;font-weight:700}
 .matchbox .mmore{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--rose)}
 .matchbox,.nbi,.mmatch{cursor:pointer;-webkit-tap-highlight-color:transparent}
-/* タップできるカードの決まり: 白地 + ピンク→むらさきのグラデのふち + 右に「›」。タップできない情報（あるある等）はうすいピンクの面のまま */
-.nbi,.matchbox{position:relative;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#f4a3bd,#b9a6ee) border-box;border:2px solid transparent;border-radius:18px;padding-right:34px}
+/* タップできるカードの決まり: 白地 + 緑→水色→むらさきのグラデのふち（くらべるカードと同じ） + 右に「›」。タップできない情報（あるある等）はうすいピンクの面のまま */
+.nbi,.matchbox{position:relative;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#5cc6a4,#7bc8e8 55%,#a99be8) border-box;border:3px solid transparent;border-radius:20px;box-shadow:0 4px 0 #c9e6ee;padding-right:34px}
 .matchbox{padding:12px 34px 12px 12px}
-.nbi::after,.matchbox::after{content:"›";position:absolute;right:13px;top:50%;transform:translateY(-52%);font-size:24px;font-weight:700;color:#b49be6;line-height:1}
-.nbi:active,.matchbox:active{transform:scale(.985)}
+.nbi::after,.matchbox::after{content:"›";position:absolute;right:13px;top:50%;transform:translateY(-52%);font-size:24px;font-weight:700;color:#7aa9c9;line-height:1}
+.nbi:active,.matchbox:active{transform:translateY(3px);box-shadow:0 1px 0 #c9e6ee}
 .nbi,.mmatch{transition:transform .12s}
 .nbi:active,.mmatch:active{transform:scale(.97)}
 .matchbox svg,.matchbox b,.matchbox span{pointer-events:none}
@@ -607,7 +607,7 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .mechip small{font-size:11px;color:var(--sub)}
 .chgme button{border:0;background:none;color:#4a8db5;font:inherit;font-weight:700;text-decoration:underline;padding:4px 2px;min-height:32px}
 .pastetwo{margin-top:0}
-.codebox{display:flex;align-items:center;gap:8px;border:3px solid transparent;border-radius:999px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#5cc6a4,#7bc8e8 55%,#a99be8) border-box;box-shadow:0 4px 0 #c9e6ee;padding:6px 6px 6px 16px;margin-top:4px}
+.codebox{display:flex;align-items:center;gap:8px;background:var(--card);border:2px dashed #b9dbe9;border-radius:16px;padding:8px 8px 8px 12px;margin-top:2px}
 .codelab{font-size:11px;font-weight:700;color:#4a8db5;white-space:nowrap}
 .codebox code{flex:1;min-width:0;font-size:12px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
 .codebox button{border:0;border-radius:999px;background:linear-gradient(120deg,#5cc6a4,#7bc8e8);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:0 14px;min-height:34px;white-space:nowrap;cursor:pointer}
@@ -1409,7 +1409,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210170901';
+  const APP_VER = '20261210170948';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
