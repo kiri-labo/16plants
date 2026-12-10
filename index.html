@@ -527,7 +527,9 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .pairchars .x{font-size:28px;font-weight:900;color:var(--rose);align-self:center;padding-bottom:30px}
 .plegend{display:flex;gap:14px;font-size:13px;font-weight:700;margin:4px 0 6px}
 .plegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.pdim{margin:22px 0}
+.pdim{margin:0;padding:16px 0 18px}
+.pdim+.pdim{border-top:1.5px dashed #ecdfe3}
+.pdim:last-child{padding-bottom:4px}
 .pdim .lab{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--sub)}
 .pdim .tr{position:relative;height:10px;border-radius:10px;background:#ececec;margin:8px 6px 0}
 .pdim .dot{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:3px solid var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
@@ -1263,7 +1265,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210145728';
+  const APP_VER = '20261210153106';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
