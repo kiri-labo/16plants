@@ -83,7 +83,7 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
       <h1>あなたは、どんな花を咲かせる人？</h1>
       <p>旅行、仕事、友達、恋人。20のなんでもない場面への答えから、あなたの性格や恋愛の傾向と、そっくりな植物キャラがわかります。</p>
       <div class="chips"><span>全20問（＋追加10問）</span><span>約5〜10分</span><span>登録なし</span><span>16の植物キャラ</span></div>
-      <div class="invbar" id="invBar" hidden><p id="invText"></p><p class="small">あなたも答えると、ふたりの相性がわかります。</p></div>
+      <div class="invbar" id="invBar" hidden><p id="invText"></p><p class="small">答え終わると、ふたりの結果をくらべられます。</p></div>
       <label class="nick" for="nickIn"><span>ニックネーム<em class="req">必須</em></span><input id="nickIn" type="text" maxlength="12" autocomplete="off" placeholder="例：はなこ" required aria-describedby="nickErr"></label>
       <p class="nickerr" id="nickErr" role="alert" hidden>ニックネームを入れてね（結果やシェアに使います）</p>
       <button class="btn" id="go">診断をはじめる</button>
@@ -303,8 +303,8 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
     </div>
   </div>
   <div class="wrap">
-    <div class="invbar" id="pairNow" hidden><p id="pairNowText"></p><button class="btn" id="pairNowBtn">ふたりの相性を見る</button></div>
-    <div class="itsme" id="itsMe" hidden><span>これが自分の結果なら</span><button id="itsMeBtn">自分の結果にして、相性診断にさそう</button></div>
+    <div class="invbar" id="pairNow" hidden><p id="pairNowText"></p><button class="btn" id="pairNowBtn">ふたりの組み合わせを見る</button></div>
+    <div class="itsme" id="itsMe" hidden><span>これが自分の結果なら</span><button id="itsMeBtn">自分の結果にして、友達とくらべる</button></div>
     <div class="sharedbar" id="sharedbar" hidden>
       <p>友達からシェアされた診断結果です。あなたは何タイプ？</p>
       <button class="btn" id="mine">自分も診断してみる</button>
@@ -357,9 +357,9 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
       <ul class="qs" id="deep"></ul>
     </div>
     <div class="panel pairpanel" id="pairInvite">
-      <h2>だれかと相性を見る</h2>
-      <p class="small">友達や恋人にこのリンクを送って答えてもらうと、ふたりの相性がわかります。</p>
-      <button class="btn" id="invCopy">相性診断にさそう</button>
+      <h2>友達と結果をくらべる</h2>
+      <p class="small">このリンクを送って答えてもらうと、ふたりの結果をくらべられます。友達・家族・恋人、だれとでもどうぞ。</p>
+      <button class="btn" id="invCopy">くらべる用のリンクをコピー</button>
       <div class="copied" id="invCopied" aria-live="polite"></div>
       <textarea id="invFallback" readonly aria-label="さそうテキスト" style="width:100%;display:none;border:2px solid var(--line);border-radius:14px;padding:10px;font:14px/1.6 inherit"></textarea>
     </div>
@@ -472,7 +472,7 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 <section class="view" id="v-pair">
   <div class="rhead pairhero">
     <div class="wrap" style="padding-bottom:0">
-      <p class="small">16 PLANTS 相性診断</p>
+      <p class="small">16 PLANTS ふたりの組み合わせ</p>
       <div class="pairchars" id="pairChars"></div>
     </div>
   </div>
@@ -492,14 +492,14 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
       <ul class="aru tipl" id="pairTip"></ul>
     </div>
     <div class="actions">
-      <button class="btn" id="pairShare">相性をシェア用にコピー</button>
+      <button class="btn" id="pairShare">組み合わせをシェア用にコピー</button>
       <div class="copied" id="pairCopied" aria-live="polite"></div>
       <textarea id="pairFallback" readonly aria-label="相性テキスト"></textarea>
       <button class="btn ghost" id="pairSeeA"></button>
       <button class="btn ghost" id="pairSeeB"></button>
       <button class="btn ghost" id="pairMine">自分も診断してみる</button>
     </div>
-    <p class="note">相性は、答え方の傾向をもとにした読み物です。ふたりの関係を決めつけるものではないので、会話のネタとして楽しんでください。</p>
+    <p class="note">組み合わせの結果は、答え方の傾向をもとにした読み物です。ふたりの関係を決めつけるものではないので、会話のネタとして楽しんでください。</p>
   </div>
 </section>
 <style>
@@ -808,7 +808,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     $('devfoot').hidden = !(v === 'start' || v === 'result');
     if (v === 'result') { saveHist(); saveMe(); renderPairBoxes(); }
     if (v === 'pair') { if (!st.pair) return show('start'); renderPair(); setHash('c-' + keyOf(st.pair.A.answers, st.pair.A.nick) + '~' + keyOf(st.pair.B.answers, st.pair.B.nick)); }
-    if (v === 'start') { $('invBar').hidden = !st.inv; if (st.inv) $('invText').textContent = `${nm(st.inv)}から、相性診断のおさそいが届きました🌱`; }
+    if (v === 'start') { $('invBar').hidden = !st.inv; if (st.inv) $('invText').textContent = st.invSent ? `${nm(st.inv)}から「結果くらべよう」が届きました🌱` : `${nm(st.inv)}の結果とくらべられます🌱`; }
     if (v === 'devlist') renderList();
     if (v === 'judge') { if (!canNote()) return show('start'); renderJudge(); }
     if (v === 'note') { if (!canNote()) return show('result'); renderNote(); }
@@ -858,9 +858,10 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   $('go').addEventListener('click', () => {
     if (!$('nickIn').value.trim()) { const i = $('nickIn'); $('nickErr').hidden = false; i.classList.remove('err'); void i.offsetWidth; i.classList.add('err'); i.focus(); return; }
     st.shared = false; st.preview = false; st.end = C; st.nick = $('nickIn').value.trim().slice(0, 12); st.notes = st.notes || {}; st.i = st.answers.slice(0, C).findIndex(a => a == null); if (st.i < 0) st.i = 0; show('quiz'); });
-  const resetAll = () => { st.ord = {}; st.preview = false; st.answers = Array(N).fill(null); st.i = 0; st.end = C; st.shared = false; st.nick = ''; st.notes = {}; $('nickIn').value = ''; show('start'); };
+  const resetAll = () => { st.inv = null; st.ord = {}; st.preview = false; st.answers = Array(N).fill(null); st.i = 0; st.end = C; st.shared = false; st.nick = ''; st.notes = {}; $('nickIn').value = ''; show('start'); };
   $('again').addEventListener('click', resetAll);
-  $('mine').addEventListener('click', resetAll);
+  /* 人の結果から「自分も診断してみる」→ 答え終わったら、その人とくらべられるようにする */
+  $('mine').addEventListener('click', () => { const I = st.shared && coreDone() ? { answers: st.answers.slice(), nick: st.nick } : null; resetAll(); st.inv = I; st.invSent = false; show('start'); });
   $('share').addEventListener('click', async () => {
     const rc = MAAI.compute(st.answers), url = shareUrl(rc.code, enc(st.answers)), t = rc.type;
     const msg = `${st.nick ? st.nick + 'の結果は' : '診断結果は'}、${t.plant}タイプ「${t.name}」だったよ！🌱\n${t.catch}\n\n▼くわしい結果はここから\n${url}`;
@@ -899,14 +900,14 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
   const pairUrl = () => SHARE_BASE + 'pair.html#c-' + keyOf(st.pair.A.answers, st.pair.A.nick) + '~' + keyOf(st.pair.B.answers, st.pair.B.nick);
   $('pairShare').addEventListener('click', () => { const { A, B } = st.pair, pr = MAAI.pair(MAAI.compute(A.answers), MAAI.compute(B.answers));
-    copyOut(`${nm(A)}と${nm(B)}の相性は、${pr.pct}%「${pr.word}」だったよ！🌱\n\n▼くわしくはここから\n${pairUrl()}`, 'pairCopied', 'pairFallback'); });
+    copyOut(`${nm(A)}と${nm(B)}の組み合わせは、${pr.pct}%「${pr.word}」だったよ！🌱\n\n▼くわしくはここから\n${pairUrl()}`, 'pairCopied', 'pairFallback'); });
   const seeOne = p => { st = { view: 'result', i: C - 1, end: C, answers: p.answers, nick: p.nick, notes: {}, shared: true, pair: st.pair }; show('result'); };
   $('pairSeeA').addEventListener('click', () => seeOne(st.pair.A));
   $('pairSeeB').addEventListener('click', () => seeOne(st.pair.B));
   $('pairMine').addEventListener('click', () => { st.inv = null; resetAll(); });
   $('invCopy').addEventListener('click', () => {
     const url = SHARE_BASE + 'pair.html#i-' + keyOf(st.answers, st.nick);
-    copyOut(`${st.nick ? st.nick + 'から' : ''}相性診断のおさそい！🌱\n20問に答えると、ふたりの相性がわかるよ。\n\n▼ここから\n${url}`, 'invCopied', 'invFallback');
+    copyOut(`この診断やってみて！結果くらべよう🌱\n\n▼ここから\n${url}`, 'invCopied', 'invFallback');
   });
   $('pairNowBtn').addEventListener('click', () => {
     if (!st.shared && st.inv) return openPair(st.inv, { answers: st.answers, nick: st.nick });
@@ -917,8 +918,8 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     $('pairInvite').hidden = st.shared && !isMine;
     if (isMine) $('sharedbar').hidden = true;
     let txt = '';
-    if (!st.shared && st.inv) txt = `${nm(st.inv)}から相性診断のおさそいが届いていました。ふたりの相性を見てみよう！`;
-    else if (st.shared && me && !isMine) txt = `この端末に${me.nick ? me.nick + 'さん' : 'あなた'}の結果が残っています。${nm(st)}との相性も見られます。`;
+    if (!st.shared && st.inv) txt = `${nm(st.inv)}と結果をくらべてみよう！`;
+    else if (st.shared && me && !isMine) txt = `この端末に${me.nick ? me.nick + 'さん' : 'あなた'}の結果が残っています。${nm(st)}とくらべてみる？`;
     $('pairNow').hidden = !txt; $('pairNowText').textContent = txt;
     /* 自分の結果のURLを開き直したとき用: 「これは自分の結果」と押すと、自分の結果として扱い、相性診断にさそえるようにする */
     $('itsMe').hidden = !(st.shared && !isMine);
@@ -1193,7 +1194,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210131021';
+  const APP_VER = '20261210131432';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
@@ -1208,7 +1209,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   const pairHash = () => {
     const h = location.hash || ''; let m;
     if ((m = new RegExp('^#c-(' + KRE + ')~(' + KRE + ')$').exec(h))) { const A = decKey(m[1]), B = decKey(m[2]); if (A && B) { st = { view: 'pair', i: 0, end: C, answers: Array(N).fill(null), nick: '', notes: {}, shared: true }; openPair(A, B); return true; } }
-    if ((m = new RegExp('^#i-(' + KRE + ')$').exec(h))) { const I = decKey(m[1]); if (I) { st = { view: 'start', i: 0, end: C, answers: Array(N).fill(null), nick: '', notes: {}, shared: false, inv: I }; setHash(''); show('start'); return true; } }
+    if ((m = new RegExp('^#i-(' + KRE + ')$').exec(h))) { const I = decKey(m[1]); if (I) { st = { view: 'start', i: 0, end: C, answers: Array(N).fill(null), nick: '', notes: {}, shared: false, inv: I, invSent: true }; setHash(''); show('start'); return true; } }
     return false;
   };
   const fromHash = () => { if (jumpHash()) return true; if (pairHash()) return true; const a = dec(location.hash); if (a) { st = { view: 'result', i: C - 1, end: C, answers: a.answers, nick: a.nick, notes: a.notes, shared: true }; show('result'); return true; } return false; };
