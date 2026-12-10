@@ -750,7 +750,15 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     return { answers, nick, notes };
   };
   const nickOf = () => st.nick ? st.nick + 'さん' : '';
-  const setHash = v => { try { history.replaceState(null, '', v ? '#' + v : location.pathname + location.search); } catch (e) { if (v) location.hash = v; } };
+  /* GitHub版では、結果を開いているあいだアドレスを t/タイプ.html#… にしておく。
+     アドレス欄からURLをそのままコピーして送っても、LINEでタイプごとのサムネが出るように */
+  const BASE0 = location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '').replace(/\/t\/$/, '/');
+  const ON_GH = BASE0 === SHARE_BASE;
+  const setHash = v => { try {
+      let path = location.pathname + location.search;
+      if (ON_GH) { const r = /^r-/.test(v || '') ? dec(v) : null; path = new URL(r ? 't/' + MAAI.compute(r.answers).code.toLowerCase() + '.html' : './', SHARE_BASE).pathname; }
+      history.replaceState(null, '', v ? path + '#' + v : path);
+    } catch (e) { if (v) location.hash = v; } };
 
   $('shelf').innerHTML = ['LCTP', 'AETP', 'LETP', 'ACTF', 'ACSF'].map(k => MAAI.drawChar(k)).join('');
   const ZK = Object.keys(T);
@@ -1198,9 +1206,9 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210140302';
+  const APP_VER = '20261210140509';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
-    fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+    fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
       const key = 'maai-reload-' + j.v; try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) { }
       location.replace(location.pathname + '?v=' + j.v + location.hash);
