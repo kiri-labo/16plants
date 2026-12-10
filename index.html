@@ -376,10 +376,10 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
       <div class="copied" id="copied" aria-live="polite"></div>
       <textarea id="fallback" readonly aria-label="結果テキスト"></textarea>
       <details class="pasteme pastetwo" id="pasteTwo">
-        <summary>友達2人の結果をくらべる</summary>
-        <p class="small">くらべたい2人の結果のURLを、それぞれ貼りつけてください。</p>
-        <textarea id="twoA" rows="2" placeholder="1人目の結果のURL" aria-label="1人目の結果のURL"></textarea>
-        <textarea id="twoB" rows="2" placeholder="2人目の結果のURL" aria-label="2人目の結果のURL"></textarea>
+        <summary>ふたつの結果をくらべる</summary>
+        <p class="small">くらべたいふたつの結果のURLを、それぞれ貼りつけてください。</p>
+        <textarea id="twoA" rows="2" placeholder="ひとつ目の結果のURL" aria-label="ひとつ目の結果のURL"></textarea>
+        <textarea id="twoB" rows="2" placeholder="ふたつ目の結果のURL" aria-label="ふたつ目の結果のURL"></textarea>
         <button class="btn" id="twoGo">くらべる</button>
         <p class="pasteerr" id="twoErr" aria-live="polite"></p>
       </details>
@@ -1043,7 +1043,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   $('twoGo').addEventListener('click', () => {
     const rd = id => { const m = new RegExp('r-(' + KRE + ')').exec($(id).value.trim()); return m && decKey(m[1]); };
     const a = rd('twoA'), b = rd('twoB');
-    if (!a || !b) { $('twoErr').textContent = (!a && !b ? '2つとも' : !a ? '1人目の' : '2人目の') + 'URLが読みとれませんでした'; return; }
+    if (!a || !b) { $('twoErr').textContent = (!a && !b ? 'ふたつとも' : !a ? 'ひとつ目の' : 'ふたつ目の') + 'URLが読みとれませんでした'; return; }
     $('twoErr').textContent = ''; $('twoA').value = $('twoB').value = ''; $('pasteTwo').open = false; openPair(a, b);
   });
   $('openNote').addEventListener('click', () => show('note'));
@@ -1315,7 +1315,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210160110';
+  const APP_VER = '20261210160439';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
