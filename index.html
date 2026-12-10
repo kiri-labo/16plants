@@ -304,6 +304,7 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
   </div>
   <div class="wrap">
     <div class="invbar" id="pairNow" hidden><p id="pairNowText"></p><button class="btn" id="pairNowBtn">ふたりの相性を見る</button></div>
+    <div class="itsme" id="itsMe" hidden><span>これが自分の結果なら</span><button id="itsMeBtn">自分の結果にして、相性診断にさそう</button></div>
     <div class="sharedbar" id="sharedbar" hidden>
       <p>友達からシェアされた診断結果です。あなたは何タイプ？</p>
       <button class="btn" id="mine">自分も診断してみる</button>
@@ -524,6 +525,8 @@ textarea#fallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px solid
 .invbar p{margin:0 0 4px;font-weight:700;line-height:1.6}
 .invbar .btn{width:100%;margin-top:10px}
 .pairpanel .btn{width:100%}
+.itsme{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;margin:0 0 14px;font-size:13px;color:var(--sub)}
+.itsme button{border:0;background:none;color:var(--rose);font-weight:700;font-size:13px;text-decoration:underline;min-height:36px;padding:0 4px}
 </style>
 
 <section class="view" id="v-note">
@@ -910,13 +913,17 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
     const me = loadMe(); if (me) openPair({ answers: st.answers, nick: st.nick }, me);
   });
   function renderPairBoxes() {
-    const me = loadMe();
-    $('pairInvite').hidden = st.shared;
+    const me = loadMe(), isMine = !!me && keyOf(me.answers, me.nick) === keyOf(st.answers, st.nick);
+    $('pairInvite').hidden = st.shared && !isMine;
+    if (isMine) $('sharedbar').hidden = true;
     let txt = '';
     if (!st.shared && st.inv) txt = `${nm(st.inv)}から相性診断のおさそいが届いていました。ふたりの相性を見てみよう！`;
-    else if (st.shared && me && keyOf(me.answers, me.nick) !== keyOf(st.answers, st.nick)) txt = `この端末に${me.nick ? me.nick + 'さん' : 'あなた'}の結果が残っています。${nm(st)}との相性も見られます。`;
+    else if (st.shared && me && !isMine) txt = `この端末に${me.nick ? me.nick + 'さん' : 'あなた'}の結果が残っています。${nm(st)}との相性も見られます。`;
     $('pairNow').hidden = !txt; $('pairNowText').textContent = txt;
+    /* 自分の結果のURLを開き直したとき用: 「これは自分の結果」と押すと、自分の結果として扱い、相性診断にさそえるようにする */
+    $('itsMe').hidden = !(st.shared && !isMine);
   }
+  $('itsMeBtn').addEventListener('click', () => { st.shared = false; saveMe(); show('result'); setTimeout(() => $('pairInvite').scrollIntoView({ behavior: 'smooth', block: 'center' }), 100); });
   $('openNote').addEventListener('click', () => show('note'));
   $('noteBack').addEventListener('click', () => show('result'));
   $('noteBack2').addEventListener('click', () => show('result'));
@@ -1186,7 +1193,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261210130610';
+  const APP_VER = '20261210131021';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
