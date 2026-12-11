@@ -1380,7 +1380,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
       const ranking = Object.keys(F.compat).sort((x, y) => F.compat[y][0] - F.compat[x][0]);
       $('compat').innerHTML = `<h2>${esc(MAAI.friend.name || me.plant)} × ${st.nick ? esc(st.nick) + 'さん（' + esc(him.plant) + '）' : esc(him.plant)} の相性</h2>` +
         `<div class="pct"><div class="ring" style="--p:${pct}"><span><em>相性</em><span>${pct}<small>%</small></span></span></div><div><b class="word">${word}</b><span class="small">下の2つをあわせた総合</span></div></div>` +
-        `<div class="cbars">${[['植物タイプで見ると', typePct(res.code), `${'★'.repeat(n)}${'☆'.repeat(5 - n)}`], [`${esc(MAAI.friend.name || 'あなた')}の判定と照らし合わせると`, Math.round(ansPct), '']].map(([l, v, sub]) => `<div class="cbar"><div class="cl"><b>${l}</b><span>${sub}</span></div><div class="ct"><i style="width:${v}%"></i></div><b class="cv">${v}%</b></div>`).join('')}</div>` +
+        `<div class="cbars">${[['植物タイプで見ると', typePct(res.code), ''], [`${esc(MAAI.friend.name || 'あなた')}の判定と照らし合わせると`, Math.round(ansPct), '']].map(([l, v, sub]) => `<div class="cbar"><div class="cl"><b>${l}</b><span>${sub}</span></div><div class="ct"><i style="width:${v}%"></i></div><b class="cv">${v}%</b></div>`).join('')}</div>` +
         `<div class="cmp"><div>${MAAI.drawChar(res.code)}</div><div><b>${esc(him.plant)}タイプ（${esc(him.name)}）</b><div class="stars" aria-label="5点中${n}点">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</div><p>${esc(txt)}</p></div></div>` +
         `<details class="rank"><summary>16タイプとの相性の目安を見る</summary><p class="small">タイプだけで見た目安です。実際の%は、その人の20問の答えで上下します。</p>${ranking.map(k => `<div class="rrow${k === res.code ? ' me' : ''}"><span>${esc(T[k].plant)}</span><div class="rbar"><i style="width:${typePct(k)}%"></i></div><span class="rv">${typePct(k)}%</span></div>`).join('')}</details>`;
       const warn = picks.filter(p => p.f[0] === 'red').concat(picks.filter(p => p.f[0] === 'hmm'));
@@ -1412,7 +1412,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261211163347';
+  const APP_VER = '20261211163654';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
