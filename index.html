@@ -75,7 +75,7 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 .zoo svg{width:100%;height:auto;display:block}
 .note{font-size:13px;color:var(--sub);margin-top:16px;line-height:1.75}
 .toprow{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.topshare{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:999px;background:var(--card);color:var(--rose);font:inherit;font-size:12px;font-weight:700;padding:5px 12px;min-height:32px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.topshare{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--rose);border-radius:999px;background:transparent;color:var(--rose);font:inherit;font-size:12px;font-weight:700;padding:4px 11px;min-height:32px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .topshare svg{fill:currentColor;stroke:currentColor}
 .topshare:active{transform:scale(.96)}
 .topcopied{text-align:right;font-size:12px;font-weight:700;color:var(--rose);min-height:0}
@@ -1412,7 +1412,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261211163654';
+  const APP_VER = '20261211164050';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
