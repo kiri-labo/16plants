@@ -240,6 +240,13 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 .aru{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .aru li{background:var(--tint);border-radius:16px;padding:10px 14px 10px 40px;position:relative}
 .aru li::before{content:"";position:absolute;left:14px;top:17px;width:14px;height:10px;border-radius:14px 0 14px 0;background:var(--leaf);transform:rotate(-20deg)}
+.cbars{display:grid;gap:10px;margin:4px 0 14px;padding:12px 14px;background:var(--tint);border-radius:16px}
+.cbar{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:10px}
+.cbar .cl b{display:block;font-size:13px}
+.cbar .cl span{font-size:11px;color:var(--sub)}
+.cbar .ct{height:10px;border-radius:99px;background:#fff;overflow:hidden}
+.cbar .ct i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f7b98a,#e8708f)}
+.cbar .cv{text-align:right;font-size:14px;color:var(--rose)}
 .radar{position:relative;height:270px;margin:4px -4px 8px}
 .radar svg{position:absolute;inset:0;width:100%;height:100%}
 .radar text{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#ffffff;stroke-width:4px}
@@ -1371,7 +1378,8 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
       const word = pct >= 80 ? 'かなりアリ' : pct >= 65 ? 'いい感じ' : pct >= 50 ? '様子見' : pct >= 35 ? 'ちょっと不安' : '要注意';
       const ranking = Object.keys(F.compat).sort((x, y) => F.compat[y][0] - F.compat[x][0]);
       $('compat').innerHTML = `<h2>${esc(MAAI.friend.name || me.plant)} × ${st.nick ? esc(st.nick) + 'さん（' + esc(him.plant) + '）' : esc(him.plant)} の相性</h2>` +
-        `<div class="pct"><div class="ring" style="--p:${pct}"><span>${pct}<small>%</small></span></div><div><b class="word">${word}</b><span class="small">タイプの相性 ${typePct(res.code)}% と、答え ${Math.round(ansPct)}% から計算</span></div></div>` +
+        `<div class="pct"><div class="ring" style="--p:${pct}"><span><em>相性</em><span>${pct}<small>%</small></span></span></div><div><b class="word">${word}</b><span class="small">総合（タイプ4割＋答え6割）</span></div></div>` +
+        `<div class="cbars">${[['タイプで見ると', typePct(res.code), `${'★'.repeat(n)}${'☆'.repeat(5 - n)}`], ['答えで見ると', Math.round(ansPct), `${esc(MAAI.friend.name || 'あなた')}の判定で採点`]].map(([l, v, sub]) => `<div class="cbar"><div class="cl"><b>${l}</b><span>${sub}</span></div><div class="ct"><i style="width:${v}%"></i></div><b class="cv">${v}%</b></div>`).join('')}</div>` +
         `<div class="cmp"><div>${MAAI.drawChar(res.code)}</div><div><b>${esc(him.plant)}タイプ（${esc(him.name)}）</b><div class="stars" aria-label="5点中${n}点">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</div><p>${esc(txt)}</p></div></div>` +
         `<details class="rank"><summary>16タイプとの相性の目安を見る</summary><p class="small">タイプだけで見た目安です。実際の%は、その人の20問の答えで上下します。</p>${ranking.map(k => `<div class="rrow${k === res.code ? ' me' : ''}"><span>${esc(T[k].plant)}</span><div class="rbar"><i style="width:${typePct(k)}%"></i></div><span class="rv">${typePct(k)}%</span></div>`).join('')}</details>`;
       const warn = picks.filter(p => p.f[0] === 'red').concat(picks.filter(p => p.f[0] === 'hmm'));
@@ -1403,7 +1411,7 @@ textarea#jgFallback{width:100%;height:180px;font:14px/1.6 inherit;border:2px sol
   }
 
   /* 公開サイト（GitHub Pages）は数分キャッシュされるので、新しい版が出ていたら自動で読み直す */
-  const APP_VER = '20261211160150';
+  const APP_VER = '20261211162348';
   if (location.hostname.endsWith('github.io') && APP_VER !== 'dev') {
     fetch(BASE0 + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.v || j.v === APP_VER) return;
